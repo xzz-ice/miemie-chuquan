@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "basePath": "06_音频素材",
+  "bgm": [
+    {
+      "id": "bgm_home",
+      "file": "bgm/bgm_home.mp3",
+      "scene": "home",
+      "loop": true,
+      "volume": 0.55,
+      "preload": true
+    },
+    {
+      "id": "bgm_game",
+      "file": "bgm/bgm_game.mp3",
+      "scene": "game",
+      "loop": true,
+      "volume": 0.45,
+      "preload": true
+    }
+  ],
+  "sfx": [
+    {
+      "id": "ui_click",
+      "file": "sfx/sfx_ui_click.mp3",
+      "events": ["button_click", "settings_toggle", "pause_click"],
+      "loop": false,
+      "volume": 0.7,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "sheep_start",
+      "file": "sfx/sfx_sheep_start.mp3",
+      "events": ["sheep_tap_start"],
+      "loop": false,
+      "volume": 0.65,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "step_normal",
+      "file": "sfx/sfx_step_normal.mp3",
+      "events": ["sheep_move_normal"],
+      "loop": true,
+      "volume": 0.45,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "step_fast",
+      "file": "sfx/sfx_step_fast.mp3",
+      "events": ["sheep_move_fast"],
+      "loop": true,
+      "volume": 0.55,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "collision_bump",
+      "file": "sfx/sfx_collision_bump.mp3",
+      "events": ["collision"],
+      "loop": false,
+      "volume": 0.85,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "collision_bleat_alt",
+      "file": "sfx/sfx_collision_bleat.mp3",
+      "events": ["collision"],
+      "loop": false,
+      "volume": 0.85,
+      "preload": false,
+      "enabled": false
+    },
+    {
+      "id": "adjacent_bump",
+      "file": "sfx/sfx_adjacent_bump.mp3",
+      "events": ["adjacent_bump_no_collision"],
+      "loop": false,
+      "volume": 0.55,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "exit",
+      "file": "sfx/sfx_exit.mp3",
+      "events": ["sheep_exit"],
+      "loop": false,
+      "volume": 0.7,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "level_complete",
+      "file": "sfx/sfx_level_complete.mp3",
+      "events": ["level_complete", "daily_complete"],
+      "loop": false,
+      "volume": 0.85,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "fail",
+      "file": "sfx/sfx_fail.mp3",
+      "events": ["level_fail"],
+      "loop": false,
+      "volume": 0.75,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "deadlock",
+      "file": "sfx/sfx_deadlock.mp3",
+      "events": ["deadlock"],
+      "loop": false,
+      "volume": 0.7,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "undo",
+      "file": "sfx/sfx_undo.mp3",
+      "events": ["undo"],
+      "loop": false,
+      "volume": 0.6,
+      "preload": true,
+      "enabled": true
+    },
+    {
+      "id": "video_reward",
+      "file": "sfx/sfx_video_reward.mp3",
+      "events": ["rewarded_video_complete"],
+      "loop": false,
+      "volume": 0.85,
+      "preload": true,
+      "enabled": true
+    }
+  ]
+}

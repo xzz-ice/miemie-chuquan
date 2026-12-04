@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "project": "miemiechuquan",
+  "platform": "wechat-minigame",
+  "engine": {
+    "name": "Cocos Creator",
+    "version": "3.8.8",
+    "language": "TypeScript"
+  },
+  "orientation": "portrait",
+  "designResolution": {
+    "width": 750,
+    "height": 1334
+  },
+  "mvp": {
+    "levels": 10,
+    "chapter": "初入羊村",
+    "ads": "mock",
+    "features": {
+      "coreMovement": true,
+      "fastRun": true,
+      "collisionRebound": true,
+      "undo": true,
+      "deadlock": true,
+      "tutorial": true,
+      "videoReward": true,
+      "dailyChallenge": false,
+      "leaderboard": false,
+      "album": false,
+      "achievements": false,
+      "items": false
+    }
+  },
+  "board": {
+    "defaultWidth": 6,
+    "defaultHeight": 6,
+    "limitWidth": 12,
+    "limitHeight": 30,
+    "fitPadding": 24
+  },
+  "camera": {
+    "minZoom": 0.75,
+    "maxZoom": 2.5,
+    "pinchEnabled": true,
+    "panEnabled": true
+  },
+  "movement": {
+    "cellsPerSecond": 3.0,
+    "fastMultiplier": 1.8,
+    "tapMaxDistancePx": 8,
+    "tapMaxDurationMs": 250,
+    "inputBuffer": 1,
+    "collisionCheck": "cell-by-cell"
+  },
+  "collision": {
+    "budget": 3,
+    "reboundBackPx": 7,
+    "reboundForwardPx": 2.5,
+    "reboundDurationMs": 300,
+    "dizzyEffect": false
+  },
+  "fail": {
+    "videosPerLevel": 3,
+    "restoreHornsPerVideo": 1,
+    "maxTotalCollisions": 6
+  },
+  "undo": {
+    "perLevel": 1,
+    "restoresCollisionCount": false,
+    "canRecallExited": false
+  },
+  "deadlock": {
+    "reshufflesPerLevel": 1
+  },
+  "tutorial": {
+    "levels": {
+      "1": "tap-to-move",
+      "2": "fast-run",
+      "3": "pinch-zoom-and-collision-count"
+    }
+  },
+  "storage": {
+    "keys": {
+      "progress": "fly_progress_v1",
+      "settings": "fly_settings_v1",
+      "daily": "fly_daily_v1"
+    }
+  },
+  "audio": {
+    "enabled": true,
+    "vibrationEnabled": true,
+    "masterBgm": 0.55,
+    "masterSfx": 0.8
+  }
+}

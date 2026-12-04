@@ -1,0 +1,9 @@
+node_modules/
+library/
+temp/
+build/
+settings/
+profiles/
+.creator/
+*.meta
+.DS_Store

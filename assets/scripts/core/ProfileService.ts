@@ -1,0 +1,94 @@
+import { sys, view } from 'cc';
+
+declare const wx: any;
+
+const KEY_PROFILE = 'mmcq_profile_v1';
+
+export interface WechatProfile {
+  nickName: string;
+  avatarUrl: string;
+}
+
+/** 微信用户资料：原生按钮授权 + 本地缓存。拒绝授权可重试，不阻断游戏 */
+class ProfileService {
+  private cached: WechatProfile | null = null;
+  private button: any = null;
+
+  constructor() {
+    try {
+      const raw = sys.localStorage.getItem(KEY_PROFILE);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.nickName === 'string' && typeof parsed.avatarUrl === 'string') {
+          this.cached = parsed;
+        }
+      }
+    } catch {
+      /* 存档损坏视为未授权 */
+    }
+  }
+
+  get profile(): WechatProfile | null {
+    return this.cached;
+  }
+
+  get avatarUrl(): string {
+    return this.cached?.avatarUrl ?? '';
+  }
+
+  get nickName(): string {
+    return this.cached?.nickName || '微信用户';
+  }
+
+  /**
+   * 在指定区域覆盖透明的微信原生按钮。用户点击授权后回调并销毁按钮。
+   * x/y 为 Cocos 页面逻辑坐标（相对屏幕中心，y 向上），w/h 为逻辑宽高。
+   */
+  request(x: number, y: number, w: number, h: number, onDone: (p: WechatProfile | null) => void): void {
+    const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.createUserInfoButton !== 'function') {
+      onDone(null);
+      return;
+    }
+    this.destroyButton();
+    const vs = view.getVisibleSize();
+    const scale = vs.width / 750;
+    const left = (vs.width / 2 + x - w / 2) * scale;
+    const top = (vs.height / 2 - y - h / 2) * scale;
+    try {
+      this.button = wxsys.createUserInfoButton({
+        type: 'text',
+        text: '',
+        style: {
+          left, top, width: w * scale, height: h * scale,
+          backgroundColor: '#00000000', color: '#00000000',
+          textAlign: 'center', fontSize: 1, lineHeight: 1,
+        },
+      });
+      this.button.onTap((res: any) => {
+        const info = res?.userInfo;
+        const profile: WechatProfile | null = info
+          ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '' }
+          : null;
+        if (profile) {
+          this.cached = profile;
+          try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
+        }
+        this.destroyButton();
+        onDone(profile);
+      });
+    } catch {
+      onDone(null);
+    }
+  }
+
+  /** 页面销毁或不再需要时移除原生按钮 */
+  destroyButton(): void {
+    if (this.button) {
+      try { this.button.destroy(); } catch { /* ignore */ }
+      this.button = null;
+    }
+  }
+}
+
+export const profileService = new ProfileService();
