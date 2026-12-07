@@ -62,7 +62,8 @@ export class DailyLeaderboardPage extends Page {
     g.fill();
     avatar(ctx, node, row.avatar_url, 38, -256, 0);
     text(node, `${rank}`, { size: 23, bold: true, color: rank <= 3 ? PALETTE.gold : PALETTE.brownSoft, align: 'left', x: -220 });
-    text(node, row.owner_name || '微信用户', { size: 22, color: PALETTE.brown, align: 'left', x: -184, width: 190 });
+    const mark = row.gender === 1 ? ' ♂' : row.gender === 2 ? ' ♀' : '';
+    text(node, `${row.owner_name || '微信用户'}${mark}`, { size: 22, color: PALETTE.brown, align: 'left', x: -184, width: 190 });
     text(node, `${row.stars ?? 0}★`, { size: 18, color: PALETTE.gold, align: 'left', x: 30, width: 70 });
     text(node, `${row.score}`, { size: 23, bold: true, color: PALETTE.brown, align: 'right', x: 262 });
   }

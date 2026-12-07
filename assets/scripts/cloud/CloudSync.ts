@@ -92,7 +92,7 @@ async function insertLevel(row: LevelReport): Promise<void> {
       levelId: row.levelId, mode: row.mode, result: row.result,
       stars: row.stars, collisions: row.collisions, hornsLeft: row.hornsLeft,
       undosUsed: row.undosUsed, videosUsed: row.videosUsed, reshufflesUsed: row.reshufflesUsed,
-      durationMs: row.durationMs, ownerName: nick(), avatarUrl: profileService.avatarUrl || '',
+      durationMs: row.durationMs, ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
       createdAt: db.serverDate(),
     },
   });
@@ -108,7 +108,7 @@ async function insertDaily(row: DailyReport): Promise<void> {
       initialMoves: row.initialMoves, result: row.result, stars: row.stars,
       collisions: row.collisions, hornsLeft: row.hornsLeft,
       undosUsed: row.undosUsed, videosUsed: row.videosUsed,
-      durationMs: row.durationMs, ownerName: nick(), avatarUrl: profileService.avatarUrl || '',
+      durationMs: row.durationMs, ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
       createdAt: db.serverDate(),
     },
   });
@@ -169,7 +169,7 @@ export async function saveRemoteProgress(data: ProgressData): Promise<void> {
     totalStars: data.levels
       ? Object.values(data.levels).reduce((sum, item) => sum + (item?.stars || 0), 0)
       : 0,
-    ownerName: nick(), avatarUrl: profileService.avatarUrl || '',
+    ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
     updatedAt: db.serverDate(),
   };
   try {
@@ -184,7 +184,7 @@ export async function saveRemoteScore(score: number, stars: number, cleared: num
   if (!await ensureSignedIn()) return;
   const payload = {
     score, stars, cleared,
-    ownerName: nick(), avatarUrl: profileService.avatarUrl || '',
+    ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
     updatedAt: db.serverDate(),
   };
   try {
@@ -202,7 +202,7 @@ export async function saveDailyScore(date: string, score: number, stars: number,
       .where({ challengeDate: date }).limit(1).get();
     const payload = {
       challengeDate: date, score, stars, collisions, durationMs,
-      ownerName: nick(), avatarUrl: profileService.avatarUrl || '',
+      ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
       updatedAt: db.serverDate(),
     };
     if (res?.data?.length) {
@@ -217,6 +217,7 @@ export async function saveDailyScore(date: string, score: number, stars: number,
 export interface RemoteRankRow {
   owner_name: string | null;
   avatar_url?: string | null;
+  gender?: number;
   score: number;
   stars: number;
   cleared: number;
@@ -228,7 +229,7 @@ export async function loadRemoteLeaderboard(): Promise<RemoteRankRow[]> {
   try {
     const res = await db.collection('player_scores').orderBy('score', 'desc').limit(20).get();
     return (res?.data ?? []).map((d: any) => ({
-      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null,
+      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
       score: d.score ?? 0, stars: d.stars ?? 0, cleared: d.cleared ?? 0,
     }));
   } catch { return []; }
@@ -241,7 +242,7 @@ export async function loadDailyLeaderboard(date: string): Promise<RemoteRankRow[
     const res = await db.collection('player_daily_scores')
       .where({ challengeDate: date }).orderBy('score', 'desc').limit(20).get();
     return (res?.data ?? []).map((d: any) => ({
-      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null,
+      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
       score: d.score ?? 0, stars: d.stars ?? 0, cleared: 0,
     }));
   } catch { return []; }

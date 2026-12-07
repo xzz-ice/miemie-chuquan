@@ -7,6 +7,8 @@ const KEY_PROFILE = 'mmcq_profile_v1';
 export interface WechatProfile {
   nickName: string;
   avatarUrl: string;
+  /** 1=男 2=女 0=未知 */
+  gender: number;
 }
 
 /** 微信用户资料：原生按钮授权 + 本地缓存。拒绝授权可重试，不阻断游戏 */
@@ -20,7 +22,7 @@ class ProfileService {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed.nickName === 'string' && typeof parsed.avatarUrl === 'string') {
-          this.cached = parsed;
+          this.cached = { ...parsed, gender: typeof parsed.gender === 'number' ? parsed.gender : 0 };
         }
       }
     } catch {
@@ -38,6 +40,10 @@ class ProfileService {
 
   get nickName(): string {
     return this.cached?.nickName || '微信用户';
+  }
+
+  get gender(): number {
+    return this.cached?.gender ?? 0;
   }
 
   /**
@@ -68,7 +74,7 @@ class ProfileService {
       this.button.onTap((res: any) => {
         const info = res?.userInfo;
         const profile: WechatProfile | null = info
-          ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '' }
+          ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '', gender: info.gender ?? 0 }
           : null;
         if (profile) {
           this.cached = profile;

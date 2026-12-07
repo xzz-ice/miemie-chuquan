@@ -11,10 +11,15 @@ import { loadRemoteLeaderboard, saveRemoteScore, type RemoteRankRow } from '../.
 interface RankRow {
   name: string;
   avatarUrl?: string | null;
+  gender?: number;
   score: number;
   stars?: number;
   cleared?: number;
   me?: boolean;
+}
+
+function genderMark(g: number | undefined): string {
+  return g === 1 ? ' ♂' : g === 2 ? ' ♀' : '';
 }
 
 export class LeaderboardPage extends Page {
@@ -46,11 +51,12 @@ export class LeaderboardPage extends Page {
       return;
     }
     const source: RankRow[] = this.remoteRows.length > 0
-      ? this.remoteRows.map((r) => ({ name: r.owner_name || '微信用户', avatarUrl: r.avatar_url, score: r.score, stars: r.stars, cleared: r.cleared }))
+      ? this.remoteRows.map((r) => ({ name: r.owner_name || '微信用户', avatarUrl: r.avatar_url, gender: r.gender, score: r.score, stars: r.stars, cleared: r.cleared }))
       : [];
     const me: RankRow = {
       name: profileService.nickName,
       avatarUrl: profileService.avatarUrl,
+      gender: profileService.gender,
       score: myScore,
       stars: ctx.progress.totalStars(),
       cleared: ctx.progress.clearedCount(),
@@ -129,7 +135,7 @@ export class LeaderboardPage extends Page {
     g.fill();
     avatar(ctx, node, row.avatarUrl, 42, -258, 0);
     text(node, `${rank}`, { size: 24, bold: true, color: rank <= 3 ? PALETTE.gold : PALETTE.brownSoft, align: 'left', x: -222 });
-    text(node, row.name, { size: 23, color: row.me ? PALETTE.greenDark : PALETTE.brown, align: 'left', x: -186, width: 190 });
+    text(node, `${row.name}${genderMark(row.gender)}`, { size: 23, color: row.me ? PALETTE.greenDark : PALETTE.brown, align: 'left', x: -186, width: 190 });
     const detail = row.cleared !== undefined ? `${row.stars ?? 0}★ ${row.cleared}关` : '示例';
     text(node, detail, { size: 17, color: PALETTE.brownLight, align: 'left', x: 16, width: 150 });
     text(node, `${row.score}`, { size: 24, bold: true, color: PALETTE.brown, align: 'right', x: 262 });
