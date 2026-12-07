@@ -84,19 +84,26 @@ export class HomePage extends Page {
     mg.fillColor = col('#1F1A12', 150);
     mg.fillRect(-ctx.width / 2, -ctx.height / 2, ctx.width, ctx.height);
 
-    const panel = card(mask, { w: 560, h: 440, r: 32 });
+    // 弹窗高度 480：按钮底边距弹窗底边 50px，说明文字底边距按钮顶边 20px
+    const panelH = 480;
+    const btnH = 84;
+    const btnY = -panelH / 2 + 50 + btnH / 2; // -148
+    const descSize = 22;
+    const descLineH = Math.round(descSize * 1.25); // 与 UIKit.text 默认 lineHeight 一致
+    const descY = btnY + btnH / 2 + 20 + descLineH / 2; // -72
+
+    const panel = card(mask, { w: 560, h: panelH, r: 32 });
     panel.setPosition(0, 0, 0);
-    text(panel, '分享送羊角', { size: 40, bold: true, color: PALETTE.brown, y: 148 });
-    image(panel, ctx.hub.frame('icon_horn_active'), 96, 65, 0, 32);
-    text(panel, '每日分享一次', { size: 28, color: PALETTE.greenDark, y: -45 });
-    // 文案与按钮行间距 15px
-    text(panel, '分享给好友，立即获得 1 个羊角', { size: 22, color: PALETTE.brownSoft, y: -107 });
+    text(panel, '分享送羊角', { size: 40, bold: true, color: PALETTE.brown, y: 180 });
+    image(panel, ctx.hub.frame('icon_horn_active'), 96, 65, 0, 60);
+    text(panel, '每日分享一次', { size: 28, color: PALETTE.greenDark, y: -24 });
+    text(panel, '分享给好友，立即获得 1 个羊角', { size: descSize, color: PALETTE.brownSoft, y: descY });
 
     const close = () => { if (mask.isValid) mask.destroy(); };
 
-    // 分享 / 关闭同一行；按钮行距弹窗底部 30px
+    // 分享 / 关闭同一行，按钮底边距弹窗底边 50px
     button(panel, {
-      w: 220, h: 84, x: -118, y: -148, label: '分享得羊角', size: 27, primary: true,
+      w: 220, h: btnH, x: -118, y: btnY, label: '分享得羊角', size: 27, primary: true,
       onTap: () => {
         ctx.audio.click();
         // 点击即 +1 并关闭弹窗，不依赖分享回调
@@ -116,7 +123,7 @@ export class HomePage extends Page {
       },
     });
     button(panel, {
-      w: 220, h: 84, x: 118, y: -148, label: '关闭', size: 27, primary: false,
+      w: 220, h: btnH, x: 118, y: btnY, label: '关闭', size: 27, primary: false,
       onTap: () => { ctx.audio.click(); close(); },
     });
   }
