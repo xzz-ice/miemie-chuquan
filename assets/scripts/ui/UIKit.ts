@@ -277,8 +277,9 @@ export function backButton(
   g.lineTo(4, -a);
   g.stroke();
 
-  // 箭头右边缘 = -w/2 + iconSize + 4；文字左边缘留 5px 间距
-  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -w / 2 + iconSize + 9 });
+  // 箭头绘制尖端在节点中心 +4px；节点中心 = -w/2 + iconSize/2 + 4
+  // 尖端绝对位置 = -w/2 + iconSize/2 + 8；文字左边缘留 5px
+  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -w / 2 + iconSize / 2 + 13 });
   onTap(back, onTapBack);
   return back;
 }

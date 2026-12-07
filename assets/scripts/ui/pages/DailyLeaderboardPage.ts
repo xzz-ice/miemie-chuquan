@@ -11,7 +11,7 @@ import { todayStr } from '../../game/DailyGenerator';
 
 export class DailyLeaderboardPage extends Page {
   private loaded = false;
-  private rows: RemoteRankRow[] = [];
+  private rows: RemoteRankRow[] | null = null;
 
   protected build(): void {
     const { ctx } = this;
@@ -26,7 +26,9 @@ export class DailyLeaderboardPage extends Page {
 
     const panel = card(this.node, { w: 670, h: 700, y: top - 760 * k });
 
-    if (!this.rows.length) {
+    if (this.rows === null) {
+      text(panel, '加载中…', { size: 28, color: PALETTE.brownLight, y: 0 });
+    } else if (!this.rows.length) {
       text(panel, '今日暂无成绩', { size: 28, color: PALETTE.brownLight, y: 0 });
       text(panel, '完成今日挑战即可上榜', { size: 22, color: PALETTE.brownLight, y: -46 });
     } else {

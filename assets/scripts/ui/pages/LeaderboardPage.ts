@@ -17,22 +17,6 @@ interface RankRow {
   me?: boolean;
 }
 
-/** 全服排行榜示例数据（云端无数据时的降级展示） */
-const MOCK: RankRow[] = [
-  { name: '牧羊人007', score: 920 },
-  { name: '咩咩冲刺', score: 880 },
-  { name: '小羊快跑', score: 835 },
-  { name: '草原之王', score: 790 },
-  { name: '赶羊高手', score: 745 },
-  { name: '咩星人', score: 700 },
-  { name: '羊圈常客', score: 660 },
-  { name: '一箭又一箭', score: 615 },
-  { name: '羊毛卷', score: 570 },
-  { name: '路过养羊', score: 520 },
-  { name: '初来乍到', score: 470 },
-  { name: '慢慢来', score: 410 },
-];
-
 export class LeaderboardPage extends Page {
   private remoteRows: RemoteRankRow[] | null = null;
   private remoteLoaded = false;
@@ -56,9 +40,14 @@ export class LeaderboardPage extends Page {
     text(panel, '头像 · 昵称 · 闯关', { size: 20, color: PALETTE.brownLight, align: 'right', x: 260, y: 414 });
 
     const myScore = ctx.progress.totalStars() * 10 + ctx.progress.clearedCount() * 3;
-    const source: RankRow[] = this.remoteRows && this.remoteRows.length > 0
+    // 未拿到云端数据前不渲染示例榜单，避免先闪一屏假数据
+    if (this.remoteRows === null) {
+      text(panel, '加载中…', { size: 26, color: PALETTE.brownLight, y: 120 });
+      return;
+    }
+    const source: RankRow[] = this.remoteRows.length > 0
       ? this.remoteRows.map((r) => ({ name: r.owner_name || '微信用户', avatarUrl: r.avatar_url, score: r.score, stars: r.stars, cleared: r.cleared }))
-      : MOCK;
+      : [];
     const me: RankRow = {
       name: profileService.nickName,
       avatarUrl: profileService.avatarUrl,
@@ -118,12 +107,13 @@ export class LeaderboardPage extends Page {
     this.ctx.audio.playBgm('bgm_home');
     if (this.remoteLoaded) return;
     this.remoteLoaded = true;
-    loadRemoteLeaderboard().then((rows) => {
-      if (!rows.length || !this.node.isValid) return;
+    const finish = (rows: RemoteRankRow[]) => {
+      if (!this.node.isValid) return;
       this.remoteRows = rows;
       this.node.removeAllChildren();
       this.build();
-    }).catch(() => { /* 断网时保留示例榜单 */ });
+    };
+    loadRemoteLeaderboard().then(finish).catch(() => finish([]));
   }
 
   onHide(): void {
