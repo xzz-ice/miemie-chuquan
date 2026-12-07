@@ -10,6 +10,7 @@ import { profileService } from '../core/ProfileService';
 import { buildBackdrop } from '../ui/Backdrop';
 import { col, PALETTE } from '../ui/Theme';
 import { text, uiNode } from '../ui/UIKit';
+import { button, card } from '../ui/Widgets';
 
 const { ccclass } = _decorator;
 
@@ -20,6 +21,9 @@ const REWARDED_AD_UNIT_ID = '';
 export class GameApp extends Component {
   private ctx: AppContext | null = null;
   private booting = false;
+  /** 隐私授权挂起的 resolver，需由用户点击弹窗按钮后 resolve */
+  private privacyResolver: ((arg: { event: string }) => void) | null = null;
+  private privacyMask: Node | null = null;
 
   async start(): Promise<void> {
     if (this.booting) return;
@@ -77,6 +81,9 @@ export class GameApp extends Component {
     ctx.router = router;
     this.ctx = ctx;
 
+    // 必须在任何隐私接口（授权按钮/getUserInfo）之前注册，否则真机会报 errno=1026
+    this.registerPrivacyAuthorization();
+
     // 已授权用户按官方推荐用 wx.getUserInfo 刷新昵称/头像；拿不到资料时自动重拉授权按钮
     // 重试按钮覆盖首页「开始游戏」位置，避免原生按钮随机遮挡页面
     const homeTop = height / 2 - this.getTopSafeArea(width, height);
@@ -91,6 +98,74 @@ export class GameApp extends Component {
     const startPage = this.startPage();
     router.go(startPage);
 
+  }
+
+  /** 注册隐私授权事件：必须在隐私接口调用前完成，否则真机报 errno=1026 */
+  private registerPrivacyAuthorization(): void {
+    const wxsys = (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.onNeedPrivacyAuthorization !== 'function') return;
+    wxsys.onNeedPrivacyAuthorization((resolve: (arg: { event: string }) => void, info: any) => {
+      console.log('[隐私调试] 需要授权，触发接口=', info?.referrer);
+      this.privacyResolver = resolve;
+      try { resolve({ event: 'exposureAuthorization' }); } catch (err) { console.warn('[隐私调试] 曝光上报失败', err); }
+      this.showPrivacyPopup();
+    });
+  }
+
+  /** 自定义隐私弹窗：同意后 resolve 放行原授权操作，拒绝则放弃 */
+  private showPrivacyPopup(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.closePrivacyPopup();
+
+    const mask = uiNode('privacy-mask', ctx.overlay, ctx.width, ctx.height);
+    const g = mask.addComponent(Graphics);
+    g.fillColor = col('#1F1A12', 150);
+    g.fillRect(-ctx.width / 2, -ctx.height / 2, ctx.width, ctx.height);
+    this.privacyMask = mask;
+
+    const panel = card(mask, { w: 600, h: 430, r: 32 });
+    panel.setPosition(0, 0, 0);
+    text(panel, '隐私保护指引', { size: 38, bold: true, color: PALETTE.brown, y: 158 });
+    text(panel, '为了展示你的头像和昵称、同步排行榜成绩，需要你同意《隐私保护指引》。', {
+      size: 24, color: PALETTE.brownSoft, y: 62, width: 520, align: 'center', lineHeight: 36,
+    });
+    button(panel, {
+      w: 460, h: 64, y: 6, label: '查看《隐私保护指引》', size: 22, primary: false,
+      onTap: () => {
+        const wxsys = (globalThis as any).wx;
+        if (wxsys && typeof wxsys.openPrivacyContract === 'function') {
+          wxsys.openPrivacyContract({ fail: () => { /* 用户取消查看 */ } });
+        }
+      },
+    });
+    button(panel, {
+      w: 240, h: 80, x: -126, y: -108, label: '暂不同意', size: 26, primary: false,
+      onTap: () => this.resolvePrivacy(false),
+    });
+    button(panel, {
+      w: 240, h: 80, x: 126, y: -108, label: '同意并继续', size: 26, primary: true,
+      onTap: () => this.resolvePrivacy(true),
+    });
+  }
+
+  private resolvePrivacy(agree: boolean): void {
+    const resolver = this.privacyResolver;
+    this.privacyResolver = null;
+    this.closePrivacyPopup();
+    if (!resolver) return;
+    try {
+      resolver({ event: agree ? 'agree' : 'disagree' });
+      console.log('[隐私调试] 已上报用户选择=', agree ? 'agree' : 'disagree');
+    } catch (err) {
+      console.warn('[隐私调试] resolve 失败', err);
+    }
+    if (!agree) this.ctx?.router.toast('未同意隐私指引，暂不使用头像昵称');
+  }
+
+  private closePrivacyPopup(): void {
+    if (this.privacyMask && this.privacyMask.isValid) this.privacyMask.destroy();
+    this.privacyMask = null;
   }
 
   /** 调试/截图用：?page=levels|daily|album|settings|expert */
