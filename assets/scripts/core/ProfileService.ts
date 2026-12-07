@@ -103,35 +103,59 @@ class ProfileService {
   /**
    * 已授权时按官方推荐用 wx.getSetting + wx.getUserInfo 刷新资料。
    * 按钮授权只在首次使用；之后昵称/头像可能被用户修改，需重新获取。
+   * 注意：部分真机 getSetting 返回 auth_item 数组而非 authSetting，且不含 userInfo 项，
+   * 因此不能因判定失败就跳过 getUserInfo，否则头像永远不刷新。
    */
   refreshIfAuthorized(onUpdated?: (p: WechatProfile) => void): void {
     const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
-    if (!wxsys || typeof wxsys.getSetting !== 'function' || typeof wxsys.getUserInfo !== 'function') return;
+    if (!wxsys || typeof wxsys.getUserInfo !== 'function') return;
+
+    const fetch = () => {
+      wxsys.getUserInfo({
+        success: (res: any) => {
+          let info = res?.userInfo;
+          if (!info && typeof res?.rawData === 'string') {
+            try { info = JSON.parse(res.rawData); } catch { /* ignore */ }
+          }
+          if (!info) { console.warn('[授权调试] getUserInfo 无 userInfo'); return; }
+          const next: WechatProfile = {
+            nickName: info.nickName || '微信用户',
+            avatarUrl: info.avatarUrl || '',
+            gender: info.gender ?? 0,
+          };
+          console.log('[授权调试] getUserInfo 刷新 avatarUrl=', next.avatarUrl || '(空)');
+          // 未授权时接口可能返回匿名资料，忽略以免覆盖真实缓存
+          if (next.nickName === '微信用户' && !next.avatarUrl) {
+            console.warn('[授权调试] 返回匿名资料，忽略');
+            return;
+          }
+          const changed = !this.cached
+            || next.nickName !== this.cached.nickName
+            || next.avatarUrl !== this.cached.avatarUrl
+            || next.gender !== this.cached.gender;
+          this.cached = next;
+          try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(next)); } catch { /* ignore */ }
+          if (changed && onUpdated) onUpdated(next);
+        },
+        fail: (err: any) => console.warn('[授权调试] getUserInfo 失败', err?.errMsg || err),
+      });
+    };
+
+    console.log('[授权调试] 启动缓存头像=', this.cached?.avatarUrl || '(无缓存)');
+    if (typeof wxsys.getSetting !== 'function') { fetch(); return; }
     wxsys.getSetting({
       success: (setting: any) => {
-        if (setting?.authSetting?.['scope.userInfo'] !== true) return;
-        wxsys.getUserInfo({
-          success: (res: any) => {
-            const info = res?.userInfo;
-            if (!info) return;
-            const next: WechatProfile = {
-              nickName: info.nickName || '微信用户',
-              avatarUrl: info.avatarUrl || '',
-              gender: info.gender ?? 0,
-            };
-            console.log('[授权调试] getUserInfo 刷新 avatarUrl=', next.avatarUrl || '(空)');
-            const changed = !this.cached
-              || next.nickName !== this.cached.nickName
-              || next.avatarUrl !== this.cached.avatarUrl
-              || next.gender !== this.cached.gender;
-            this.cached = next;
-            try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(next)); } catch { /* ignore */ }
-            if (changed && onUpdated) onUpdated(next);
-          },
-          fail: (err: any) => console.warn('[授权调试] getUserInfo 失败', err?.errMsg || err),
-        });
+        const byObject = setting?.authSetting?.['scope.userInfo'] === true;
+        const byList = Array.isArray(setting?.auth_item)
+          && setting.auth_item.some((i: any) => i?.scope === 'scope.userInfo' && Number(i?.state) === 1);
+        const scopes = Array.isArray(setting?.auth_item)
+          ? setting.auth_item.map((i: any) => `${i?.scope}:${i?.state}`).join(',')
+          : Object.keys(setting?.authSetting ?? {}).join(',');
+        console.log('[授权调试] getSetting 判定已授权=', byObject || byList, '| scopes=', scopes);
+        // 判定仅用于诊断：部分真机不返回 userInfo 项，仍需继续调用 getUserInfo
+        fetch();
       },
-      fail: (err: any) => console.warn('[授权调试] getSetting 失败', err?.errMsg || err),
+      fail: (err: any) => { console.warn('[授权调试] getSetting 失败', err?.errMsg || err); fetch(); },
     });
   }
 

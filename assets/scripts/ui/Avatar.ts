@@ -4,6 +4,7 @@ import { image, uiNode } from './UIKit';
 import { AppContext } from '../app/AppContext';
 
 const cache = new Map<string, SpriteFrame | null>();
+const loggedUrls = new Set<string>();
 
 function normalizeUrl(url: string): string {
   const s = (url || '').trim();
@@ -55,6 +56,10 @@ export function avatar(ctx: AppContext, parent: Node, url: string | null | undef
   if (fallback) image(root, fallback, size - 4, size - 4, 0, 0);
 
   const finalUrl = normalizeUrl(url || '');
+  if (!loggedUrls.has(finalUrl)) {
+    loggedUrls.add(finalUrl);
+    console.log('[头像调试] 渲染头像 URL=', finalUrl || '(空)');
+  }
   if (!finalUrl) return root;
 
   if (cache.has(finalUrl)) {
