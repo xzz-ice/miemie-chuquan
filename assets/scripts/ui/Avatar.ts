@@ -1,9 +1,31 @@
-import { Graphics, Node, Sprite, UITransform, assetManager, ImageAsset, SpriteFrame, Texture2D } from 'cc';
+import { Graphics, Node, Sprite, UITransform, SpriteFrame, Texture2D } from 'cc';
 import { col, PALETTE } from './Theme';
 import { image, uiNode } from './UIKit';
 import { AppContext } from '../app/AppContext';
 
 const cache = new Map<string, SpriteFrame | null>();
+
+function normalizeUrl(url: string): string {
+  const s = (url || '').trim();
+  // 授权回调偶尔返回 http 头像；微信真机强制 https，直接转协议可救回一部分
+  if (s.indexOf('http://') === 0 && s.indexOf('http://tmp/') !== 0) {
+    return 'https://' + s.slice(7);
+  }
+  return s;
+}
+
+function toSpriteFrame(img: any): SpriteFrame | null {
+  try {
+    const tex = new Texture2D();
+    tex.image = img;
+    const sf = new SpriteFrame();
+    sf.texture = tex;
+    return sf;
+  } catch (err) {
+    console.warn('[头像调试] 生成纹理失败', err);
+    return null;
+  }
+}
 
 function paintPic(root: Node, sf: SpriteFrame, size: number): void {
   const old = root.getChildByName('avatar-pic');
@@ -31,37 +53,67 @@ export function avatar(ctx: AppContext, parent: Node, url: string | null | undef
 
   const fallback = ctx.hub.frame('default_avatar');
   if (fallback) image(root, fallback, size - 4, size - 4, 0, 0);
-  if (!url) return root;
 
-  if (cache.has(url)) {
-    const cached = cache.get(url);
+  const finalUrl = normalizeUrl(url || '');
+  if (!finalUrl) return root;
+
+  if (cache.has(finalUrl)) {
+    const cached = cache.get(finalUrl);
     if (cached) paintPic(root, cached, size - 4);
     return root;
   }
-  // 微信小游戏头像 URL 是 CGI 动态图，用 wx.createImage 加载最可靠（Cocos loadRemote 的 ext 会失败）
-  const wxsys = (globalThis as any).wx;
-  if (wxsys && typeof wxsys.createImage === 'function') {
+
+  const apply = (sf: SpriteFrame | null) => {
+    cache.set(finalUrl, sf);
+    if (sf && root.isValid) paintPic(root, sf, size - 4);
+  };
+
+  const loadByImage = (src: string, onFail: (err: any) => void) => {
+    const wxsys = (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.createImage !== 'function') { onFail('wx.createImage 不可用'); return; }
     const img = wxsys.createImage();
-    img.onload = () => {
-      if (!root.isValid) return;
-      const tex = new Texture2D();
-      tex.image = img;
-      const sf = new SpriteFrame();
-      sf.texture = tex;
-      cache.set(url, sf);
-      paintPic(root, sf, size - 4);
-    };
-    img.onerror = () => { cache.set(url, null); };
-    img.src = url;
+    img.onload = () => apply(toSpriteFrame(img));
+    img.onerror = (err: any) => onFail(err?.errMsg || err || 'image onerror');
+    img.src = src;
+  };
+
+  const wxsys = (globalThis as any).wx;
+  const canDownload = finalUrl.indexOf('http') === 0 && finalUrl.indexOf('http://tmp/') !== 0
+    && !!wxsys && typeof wxsys.downloadFile === 'function';
+  if (canDownload) {
+    // 微信真机：头像 CDN 常不在 image 直连白名单，downloadFile 走文件下载更稳
+    wxsys.downloadFile({
+      url: finalUrl,
+      success: (res: any) => {
+        if (res?.statusCode === 200 && res?.tempFilePath) {
+          loadByImage(res.tempFilePath, (err) => {
+            console.warn('[头像调试] 本地临时图渲染失败，回退直连', finalUrl, err);
+            loadByImage(finalUrl, (e2) => {
+              console.warn('[头像调试] 头像直连也失败', finalUrl, e2);
+              apply(null);
+            });
+          });
+        } else {
+          loadByImage(finalUrl, (err) => {
+            console.warn('[头像调试] downloadFile 状态异常且直连失败', finalUrl, res?.statusCode, err);
+            apply(null);
+          });
+        }
+      },
+      fail: (err: any) => {
+        console.warn('[头像调试] downloadFile 失败，回退直连', finalUrl, err?.errMsg || err);
+        loadByImage(finalUrl, (e2) => {
+          console.warn('[头像调试] 头像直连也失败', finalUrl, e2);
+          apply(null);
+        });
+      },
+    });
     return root;
   }
-  assetManager.loadRemote<ImageAsset>(url, { ext: '.png' }, (err, img) => {
-    if (!root.isValid) return;
-    if (err || !img) { cache.set(url, null); return; }
-    const sf = new SpriteFrame();
-    sf.texture = img.texture;
-    cache.set(url, sf);
-    paintPic(root, sf, size - 4);
+
+  loadByImage(finalUrl, (err) => {
+    console.warn('[头像调试] 头像加载失败', finalUrl, err);
+    apply(null);
   });
   return root;
 }

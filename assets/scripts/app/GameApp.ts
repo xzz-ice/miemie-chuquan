@@ -5,7 +5,8 @@ import { AssetHub } from '../core/AssetHub';
 import { AudioBus } from '../core/AudioBus';
 import { Progress } from '../core/Progress';
 import { AdManager } from '../core/AdManager';
-import { loadRemoteProgress, flushPendingReports } from '../cloud/CloudSync';
+import { loadRemoteProgress, flushPendingReports, saveRemoteScore } from '../cloud/CloudSync';
+import { profileService } from '../core/ProfileService';
 import { buildBackdrop } from '../ui/Backdrop';
 import { col, PALETTE } from '../ui/Theme';
 import { text, uiNode } from '../ui/UIKit';
@@ -75,6 +76,14 @@ export class GameApp extends Component {
     const router = new Router(ctx);
     ctx.router = router;
     this.ctx = ctx;
+
+    // 已授权用户按官方推荐用 wx.getUserInfo 刷新昵称/头像，资料变更后同步榜单
+    profileService.refreshIfAuthorized(() => {
+      saveRemoteScore(
+        progress.totalStars() * 10 + progress.clearedCount() * 3,
+        progress.totalStars(), progress.clearedCount(),
+      ).catch(() => { /* 断网时下次再同步 */ });
+    });
 
     const startPage = this.startPage();
     router.go(startPage);

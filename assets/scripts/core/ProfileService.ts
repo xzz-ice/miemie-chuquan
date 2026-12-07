@@ -87,6 +87,7 @@ class ProfileService {
         const profile: WechatProfile | null = info
           ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '', gender: info.gender ?? 0 }
           : null;
+        console.log('[授权调试] 按钮回调 avatarUrl=', profile?.avatarUrl || '(空)');
         if (profile) {
           this.cached = profile;
           try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
@@ -97,6 +98,41 @@ class ProfileService {
     } catch {
       onDone(null);
     }
+  }
+
+  /**
+   * 已授权时按官方推荐用 wx.getSetting + wx.getUserInfo 刷新资料。
+   * 按钮授权只在首次使用；之后昵称/头像可能被用户修改，需重新获取。
+   */
+  refreshIfAuthorized(onUpdated?: (p: WechatProfile) => void): void {
+    const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.getSetting !== 'function' || typeof wxsys.getUserInfo !== 'function') return;
+    wxsys.getSetting({
+      success: (setting: any) => {
+        if (setting?.authSetting?.['scope.userInfo'] !== true) return;
+        wxsys.getUserInfo({
+          success: (res: any) => {
+            const info = res?.userInfo;
+            if (!info) return;
+            const next: WechatProfile = {
+              nickName: info.nickName || '微信用户',
+              avatarUrl: info.avatarUrl || '',
+              gender: info.gender ?? 0,
+            };
+            console.log('[授权调试] getUserInfo 刷新 avatarUrl=', next.avatarUrl || '(空)');
+            const changed = !this.cached
+              || next.nickName !== this.cached.nickName
+              || next.avatarUrl !== this.cached.avatarUrl
+              || next.gender !== this.cached.gender;
+            this.cached = next;
+            try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(next)); } catch { /* ignore */ }
+            if (changed && onUpdated) onUpdated(next);
+          },
+          fail: (err: any) => console.warn('[授权调试] getUserInfo 失败', err?.errMsg || err),
+        });
+      },
+      fail: (err: any) => console.warn('[授权调试] getSetting 失败', err?.errMsg || err),
+    });
   }
 
   /** 页面销毁或不再需要时移除原生按钮 */
