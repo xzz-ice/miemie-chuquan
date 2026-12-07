@@ -78,21 +78,8 @@ export class LeaderboardPage extends Page {
     this.avatarBtnX = -242;
     this.avatarBtnY = (top - 520 * k) - 370;
     avatar(ctx, mine, me.avatarUrl, 76, this.avatarBtnX, 0);
-    const wxsys = (globalThis as any).wx;
-    if (wxsys && typeof wxsys.createUserInfoButton === 'function') {
-      profileService.request(this.avatarBtnX, this.avatarBtnY, 76, 76, (p) => {
-        if (!this.node.isValid) return;
-        if (p) {
-          ctx.router.toast('头像已更新');
-          saveRemoteScore(myScore, ctx.progress.totalStars(), ctx.progress.clearedCount())
-            .catch(() => { /* 断网时下次再同步 */ });
-          this.remoteLoaded = false;
-          this.node.removeAllChildren();
-          this.build();
-        } else {
-          ctx.router.toast('未授权，使用默认头像');
-        }
-      });
+    if (!profileService.profile) {
+      text(mine, '点击头像授权', { size: 18, color: PALETTE.greenDark, align: 'center', x: -242, y: -48 });
     }
 
     text(mine, `我的当前排名：第 ${myRank} 名`, {
@@ -109,15 +96,42 @@ export class LeaderboardPage extends Page {
     });
   }
 
+  /** 每次进入页面都挂授权按钮（onHide 会销毁原生按钮，必须重建） */
+  private ensureAuthButton(): void {
+    if (profileService.profile || this.remoteRows === null) return;
+    const wxsys = (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.createUserInfoButton !== 'function') return;
+    const ctx = this.ctx;
+    profileService.request(this.avatarBtnX, this.avatarBtnY, 76, 76, (p) => {
+      if (!this.node.isValid) return;
+      if (p) {
+        ctx.router.toast('授权成功');
+        saveRemoteScore(
+          ctx.progress.totalStars() * 10 + ctx.progress.clearedCount() * 3,
+          ctx.progress.totalStars(), ctx.progress.clearedCount(),
+        ).catch(() => { /* 断网时下次再同步 */ });
+        this.node.removeAllChildren();
+        this.build();
+        this.ensureAuthButton();
+      } else {
+        ctx.router.toast('未授权，使用默认头像');
+      }
+    });
+  }
+
   onShow(): void {
     this.ctx.audio.playBgm('bgm_home');
-    if (this.remoteLoaded) return;
+    if (this.remoteLoaded) {
+      this.ensureAuthButton();
+      return;
+    }
     this.remoteLoaded = true;
     const finish = (rows: RemoteRankRow[]) => {
       if (!this.node.isValid) return;
       this.remoteRows = rows;
       this.node.removeAllChildren();
       this.build();
+      this.ensureAuthButton();
     };
     loadRemoteLeaderboard().then(finish).catch(() => finish([]));
   }
