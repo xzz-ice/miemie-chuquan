@@ -267,7 +267,7 @@ export function backButton(
   back.setPosition(x, y, 0);
 
   const arrow = uiNode('back-arrow', back, iconSize, iconSize);
-  arrow.setPosition(-w / 2 + iconSize / 2 + 4, 0, 0);
+  arrow.setPosition(-w / 2 + iconSize / 2 + 14, 0, 0);
   const g = arrow.addComponent(Graphics);
   g.strokeColor = col(PALETTE.brownSoft);
   g.lineWidth = 6;
@@ -277,9 +277,9 @@ export function backButton(
   g.lineTo(4, -a);
   g.stroke();
 
-  // 箭头绘制尖端在节点中心 +4px；节点中心 = -w/2 + iconSize/2 + 4
-  // 尖端绝对位置 = -w/2 + iconSize/2 + 8；文字左边缘留 5px
-  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -w / 2 + iconSize / 2 + 13 });
+  // 箭头绘制尖端在节点中心 +4px；节点中心 = -w/2 + iconSize/2 + 14
+  // 尖端绝对位置 = -w/2 + iconSize/2 + 18；文字左边缘留 5px
+  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -w / 2 + iconSize / 2 + 23 });
   onTap(back, onTapBack);
   return back;
 }
