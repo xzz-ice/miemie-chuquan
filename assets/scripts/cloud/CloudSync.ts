@@ -179,19 +179,30 @@ export async function saveRemoteProgress(data: ProgressData): Promise<void> {
   } catch { /* 断网时保留本地 */ }
 }
 
-/** 保存总榜分数 */
+/** 保存总榜分数：并发加锁 + 按本人文档 upsert，避免重复写入 */
+let scoreSaving: Promise<void> | null = null;
 export async function saveRemoteScore(score: number, stars: number, cleared: number): Promise<void> {
-  if (!await ensureSignedIn()) return;
-  const payload = {
-    score, stars, cleared,
-    ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
-    updatedAt: db.serverDate(),
-  };
-  try {
-    const res = await db.collection('player_scores').limit(1).get();
-    if (res?.data?.length) await db.collection('player_scores').doc(res.data[0]._id).update({ data: payload });
-    else await db.collection('player_scores').add({ data: payload });
-  } catch { /* ignore */ }
+  if (scoreSaving) return scoreSaving;
+  scoreSaving = (async () => {
+    if (!await ensureSignedIn()) return;
+    const payload = {
+      score, stars, cleared,
+      ownerName: nick(), avatarUrl: profileService.avatarUrl || '', gender: profileService.gender,
+      updatedAt: db.serverDate(),
+    };
+    try {
+      // 按本人昵称/头像定位；集合「所有人可读」时 limit(1).get() 会读到别人，必须过滤
+      const name = nick();
+      const res = await db.collection('player_scores')
+        .where({ ownerName: name }).orderBy('updatedAt', 'desc').limit(1).get();
+      if (res?.data?.length) {
+        await db.collection('player_scores').doc(res.data[0]._id).update({ data: payload });
+      } else {
+        await db.collection('player_scores').add({ data: payload });
+      }
+    } catch { /* ignore */ }
+  })();
+  try { await scoreSaving; } finally { scoreSaving = null; }
 }
 
 /** 保存当日挑战成绩（每人每天一条，取最高分） */
@@ -227,11 +238,19 @@ export interface RemoteRankRow {
 export async function loadRemoteLeaderboard(): Promise<RemoteRankRow[]> {
   if (!await ensureSignedIn()) return [];
   try {
-    const res = await db.collection('player_scores').orderBy('score', 'desc').limit(20).get();
-    return (res?.data ?? []).map((d: any) => ({
-      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
-      score: d.score ?? 0, stars: d.stars ?? 0, cleared: d.cleared ?? 0,
-    }));
+    const res = await db.collection('player_scores').orderBy('score', 'desc').limit(50).get();
+    // 去重：同一昵称只保留最高分那条，避免多次上报造成的重复显示
+    const best = new Map<string, RemoteRankRow>();
+    for (const d of (res?.data ?? []) as any[]) {
+      const key = d.ownerName || '微信用户';
+      const row: RemoteRankRow = {
+        owner_name: key, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
+        score: d.score ?? 0, stars: d.stars ?? 0, cleared: d.cleared ?? 0,
+      };
+      const prev = best.get(key);
+      if (!prev || row.score > prev.score) best.set(key, row);
+    }
+    return Array.from(best.values()).sort((a, b) => b.score - a.score).slice(0, 20);
   } catch { return []; }
 }
 
@@ -240,10 +259,17 @@ export async function loadDailyLeaderboard(date: string): Promise<RemoteRankRow[
   if (!await ensureSignedIn()) return [];
   try {
     const res = await db.collection('player_daily_scores')
-      .where({ challengeDate: date }).orderBy('score', 'desc').limit(20).get();
-    return (res?.data ?? []).map((d: any) => ({
-      owner_name: d.ownerName ?? null, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
-      score: d.score ?? 0, stars: d.stars ?? 0, cleared: 0,
-    }));
+      .where({ challengeDate: date }).orderBy('score', 'desc').limit(50).get();
+    const best = new Map<string, RemoteRankRow>();
+    for (const d of (res?.data ?? []) as any[]) {
+      const key = d.ownerName || '微信用户';
+      const row: RemoteRankRow = {
+        owner_name: key, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
+        score: d.score ?? 0, stars: d.stars ?? 0, cleared: 0,
+      };
+      const prev = best.get(key);
+      if (!prev || row.score > prev.score) best.set(key, row);
+    }
+    return Array.from(best.values()).sort((a, b) => b.score - a.score).slice(0, 20);
   } catch { return []; }
 }
