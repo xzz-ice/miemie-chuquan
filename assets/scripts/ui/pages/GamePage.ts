@@ -143,7 +143,7 @@ export class GamePage extends Page {
         sp.spriteFrame = frame;
         // 未获得的羊角用颜色置灰，不再切换图片
         sp.color = active ? new Color(255, 255, 255, 255) : new Color(150, 150, 150, 200);
-        n.getComponent(UITransform)!.setContentSize(44, 44);
+        n.getComponent(UITransform)!.setContentSize(44, 30); // 按羊角图 102×69 宽高比，避免拉伸
       } else {
         const g = n.addComponent(Graphics);
         g.fillColor = col(active ? PALETTE.gold : '#D8D4C6');

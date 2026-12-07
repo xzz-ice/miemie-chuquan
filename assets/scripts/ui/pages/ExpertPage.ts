@@ -47,7 +47,7 @@ export class ExpertPage extends Page {
     if (mainCleared) {
       unlockedMax = OPEN_FROM; // 至少解锁第一关
       for (let n = OPEN_FROM; n <= OPEN_TO; n++) {
-        const id = `L${String(n).padStart(3, '0')}`;
+        const id = `E${n - OPEN_FROM + 1}`;
         if (ctx.progress.isCleared(id)) {
           unlockedMax = Math.max(unlockedMax, n + 1);
         }
@@ -68,7 +68,7 @@ export class ExpertPage extends Page {
         x,
         y,
         index: number,
-        stars: ctx.progress.starsOf(`L${String(number).padStart(3, '0')}`),
+        stars: ctx.progress.starsOf(`E${number - OPEN_FROM + 1}`),
         locked,
         size: chipSize,
         onTap: () => {

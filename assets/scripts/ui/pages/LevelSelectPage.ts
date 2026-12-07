@@ -105,7 +105,7 @@ export class LevelSelectPage extends Page {
     const gap = 22;
     for (let i = 0; i < PER_CHAPTER; i++) {
       const index = chapterStart + i;
-      const levelId = `L${String(index).padStart(3, '0')}`;
+      const levelId = `L${index}`; // 与关卡数据 id 一致（L1, L2...），否则星级读不到
       const row = i < 5 ? 0 : 1;
       const colIndex = i % 5;
       const x = (colIndex - 2) * (chipSize + gap);

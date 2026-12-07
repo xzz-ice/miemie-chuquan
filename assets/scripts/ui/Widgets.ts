@@ -203,7 +203,7 @@ export interface HornWalletHandle {
 export function hornWallet(ctx: AppContext, parent: Node, x: number, y: number): HornWalletHandle {
   const root = uiNode('horn-wallet', parent, 150, 56);
   root.setPosition(x, y, 0);
-  image(root, ctx.hub.frame('icon_horn_active'), 40, 40, -54, 0);
+  image(root, ctx.hub.frame('icon_horn_active'), 40, 27, -54, 0); // 保持宽高比
   const count = text(root, String(ctx.progress.hornCount), {
     size: 28, bold: true, color: PALETTE.brown, align: 'left', x: -22,
   });
