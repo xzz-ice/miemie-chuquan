@@ -80,16 +80,31 @@ class ProfileService {
         },
       });
       this.button.onTap((res: any) => {
-        const info = res?.userInfo;
-        const profile: WechatProfile | null = info
-          ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '', gender: info.gender ?? 0 }
-          : null;
-        if (profile) {
-          this.cached = profile;
-          try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
+        const finish = (info: any) => {
+          const profile: WechatProfile | null = info
+            ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '', gender: info.gender ?? 0 }
+            : null;
+          if (profile) {
+            this.cached = profile;
+            try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
+          }
+          this.destroyButton();
+          onDone(profile);
+        };
+        // 新版基础库：button 回调不再带 userInfo，需再调 getUserProfile 才会弹授权窗
+        const direct = res?.userInfo;
+        if (direct) { finish(direct); return; }
+        if (typeof wxsys.getUserProfile === 'function') {
+          try {
+            wxsys.getUserProfile({
+              desc: '用于展示你的头像和昵称',
+              success: (r: any) => finish(r?.userInfo ?? null),
+              fail: () => finish(null),
+            });
+            return;
+          } catch { /* 落到下面的失败处理 */ }
         }
-        this.destroyButton();
-        onDone(profile);
+        finish(null);
       });
     } catch {
       onDone(null);
