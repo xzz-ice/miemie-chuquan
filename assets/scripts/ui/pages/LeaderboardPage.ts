@@ -95,8 +95,8 @@ export class LeaderboardPage extends Page {
     text(mine, `积分 ${myScore} · 通关 ${ctx.progress.clearedCount()} 关 · 星星 ${ctx.progress.totalStars()}`, {
       size: 20, color: PALETTE.brownSoft, align: 'left', x: -185, y: -20, width: 420,
     });
-    // 昵称文案与上方积分文案间距增加 5px
-    text(mine, me.name, { size: 20, color: PALETTE.greenDark, align: 'left', x: -185, y: -47, width: 420 });
+    // 昵称文案与上方积分文案的视觉上间距为 5px（两行 lineHeight 均为 25，中心距 30）
+    text(mine, me.name, { size: 20, color: PALETTE.greenDark, align: 'left', x: -185, y: -50, width: 420 });
 
     button(this.node, {
       w: 420, h: 88, y: ctx.bottomY + 120, label: '返回首页', size: 30, primary: false,
