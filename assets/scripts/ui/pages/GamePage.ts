@@ -350,14 +350,12 @@ export class GamePage extends Page {
       });
     } else {
       const hasHorn = ctx.progress.hornCount > 0;
-      button(panel, {
-        w: 420, h: 96, y: 160, label: hasHorn ? '使用羊角恢复' : '看视频获取羊角', size: 30,
-        onTap: () => {
-          ctx.audio.click();
-          if (hasHorn) this.onUseHorn();
-          else this.onWatchVideo();
-        },
-      });
+      if (hasHorn) {
+        button(panel, {
+          w: 420, h: 96, y: 160, label: '使用羊角恢复', size: 30,
+          onTap: () => { ctx.audio.click(); this.onUseHorn(); },
+        });
+      }
       button(panel, {
         w: 420, h: 96, y: 20, label: '重新开始', size: 30, primary: false,
         onTap: () => {

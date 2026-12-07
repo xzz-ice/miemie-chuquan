@@ -24,6 +24,8 @@ export interface ProgressData {
   collected: number;
   /** 羊角货币余额 */
   horns: number;
+  /** 每日分享弹窗上次展示日期（YYYY-MM-DD），避免每天重复弹 */
+  sharePopupDate: string;
 }
 
 export interface SettingsData {
@@ -41,6 +43,7 @@ const DEFAULT_PROGRESS: ProgressData = {
   dailyStreak: 0,
   collected: 3,
   horns: 1,
+  sharePopupDate: '',
 };
 
 export const TOTAL_LEVELS = 100;

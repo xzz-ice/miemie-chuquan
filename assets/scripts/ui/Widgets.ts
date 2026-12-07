@@ -207,21 +207,7 @@ export function hornWallet(ctx: AppContext, parent: Node, x: number, y: number):
   const count = text(root, String(ctx.progress.hornCount), {
     size: 28, bold: true, color: PALETTE.brown, align: 'left', x: -22,
   });
-  const plus = image(root, ctx.hub.frame('icon_horn_add'), 30, 30, 34, 0);
-  onTap(plus, () => {
-    ctx.audio.click();
-    ctx.router.toast('正在播放激励视频…');
-    ctx.ad.show().then((res) => {
-      if (res.status === 'success' || res.status === 'mock') {
-        ctx.progress.addHorn(1);
-        ctx.audio.play('sfx_video_reward', 0.8);
-        count.string = String(ctx.progress.hornCount);
-        ctx.router.toast('获得 1 个羊角');
-      } else {
-        ctx.router.toast('未完整观看，无法获得羊角');
-      }
-    });
-  });
+  // 前期不下放看视频/手动获取羊角入口，仅保留展示
   return {
     node: root,
     refresh() {
