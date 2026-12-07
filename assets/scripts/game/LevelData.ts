@@ -2,8 +2,9 @@ import { JsonAsset, resources } from 'cc';
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
-/** 黄帽羊从第 5 关开始出现；转向玩法预留到第 100 关及以后 */
+/** 黄帽羊从第 5 关开始出现；编队羊从第 21 关开始；转向玩法预留到第 100 关及以后 */
 export const PUSHER_UNLOCK_LEVEL = 5;
+export const FORMATION_UNLOCK_LEVEL = 21;
 export const TURN_UNLOCK_LEVEL = 100;
 
 export interface SheepDef {
@@ -11,8 +12,10 @@ export interface SheepDef {
   x: number;
   y: number;
   dir: Direction;
-  /** 品种：pusher 可撞碎木箱且不消耗羊角，每只最多撞 1 个 */
-  breed?: 'normal' | 'pusher';
+  /** 品种：pusher 可撞碎木箱且不消耗羊角，撞碎后变 normal；formation 为 3 只一排的编队羊 */
+  breed?: 'normal' | 'pusher' | 'formation';
+  /** 编队羊占 2 格整体；普通羊占 1 格 */
+  span?: number;
   /** 编队 ID：同组羊必须同步移动 */
   group?: string;
 }

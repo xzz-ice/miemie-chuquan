@@ -97,6 +97,7 @@ export class GamePage extends Page {
       {
         sheep: ctx.hub.frame('sheep_base'),
         pusher: ctx.hub.frame('sheep_pusher'),
+        formation: ctx.hub.frame('sheep_formation'),
         stone: ctx.hub.frame('obstacle_stone'),
         crate: ctx.hub.frame('obstacle_crate'),
         crateBreak: ctx.hub.frame('obstacle_crate_break'),
@@ -172,6 +173,8 @@ export class GamePage extends Page {
     else this.ctx.audio.play('sfx_adjacent_bump', 0.6);
 
     this.renderer.animateSheep(id, collided, exited, crashX, crashY).then(() => {
+      // 黄帽羊撞碎木箱后变为普通羊，换回普通贴图
+      if (crateBroken) this.renderer?.restyleSheep(id);
       // 木箱可能被推动，重绘网格层
       this.renderer?.draw();
       this.busy = false;

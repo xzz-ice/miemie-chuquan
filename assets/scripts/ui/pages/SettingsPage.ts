@@ -2,7 +2,7 @@ import { Graphics } from 'cc';
 import { AppContext } from '../../app/AppContext';
 import { Page } from '../Page';
 import { col, PALETTE } from '../Theme';
-import { text, uiNode } from '../UIKit';
+import { onTap, text, uiNode } from '../UIKit';
 import { card, hint, topBar } from '../Widgets';
 import { toggle, ToggleHandle } from '../UIKit';
 
@@ -22,7 +22,7 @@ export class SettingsPage extends Page {
 
     topBar(ctx, this.node, { title: '设置', onBack: () => ctx.router.back() });
 
-    const panel = card(this.node, { w: 670, h: 560, y: top - 470 * k });
+    const panel = card(this.node, { w: 670, h: 680, y: top - 530 * k });
 
     const header = uiNode('section', panel, 590, 64);
     header.setPosition(0, 220, 0);
@@ -67,7 +67,25 @@ export class SettingsPage extends Page {
       this.toggles.push(handle);
     });
 
-    hint(this.node, '设置自动保存到本机', top - 800 * k);
+    // 隐私保护指引：仅在此处点击才弹出，不自动弹出
+    const privacy = uiNode('privacy-row', panel, 590, 128);
+    privacy.setPosition(0, -326, 0);
+    const pg = privacy.addComponent(Graphics);
+    pg.fillColor = col(PALETTE.panel);
+    pg.roundRect(-295, -64, 590, 128, 24);
+    pg.fill();
+    pg.strokeColor = col(PALETTE.lineSoft);
+    pg.lineWidth = 2;
+    pg.roundRect(-295, -64, 590, 128, 24);
+    pg.stroke();
+    text(privacy, '隐私保护指引', { size: 32, color: PALETTE.brown, align: 'left', x: -252 });
+    text(privacy, '点击查看详情 ›', { size: 22, color: PALETTE.brownLight, align: 'right', x: 252 });
+    onTap(privacy, () => {
+      ctx.audio.click();
+      ctx.openPrivacyAuthorization?.();
+    });
+
+    hint(this.node, '设置自动保存到本机', top - 900 * k);
     text(this.node, '版本 0.1.0 · 微信小游戏', {
       size: 20,
       color: PALETTE.brownLight,

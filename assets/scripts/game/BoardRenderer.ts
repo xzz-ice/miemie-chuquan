@@ -19,6 +19,7 @@ export class BoardRenderer {
   private board: Board;
   private sheepFrame: SpriteFrame | null;
   private pusherFrame: SpriteFrame | null;
+  private formationFrame: SpriteFrame | null;
   private obstacleFrame: SpriteFrame | null;
   private crateFrame: SpriteFrame | null;
   private crateBreakFrame: SpriteFrame | null;
@@ -34,6 +35,7 @@ export class BoardRenderer {
     frames: {
       sheep: SpriteFrame | null;
       pusher: SpriteFrame | null;
+      formation: SpriteFrame | null;
       stone: SpriteFrame | null;
       crate: SpriteFrame | null;
       crateBreak: SpriteFrame | null;
@@ -46,6 +48,7 @@ export class BoardRenderer {
     this.cell = cell;
     this.sheepFrame = frames.sheep;
     this.pusherFrame = frames.pusher;
+    this.formationFrame = frames.formation;
     this.obstacleFrame = frames.stone;
     this.crateFrame = frames.crate;
     this.crateBreakFrame = frames.crateBreak;
@@ -170,16 +173,28 @@ export class BoardRenderer {
     this.sheepLayer.setSiblingIndex(this.root.children.length - 1);
   }
 
+  private frameFor(s: SheepState): SpriteFrame | null {
+    if (s.breed === 'formation' && this.formationFrame) return this.formationFrame;
+    if (s.breed === 'pusher' && this.pusherFrame) return this.pusherFrame;
+    return this.sheepFrame;
+  }
+
   private makeSheepNode(s: SheepState): Node {
     const c = this.cell;
     const box = Math.max(8, c - SHEEP_CELL_GAP);
     // 按精灵实际裁剪区域保持宽高比，长边贴合格子，短边自然留白
-    const frame = s.breed === 'pusher' && this.pusherFrame ? this.pusherFrame : this.sheepFrame;
+    const frame = this.frameFor(s);
     const ratio = frame && frame.rect.height > 0
       ? frame.rect.width / frame.rect.height
-      : 121 / 161;
-    const h = box;
-    const w = Math.max(8, Math.round(box * ratio));
+      : s.span > 1 ? 2 : 121 / 161;
+    let h = box;
+    let w = Math.max(8, Math.round(box * ratio));
+    if (s.span > 1) {
+      // 编队羊整体占 2 格：横向并排两格，旋转后自动变成纵向两格
+      const spanW = Math.max(8, c * 2 - SHEEP_CELL_GAP);
+      w = Math.max(8, Math.round(Math.min(spanW, h * ratio)));
+      h = Math.max(8, Math.round(w / ratio));
+    }
     const n = uiNode(`sheep-${s.id}`, this.sheepLayer, w, h);
 
     // 保底可见层：贴图加载/渲染失败时仍能看到羊形，不至于完全消失
@@ -206,7 +221,7 @@ export class BoardRenderer {
     }
 
     n.setRotationFromEuler(0, 0, DIR_ANGLE[s.dir]);
-    n.setPosition(this.cellX(s), this.cellY(s), 0);
+    n.setPosition(this.centerX(s), this.centerY(s), 0);
 
     n.on(Node.EventType.TOUCH_START, () => n.setScale(0.92, 0.92, 1));
     n.on(Node.EventType.TOUCH_CANCEL, () => n.setScale(1, 1, 1));
@@ -226,14 +241,23 @@ export class BoardRenderer {
     return (this.board.height * this.cell) / 2 - s.y * this.cell - this.cell / 2;
   }
 
+  /** 羊节点的视觉中心：编队羊占 2 格，中心落在两格之间 */
+  centerX(s: SheepState): number {
+    return this.cellX(s) + (s.span > 1 && (s.dir === 'up' || s.dir === 'down') ? this.cell / 2 : 0);
+  }
+
+  centerY(s: SheepState): number {
+    return this.cellY(s) - (s.span > 1 && (s.dir === 'left' || s.dir === 'right') ? this.cell / 2 : 0);
+  }
+
   /** 移动动画：把羊从旧位置平滑移动到新位置（出栏则飞离并淡出） */
   animateSheep(id: string, collided: boolean, exited: boolean, crashX?: number, crashY?: number): Promise<void> {
     const n = this.sheepNodes.get(id);
     const s = this.board.sheep(id);
     if (!n || !s) return Promise.resolve();
 
-    const tx = this.cellX(s);
-    const ty = this.cellY(s);
+    const tx = this.centerX(s);
+    const ty = this.centerY(s);
 
     if (exited) {
       // 先冲到最后格，再飞出屏幕并销毁，绝不停在可见区域
@@ -330,8 +354,19 @@ export class BoardRenderer {
         this.sheepNodes.set(s.id, n);
       }
       n.setRotationFromEuler(0, 0, DIR_ANGLE[s.dir]);
-      n.setPosition(this.cellX(s), this.cellY(s), 0);
+      n.setPosition(this.centerX(s), this.centerY(s), 0);
+      this.restyleSheep(s.id);
     }
+  }
+
+  /** 黄帽羊撞碎木箱后变普通羊：保持节点位置/旋转，只换贴图 */
+  restyleSheep(id: string): void {
+    const n = this.sheepNodes.get(id);
+    const s = this.board.sheep(id);
+    if (!n || !n.isValid || !s) return;
+    const spriteNode = n.getChildByName('sheep-sprite');
+    const sp = spriteNode?.getComponent(Sprite);
+    if (spriteNode && sp) sp.spriteFrame = this.frameFor(s);
   }
 
   /** 木箱被撞碎：在羊前方一格显示碎裂图，短暂后消失 */

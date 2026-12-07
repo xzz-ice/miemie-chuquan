@@ -3,6 +3,7 @@ import { AudioClip, resources, SpriteFrame } from 'cc';
 const IMAGE_NAMES = [
   'sheep_base',
   'sheep_pusher',
+  'sheep_formation',
   'obstacle_crate',
   'obstacle_crate_break',
   'tile_turn',

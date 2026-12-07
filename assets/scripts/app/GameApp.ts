@@ -24,6 +24,8 @@ export class GameApp extends Component {
   /** 隐私授权挂起的 resolver，需由用户点击弹窗按钮后 resolve */
   private privacyResolver: ((arg: { event: string }) => void) | null = null;
   private privacyMask: Node | null = null;
+  /** 仅设置页主动点击时才弹窗；其他隐私接口调用直接拒绝并提示去设置页 */
+  private privacyFromSettings = false;
 
   async start(): Promise<void> {
     if (this.booting) return;
@@ -79,6 +81,7 @@ export class GameApp extends Component {
 
     const router = new Router(ctx);
     ctx.router = router;
+    ctx.openPrivacyAuthorization = () => this.openPrivacyAuthorization();
     this.ctx = ctx;
 
     // 必须在任何隐私接口（授权按钮/getUserInfo）之前注册，否则真机会报 errno=1026
@@ -105,10 +108,37 @@ export class GameApp extends Component {
     const wxsys = (globalThis as any).wx;
     if (!wxsys || typeof wxsys.onNeedPrivacyAuthorization !== 'function') return;
     wxsys.onNeedPrivacyAuthorization((resolve: (arg: { event: string }) => void, info: any) => {
-      console.log('[隐私调试] 需要授权，触发接口=', info?.referrer);
+      console.log('[隐私调试] 需要授权，触发接口=', info?.referrer, '来自设置页=', this.privacyFromSettings);
+      if (!this.privacyFromSettings) {
+        // 不自动弹窗：直接拒绝并提示用户到设置页开启
+        try { resolve({ event: 'disagree' }); } catch { /* ignore */ }
+        this.ctx?.router.toast('请先在设置页同意隐私保护指引');
+        return;
+      }
       this.privacyResolver = resolve;
       try { resolve({ event: 'exposureAuthorization' }); } catch (err) { console.warn('[隐私调试] 曝光上报失败', err); }
       this.showPrivacyPopup();
+    });
+  }
+
+  /** 设置页点击「隐私保护指引」时主动拉起，不自动弹出 */
+  openPrivacyAuthorization(): void {
+    const wxsys = (globalThis as any).wx;
+    if (!wxsys || typeof wxsys.requirePrivacyAuthorize !== 'function') {
+      this.ctx?.router.toast('当前微信版本不支持隐私设置');
+      return;
+    }
+    this.privacyFromSettings = true;
+    wxsys.requirePrivacyAuthorize({
+      success: () => {
+        this.privacyFromSettings = false;
+        profileService.markPrivacyAgreed(true);
+        this.ctx?.router.toast('已同意隐私保护指引');
+        profileService.refreshIfAuthorized();
+      },
+      fail: () => {
+        this.privacyFromSettings = false;
+      },
     });
   }
 
@@ -152,7 +182,9 @@ export class GameApp extends Component {
   private resolvePrivacy(agree: boolean): void {
     const resolver = this.privacyResolver;
     this.privacyResolver = null;
+    this.privacyFromSettings = false;
     this.closePrivacyPopup();
+    profileService.markPrivacyAgreed(agree);
     if (!resolver) return;
     try {
       resolver({ event: agree ? 'agree' : 'disagree' });
@@ -160,7 +192,11 @@ export class GameApp extends Component {
     } catch (err) {
       console.warn('[隐私调试] resolve 失败', err);
     }
-    if (!agree) this.ctx?.router.toast('未同意隐私指引，暂不使用头像昵称');
+    if (agree) {
+      profileService.refreshIfAuthorized();
+    } else {
+      this.ctx?.router.toast('未同意隐私指引，暂不使用头像昵称');
+    }
   }
 
   private closePrivacyPopup(): void {

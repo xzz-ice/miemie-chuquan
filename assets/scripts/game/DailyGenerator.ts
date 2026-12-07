@@ -47,47 +47,77 @@ function pathCells(width: number, height: number, x: number, y: number, dir: Dir
   return true;
 }
 
+interface SimSheep { id: string; x: number; y: number; dir: Direction; breed: 'normal' | 'pusher'; broken: number }
+
+/** 与运行时 Board 一致的规则验证每日解序 */
+function validateSolution(sheep: SimSheep[], crates: Array<{ x: number; y: number }>, width: number, height: number, solution: string[]): boolean {
+  const alive = new Map(sheep.map((s) => [s.id, { ...s }]));
+  const crateSet = new Set(crates.map((c) => KEY(c.x, c.y)));
+  for (const id of solution) {
+    const s = alive.get(id);
+    if (!s) return false;
+    const v = DIR_VEC[s.dir];
+    let cx = s.x + v.dx, cy = s.y + v.dy;
+    let broke = false;
+    let exited = false;
+    while (inB(cx, cy, width, height)) {
+      const k = KEY(cx, cy);
+      if (crateSet.has(k)) {
+        if (s.breed !== 'pusher' || s.broken >= 1) return false;
+        crateSet.delete(k); s.broken++; s.breed = 'normal'; broke = true; break;
+      }
+      for (const t of alive.values()) {
+        if (t.id !== s.id && t.x === cx && t.y === cy) return false;
+      }
+      cx += v.dx; cy += v.dy;
+    }
+    if (!inB(cx, cy, width, height) && !broke) exited = true;
+    if (broke) { s.x = cx; s.y = cy; }
+    if (exited) alive.delete(s.id);
+  }
+  return alive.size === 0 && crateSet.size === 0;
+}
+
 /**
- * 逆序构造：每只黄帽羊最多 1 个木箱，木箱放在黄帽羊正前方；
- * 羊朝向上下左右均匀；解序保证可解。
- * 黄帽羊先撞碎木箱，其余羊按放置逆序出栏，黄帽羊最后出栏。
+ * 逆序构造每日关卡：黄帽羊破箱后变普通羊；木箱放在其前进方向路径上，
+ * 距离 2 格起，不固定在正前方 1 格；朝向均匀，解序保证可解。
  */
 export function generateLevel(seed: number, cfg: DailyConfig): LevelDef | null {
   const { width, height, sheepCount, difficulty } = cfg;
-  // 硬上限：每只黄帽羊最多撞 1 个箱子，箱子紧跟黄帽羊朝向。
   const crateCount = Math.max(0, Math.min(cfg.crateCount, 1));
   const rand = rng(seed);
-  const sheep: Array<{ id: string; x: number; y: number; dir: Direction; breed?: 'normal' | 'pusher' }> = [];
+  const sheep: SimSheep[] = [];
   const crates: Array<{ x: number; y: number; type: 'crate' }> = [];
   const occupied = new Set<string>();
 
   let pusher: { x: number; y: number; dir: Direction } | null = null;
-  for (let attempt = 0; attempt < 400 && !pusher; attempt++) {
-    const dir = DIRS[Math.floor(rand() * 4)];
-    const { dx, dy } = DIR_VEC[dir];
-    const x = 1 + Math.floor(rand() * (width - 2));
-    const y = 1 + Math.floor(rand() * (height - 2));
-    let space = 0;
-    let cx = x + dx, cy = y + dy;
-    while (inB(cx, cy, width, height)) { space++; cx += dx; cy += dy; }
-    if (space >= crateCount + 1) pusher = { x, y, dir };
-  }
-  if (!pusher) return null;
-  sheep.push({ id: 'd0', ...pusher, breed: 'pusher' });
-  occupied.add(KEY(pusher.x, pusher.y));
-
-  const px = DIR_VEC[pusher.dir].dx;
-  const py = DIR_VEC[pusher.dir].dy;
-  for (let i = 1; i <= crateCount; i++) {
-    const bx = pusher.x + px * i, by = pusher.y + py * i;
-    if (!inB(bx, by, width, height)) break;
+  let crateDist = 0;
+  if (crateCount > 0) {
+    for (let attempt = 0; attempt < 600 && !pusher; attempt++) {
+      const dir = DIRS[Math.floor(rand() * 4)];
+      const { dx, dy } = DIR_VEC[dir];
+      const x = 1 + Math.floor(rand() * (width - 2));
+      const y = 1 + Math.floor(rand() * (height - 2));
+      let space = 0;
+      let cx = x + dx, cy = y + dy;
+      while (inB(cx, cy, width, height)) { space++; cx += dx; cy += dy; }
+      if (space < 3) continue;
+      const maxDist = Math.min(4, space - 1);
+      crateDist = 2 + Math.floor(rand() * (maxDist - 1));
+      pusher = { x, y, dir };
+    }
+    if (!pusher) return null;
+    sheep.push({ id: 'd0', ...pusher, breed: 'pusher', broken: 0 });
+    occupied.add(KEY(pusher.x, pusher.y));
+    const bx = pusher.x + DIR_VEC[pusher.dir].dx * crateDist;
+    const by = pusher.y + DIR_VEC[pusher.dir].dy * crateDist;
+    if (!inB(bx, by, width, height)) return null;
     crates.push({ x: bx, y: by, type: 'crate' });
     occupied.add(KEY(bx, by));
   }
-  if (!crates.length) return null;
 
   const plan: Direction[] = [];
-  for (let i = 0; i < sheepCount - 1; i++) plan.push(DIRS[i % 4]);
+  for (let i = 0; i < sheepCount - sheep.length; i++) plan.push(DIRS[i % 4]);
   for (let i = plan.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     const tmp = plan[i]; plan[i] = plan[j]; plan[j] = tmp;
@@ -115,7 +145,7 @@ export function generateLevel(seed: number, cfg: DailyConfig): LevelDef | null {
       }
     }
     if (!best) continue;
-    sheep.push({ id: `d${placed + 1}`, ...best, breed: 'normal' });
+    sheep.push({ id: `d${placed + 1}`, ...best, breed: 'normal', broken: 0 });
     occupied.add(KEY(best.x, best.y));
     blocked.add(KEY(best.x, best.y));
     placed++;
@@ -123,9 +153,10 @@ export function generateLevel(seed: number, cfg: DailyConfig): LevelDef | null {
   if (sheep.length < sheepCount * 0.9) return null;
 
   const solution: string[] = [];
-  for (let i = 0; i < crates.length; i++) solution.push('d0');
-  for (let i = sheep.length - 1; i >= 1; i--) solution.push(sheep[i].id);
-  solution.push('d0');
+  if (pusher) solution.push('d0');
+  for (let i = sheep.length - 1; i >= (pusher ? 1 : 0); i--) solution.push(sheep[i].id);
+  if (pusher) solution.push('d0');
+  if (!validateSolution(sheep, crates, width, height, solution)) return null;
 
   const dirCount = { up: 0, right: 0, down: 0, left: 0 };
   sheep.forEach((s) => { dirCount[s.dir]++; });
@@ -136,7 +167,7 @@ export function generateLevel(seed: number, cfg: DailyConfig): LevelDef | null {
     metrics: {
       sheepCount: sheep.length, obstacleCount: crates.length,
       initialMoves: 0, blockedAtStart: sheep.length,
-      parallelWaves: 0, dirCount,
+      parallelWaves: 0, dirCount, formationCount: 0, crateDistance: crateDist,
     },
   };
 }

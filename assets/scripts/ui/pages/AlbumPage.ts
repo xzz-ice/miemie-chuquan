@@ -15,12 +15,11 @@ interface AlbumItem {
 
 /** 图鉴：只展示不同品种的小羊与道具，解锁前置灰，点击查看作用说明 */
 const ITEMS: AlbumItem[] = [
-  { name: '白绒羊', frame: 'sheep_base', need: 0, tag: '小羊', desc: '最基础的绵羊。点击后沿羊头方向直线前进，碰到障碍会停下并消耗一只羊角。' },
-  { name: '大力羊', frame: 'sheep_pusher', need: 81, tag: '小羊', desc: '头戴小黄帽的力气羊。撞到木箱时可把木箱推开一格，推箱不消耗羊角。' },
-  { name: '石头', frame: 'obstacle_stone', need: 21, tag: '道具', desc: '固定障碍。任何小羊撞上都会停下并计一次碰撞，无法移动。' },
-  { name: '木箱', frame: 'obstacle_crate', need: 81, tag: '道具', desc: '可被大力羊推动的箱子。普通羊撞上会碰撞，换成大力羊即可推开，且不消耗羊角。' },
-  { name: '转向格', frame: 'tile_turn', need: 61, tag: '道具', desc: '地面上的暖黄箭头。小羊踏入后按标识左转、右转或向后转，继续沿新方向前进。' },
-  { name: '围栏', frame: 'obstacle_fence', need: 31, tag: '道具', desc: '边缘挡板，挡住该段边界，撞上算碰撞，需要改从其他方向出栏。' },
+  { name: '白绒羊', frame: 'sheep_base', need: 1, tag: '小羊', desc: '最基础的绵羊。点击后沿羊头方向直线前进，碰到障碍会停下并消耗一只羊角。' },
+  { name: '大力羊', frame: 'sheep_pusher', need: 5, tag: '小羊', desc: '头戴小黄帽的力气羊。撞碎挡路的木箱后就会变成普通小羊；每只最多撞碎 1 个木箱，破箱不消耗羊角。' },
+  { name: '编队羊', frame: 'sheep_formation', need: 21, tag: '小羊', desc: '三只小羊并排成一队，占 2 格整体同步移动。前方任意一格被挡就整队停下，必须让出通道才能一起出栏。' },
+  { name: '木箱', frame: 'obstacle_crate', need: 5, tag: '道具', desc: '挡路的木箱。普通羊撞上会停下并消耗羊角；大力羊撞碎后木箱消失，大力羊同时变成普通小羊。' },
+  { name: '转向格', frame: 'tile_turn', need: 100, tag: '道具', desc: '地面上的暖黄箭头。小羊踏入后按标识左转、右转或向后转，继续沿新方向前进。第 100 关后才会出现。' },
 ];
 
 export class AlbumPage extends Page {
@@ -30,7 +29,7 @@ export class AlbumPage extends Page {
     const { ctx } = this;
     const top = ctx.topY - ctx.topSafeArea;
     const cleared = ctx.progress.clearedCount();
-    const unlocked = ITEMS.filter((it) => cleared >= it.need).length;
+    const unlocked = ITEMS.filter((it) => cleared + 1 >= it.need).length;
 
     topBar(ctx, this.node, {
       title: '羊圈图鉴',
@@ -52,7 +51,7 @@ export class AlbumPage extends Page {
       const cell = uiNode(`album-${i}`, panel, cardW, cardH);
       cell.setPosition(x, y, 0);
       const g = cell.addComponent(Graphics);
-      const isUnlocked = cleared >= item.need;
+      const isUnlocked = cleared + 1 >= item.need;
       g.fillColor = col(isUnlocked ? PALETTE.panelSoft : PALETTE.panelMuted);
       g.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 24);
       g.fill();
@@ -126,7 +125,7 @@ export class AlbumPage extends Page {
     }
 
     text(box, item.name, { size: 42, bold: true, color: PALETTE.brown, y: -30 });
-    text(box, unlocked ? item.desc : `${item.need} 关后解锁 · ${item.desc}`, {
+    text(box, unlocked ? item.desc : `第 ${item.need} 关解锁 · ${item.desc}`, {
       size: 25, color: PALETTE.brownSoft, y: -130, width: 520, lineHeight: 38,
     });
     const closeNode = uiNode('close', box, 200, 72);

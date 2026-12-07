@@ -6,9 +6,11 @@ export interface SheepState {
   y: number;
   dir: Direction;
   exited: boolean;
-  breed: 'normal' | 'pusher';
+  breed: 'normal' | 'pusher' | 'formation';
+  /** 编队羊占 2 格，其余占 1 格 */
+  span: number;
   group?: string;
-  /** 该黄帽羊已撞碎的木箱数；每只最多 1 个 */
+  /** 该黄帽羊已撞碎的木箱数；撞碎后品种变 normal */
   brokenCrates: number;
 }
 
@@ -52,7 +54,8 @@ export class Board {
     for (const s of def.sheep) {
       this.sheepMap.set(s.id, {
         id: s.id, x: s.x, y: s.y, dir: s.dir, exited: false,
-        breed: s.breed ?? 'normal', group: s.group, brokenCrates: 0,
+        breed: s.breed ?? 'normal', span: s.span ?? (s.breed === 'formation' ? 2 : 1),
+        group: s.group, brokenCrates: 0,
       });
     }
   }
@@ -98,10 +101,18 @@ export class Board {
     return this.turns.get(KEY(x, y));
   }
 
+  /** 羊占用的所有格子：编队羊占 2 格，横向朝上/下时并排两列，朝左/右时并排两行 */
+  occupiedCells(s: SheepState): Array<{ x: number; y: number }> {
+    if (s.span <= 1) return [{ x: s.x, y: s.y }];
+    if (s.dir === 'up' || s.dir === 'down') return [{ x: s.x, y: s.y }, { x: s.x + 1, y: s.y }];
+    return [{ x: s.x, y: s.y }, { x: s.x, y: s.y + 1 }];
+  }
+
   sheepAt(x: number, y: number): SheepState | undefined {
     if (!this.inBounds(x, y)) return undefined;
     for (const s of this.sheepMap.values()) {
-      if (!s.exited && s.x === x && s.y === y) return s;
+      if (s.exited) continue;
+      if (this.occupiedCells(s).some((c) => c.x === x && c.y === y)) return s;
     }
     return undefined;
   }
@@ -121,6 +132,36 @@ export class Board {
     let collided = false;
     let exited = false;
     let crateTo: { from: string; toX: number; toY: number } | undefined;
+    const v0 = DIR_VEC[s.dir];
+
+    // 编队羊占 2 格整体同步移动：前方两格都畅通才前进，任一被挡即整体停下
+    if (s.span > 1) {
+      const cells = this.occupiedCells(s);
+      let steps = 0;
+      let collided = false;
+      for (;;) {
+        const fronts = cells.map((c) => ({ x: c.x + v0.dx * (steps + 1), y: c.y + v0.dy * (steps + 1) }));
+        if (fronts.every((f) => !this.inBounds(f.x, f.y))) break;
+        if (fronts.some((f) => !this.inBounds(f.x, f.y))) { collided = true; break; }
+        let stop = false;
+        for (const f of fronts) {
+          const cell = this.grid[f.y][f.x];
+          if (cell === 'stone' || cell === 'crate') { stop = true; break; }
+          if (this.aliveSheep().some((t) => !ignoreIds.has(t.id)
+            && this.occupiedCells(t).some((c) => c.x === f.x && c.y === f.y))) { stop = true; break; }
+        }
+        if (stop) { collided = true; break; }
+        steps++;
+      }
+      s.x = start.x;
+      s.y = start.y;
+      s.dir = start.dir;
+      return {
+        x: start.x + v0.dx * steps, y: start.y + v0.dy * steps, dir,
+        collided, exited: !collided, steps,
+      };
+    }
+
     const visited = new Set<string>();
 
     for (;;) {
@@ -140,7 +181,8 @@ export class Board {
         crateTo = { from: KEY(nx, ny), toX: nx, toY: ny };
         break;
       }
-      const blocker = this.aliveSheep().find((t) => !ignoreIds.has(t.id) && t.x === nx && t.y === ny);
+      const blocker = this.aliveSheep().find((t) => !ignoreIds.has(t.id)
+        && this.occupiedCells(t).some((c) => c.x === nx && c.y === ny));
       if (blocker) { collided = true; break; }
       cx = nx;
       cy = ny;
@@ -180,6 +222,8 @@ export class Board {
         if (r.crateTo.toX === fx && r.crateTo.toY === fy) {
           crateBroken = true; // 撞碎：木箱消失，羊不前进
           t.sheep.brokenCrates++;
+          // 黄帽羊撞碎木箱后变为普通小羊，之后遇到木箱一律被挡
+          t.sheep.breed = 'normal';
         } else {
           this.grid[r.crateTo.toY][r.crateTo.toX] = 'crate';
           crateMoved = true;
@@ -199,7 +243,7 @@ export class Board {
     const sheep = this.allSheep()
       .slice()
       .sort((a, b) => a.id.localeCompare(b.id))
-      .map((s) => `${s.id}:${s.x},${s.y},${s.dir},${s.exited ? 1 : 0},${s.breed},${s.group ?? ''},${s.brokenCrates}`)
+      .map((s) => `${s.id}:${s.x},${s.y},${s.dir},${s.exited ? 1 : 0},${s.breed},${s.span},${s.group ?? ''},${s.brokenCrates}`)
       .join('|');
     const crates: string[] = [];
     for (let y = 0; y < this.height; y++) {
@@ -216,11 +260,12 @@ export class Board {
     this.sheepMap.clear();
     for (const p of sheepPart.split('|')) {
       if (!p) continue;
-      const [id, pos, dir, ex, breed, group, broken] = p.split(':');
+      const [id, pos, dir, ex, breed, span, group, broken] = p.split(':');
       const [x, y] = pos.split(',').map(Number);
       this.sheepMap.set(id, {
         id, x, y, dir: dir as Direction, exited: ex === '1',
-        breed: (breed as SheepState['breed']) || 'normal', group: group || undefined,
+        breed: (breed as SheepState['breed']) || 'normal',
+        span: Number(span || 1) || 1, group: group || undefined,
         brokenCrates: Number(broken || 0) || 0,
       });
     }
@@ -237,16 +282,36 @@ export class Board {
     // 路径含转向格时方向会变化，精确判定较复杂；保守返回 true，不误判死锁
     if (this.turns.size > 0) return true;
     const v = DIR_VEC[s.dir];
+    const alive = this.aliveSheep();
+
+    // 编队羊：两格并排同步前进，任一格路径被挡即不可出栏
+    if (s.span > 1) {
+      const cells = this.occupiedCells(s);
+      let step = 1;
+      for (;;) {
+        const fronts = cells.map((c) => ({ x: c.x + v.dx * step, y: c.y + v.dy * step }));
+        if (fronts.every((f) => !this.inBounds(f.x, f.y))) return true;
+        if (fronts.some((f) => !this.inBounds(f.x, f.y))) return false;
+        for (const f of fronts) {
+          const cell = this.grid[f.y][f.x];
+          if (cell === 'stone' || cell === 'crate') return false;
+          if (alive.some((t) => t.id !== s.id
+            && this.occupiedCells(t).some((c) => c.x === f.x && c.y === f.y))) return false;
+        }
+        step++;
+      }
+    }
+
     let cx = s.x + v.dx;
     let cy = s.y + v.dy;
-    const alive = this.aliveSheep();
     for (;;) {
       if (!this.inBounds(cx, cy)) return true;
       const cell = this.grid[cy][cx];
       if (cell === 'stone') return false;
       // 黄帽羊最多撞碎 1 个木箱；已撞过则木箱是硬阻挡
       if (cell === 'crate') return s.breed === 'pusher' && s.brokenCrates < 1;
-      if (alive.some((t) => t.id !== s.id && t.x === cx && t.y === cy)) return false;
+      if (alive.some((t) => t.id !== s.id
+        && this.occupiedCells(t).some((c) => c.x === cx && c.y === cy))) return false;
       cx += v.dx;
       cy += v.dy;
     }

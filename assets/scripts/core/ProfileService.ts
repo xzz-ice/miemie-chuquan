@@ -3,6 +3,7 @@ import { sys, view } from 'cc';
 declare const wx: any;
 
 const KEY_PROFILE = 'mmcq_profile_v1';
+const KEY_PRIVACY = 'mmcq_privacy_agreed_v1';
 const MAX_AUTO_RETRY = 2;
 
 export interface WechatProfile {
@@ -47,6 +48,15 @@ class ProfileService {
 
   get gender(): number {
     return this.cached?.gender ?? 0;
+  }
+
+  /** 用户是否在设置页同意过隐私指引；未同意时不调用任何隐私接口，避免自动弹窗 */
+  get privacyAgreed(): boolean {
+    try { return sys.localStorage.getItem(KEY_PRIVACY) === '1'; } catch { return false; }
+  }
+
+  markPrivacyAgreed(agreed: boolean): void {
+    try { sys.localStorage.setItem(KEY_PRIVACY, agreed ? '1' : '0'); } catch { /* ignore */ }
   }
 
   /**
@@ -144,6 +154,8 @@ class ProfileService {
     const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
     if (!wxsys || typeof wxsys.getUserInfo !== 'function') return;
     if (retryRect) this.lastRect = retryRect;
+    // 未在设置页同意隐私指引前，不主动调用 getUserInfo，避免触发隐私弹窗
+    if (!this.privacyAgreed) return;
 
     const relaunch = () => this.relaunchAuth((p) => {
       if (p && onUpdated) onUpdated(p);
