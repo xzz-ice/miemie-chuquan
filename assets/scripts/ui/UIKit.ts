@@ -277,7 +277,8 @@ export function backButton(
   g.lineTo(4, -a);
   g.stroke();
 
-  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -iconSize / 2 + 6 });
+  // 箭头右边缘 = -w/2 + iconSize + 4；文字左边缘留 5px 间距
+  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -w / 2 + iconSize + 9 });
   onTap(back, onTapBack);
   return back;
 }
