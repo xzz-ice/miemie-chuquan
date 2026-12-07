@@ -179,7 +179,23 @@ export async function saveRemoteProgress(data: ProgressData): Promise<void> {
   } catch { /* 断网时保留本地 */ }
 }
 
-/** 保存总榜分数：并发加锁 + 按本人文档 upsert，避免重复写入 */
+/**
+ * 取当前用户 openid：player_progress 集合权限是「仅创建者可读写」，
+ * 端 SDK 的 get() 只返回本人文档，其 _openid 就是本人标识。
+ */
+const KEY_OPENID = 'mmcq_openid_v1';
+async function myOpenid(): Promise<string | null> {
+  try {
+    const cached = sys.localStorage.getItem(KEY_OPENID);
+    if (cached) return cached;
+    const res = await db.collection('player_progress').limit(1).get();
+    const oid = res?.data?.[0]?._openid ?? null;
+    if (oid) { try { sys.localStorage.setItem(KEY_OPENID, oid); } catch { /* ignore */ } }
+    return oid;
+  } catch { return null; }
+}
+
+/** 保存总榜分数：按 openid 唯一 upsert；授权后更新同条记录的昵称头像，不新建 */
 let scoreSaving: Promise<void> | null = null;
 export async function saveRemoteScore(score: number, stars: number, cleared: number): Promise<void> {
   if (scoreSaving) return scoreSaving;
@@ -191,14 +207,17 @@ export async function saveRemoteScore(score: number, stars: number, cleared: num
       updatedAt: db.serverDate(),
     };
     try {
-      // 按本人昵称/头像定位；集合「所有人可读」时 limit(1).get() 会读到别人，必须过滤
-      const name = nick();
-      const res = await db.collection('player_scores')
-        .where({ ownerName: name }).orderBy('updatedAt', 'desc').limit(1).get();
-      if (res?.data?.length) {
-        await db.collection('player_scores').doc(res.data[0]._id).update({ data: payload });
+      const openid = await myOpenid();
+      let existing: any[] = [];
+      if (openid) {
+        const res = await db.collection('player_scores').where({ _openid: openid }).limit(1).get();
+        existing = res?.data ?? [];
+      }
+      if (existing.length) {
+        // 同一 openid：更新已有记录的昵称/头像/性别和分数，不新建
+        await db.collection('player_scores').doc(existing[0]._id).update({ data: payload });
       } else {
-        await db.collection('player_scores').add({ data: payload });
+        await db.collection('player_scores').add({ data: payload }); // _openid 由端 SDK 自动注入
       }
     } catch { /* ignore */ }
   })();
