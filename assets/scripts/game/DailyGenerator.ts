@@ -48,11 +48,14 @@ function pathCells(width: number, height: number, x: number, y: number, dir: Dir
 }
 
 /**
- * 逆序构造：木箱全部在黄帽羊正前方；羊朝向上下左右均匀；解序保证可解。
- * 黄帽羊先撞碎全部木箱，其余羊按放置逆序出栏，黄帽羊最后出栏。
+ * 逆序构造：每只黄帽羊最多 1 个木箱，木箱放在黄帽羊正前方；
+ * 羊朝向上下左右均匀；解序保证可解。
+ * 黄帽羊先撞碎木箱，其余羊按放置逆序出栏，黄帽羊最后出栏。
  */
 export function generateLevel(seed: number, cfg: DailyConfig): LevelDef | null {
-  const { width, height, sheepCount, crateCount, difficulty } = cfg;
+  const { width, height, sheepCount, difficulty } = cfg;
+  // 硬上限：每只黄帽羊最多撞 1 个箱子，箱子紧跟黄帽羊朝向。
+  const crateCount = Math.max(0, Math.min(cfg.crateCount, 1));
   const rand = rng(seed);
   const sheep: Array<{ id: string; x: number; y: number; dir: Direction; breed?: 'normal' | 'pusher' }> = [];
   const crates: Array<{ x: number; y: number; type: 'crate' }> = [];
@@ -144,9 +147,9 @@ export function dailyConfig(dateStr: string): DailyConfig {
   const rand = rng(seed);
   const tier = Math.floor(rand() * 3);
   const configs: DailyConfig[] = [
-    { width: 12, height: 16, sheepCount: 32, crateCount: 3, difficulty: 28 },
-    { width: 12, height: 18, sheepCount: 40, crateCount: 5, difficulty: 32 },
-    { width: 14, height: 18, sheepCount: 48, crateCount: 7, difficulty: 36 },
+    { width: 12, height: 16, sheepCount: 32, crateCount: 1, difficulty: 28 },
+    { width: 12, height: 18, sheepCount: 40, crateCount: 1, difficulty: 32 },
+    { width: 14, height: 18, sheepCount: 48, crateCount: 1, difficulty: 36 },
   ];
   return configs[tier];
 }

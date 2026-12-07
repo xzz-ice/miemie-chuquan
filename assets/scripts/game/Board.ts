@@ -8,6 +8,8 @@ export interface SheepState {
   exited: boolean;
   breed: 'normal' | 'pusher';
   group?: string;
+  /** 该黄帽羊已撞碎的木箱数；每只最多 1 个 */
+  brokenCrates: number;
 }
 
 export type CellKind = 'empty' | 'stone' | 'crate';
@@ -50,7 +52,7 @@ export class Board {
     for (const s of def.sheep) {
       this.sheepMap.set(s.id, {
         id: s.id, x: s.x, y: s.y, dir: s.dir, exited: false,
-        breed: s.breed ?? 'normal', group: s.group,
+        breed: s.breed ?? 'normal', group: s.group, brokenCrates: 0,
       });
     }
   }
@@ -132,7 +134,8 @@ export class Board {
       const cell = this.grid[ny][nx];
       if (cell === 'stone') { collided = true; break; }
       if (cell === 'crate') {
-        if (s.breed !== 'pusher') { collided = true; break; }
+        // 每只黄帽羊最多撞碎 1 个木箱；撞过之后再遇木箱一律挡住
+        if (s.breed !== 'pusher' || s.brokenCrates >= 1) { collided = true; break; }
         // 黄帽羊撞碎木箱：木箱消失，羊停在撞击点（不推箱）
         crateTo = { from: KEY(nx, ny), toX: nx, toY: ny };
         break;
@@ -176,6 +179,7 @@ export class Board {
         this.grid[fy][fx] = 'empty';
         if (r.crateTo.toX === fx && r.crateTo.toY === fy) {
           crateBroken = true; // 撞碎：木箱消失，羊不前进
+          t.sheep.brokenCrates++;
         } else {
           this.grid[r.crateTo.toY][r.crateTo.toX] = 'crate';
           crateMoved = true;
@@ -195,7 +199,7 @@ export class Board {
     const sheep = this.allSheep()
       .slice()
       .sort((a, b) => a.id.localeCompare(b.id))
-      .map((s) => `${s.id}:${s.x},${s.y},${s.dir},${s.exited ? 1 : 0},${s.breed},${s.group ?? ''}`)
+      .map((s) => `${s.id}:${s.x},${s.y},${s.dir},${s.exited ? 1 : 0},${s.breed},${s.group ?? ''},${s.brokenCrates}`)
       .join('|');
     const crates: string[] = [];
     for (let y = 0; y < this.height; y++) {
@@ -212,11 +216,12 @@ export class Board {
     this.sheepMap.clear();
     for (const p of sheepPart.split('|')) {
       if (!p) continue;
-      const [id, pos, dir, ex, breed, group] = p.split(':');
+      const [id, pos, dir, ex, breed, group, broken] = p.split(':');
       const [x, y] = pos.split(',').map(Number);
       this.sheepMap.set(id, {
         id, x, y, dir: dir as Direction, exited: ex === '1',
         breed: (breed as SheepState['breed']) || 'normal', group: group || undefined,
+        brokenCrates: Number(broken || 0) || 0,
       });
     }
     this.grid = Array.from({ length: this.height }, () => Array<CellKind>(this.width).fill('empty'));
@@ -239,7 +244,8 @@ export class Board {
       if (!this.inBounds(cx, cy)) return true;
       const cell = this.grid[cy][cx];
       if (cell === 'stone') return false;
-      if (cell === 'crate') return true; // 木箱可被 pusher 推开或关卡另有解，保守不判死锁
+      // 黄帽羊最多撞碎 1 个木箱；已撞过则木箱是硬阻挡
+      if (cell === 'crate') return s.breed === 'pusher' && s.brokenCrates < 1;
       if (alive.some((t) => t.id !== s.id && t.x === cx && t.y === cy)) return false;
       cx += v.dx;
       cy += v.dy;

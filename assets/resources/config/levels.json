@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:24:42.681Z",
+  "generatedAt": "2026-12-07T09:30:17.662Z",
   "rules": {
     "board": "grid",
     "directions": [
@@ -10,7 +10,10 @@
       "left"
     ],
     "exit": "path-to-any-boundary-must-be-clear",
-    "solver": "reverse-generation-longest-path-blocking"
+    "solver": "reverse-generation-longest-path-blocking",
+    "pusherUnlockLevel": 5,
+    "cratePerPusher": 1,
+    "turnUnlockLevel": 100
   },
   "levels": [
     {
@@ -19,57 +22,39 @@
       "height": 14,
       "difficulty": 20,
       "seed": 4054452414,
-      "obstacles": [
-        {
-          "x": 3,
-          "y": 1,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "crate"
-        }
-      ],
+      "obstacles": [],
       "sheep": [
-        {
-          "id": "d0",
-          "x": 2,
-          "y": 1,
-          "dir": "right",
-          "breed": "pusher"
-        },
         {
           "id": "d1",
           "x": 9,
-          "y": 7,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 0,
-          "y": 0,
-          "dir": "right",
+          "x": 5,
+          "y": 1,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 8,
-          "y": 7,
-          "dir": "left",
+          "x": 5,
+          "y": 4,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 1,
-          "y": 0,
+          "x": 5,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 5,
+          "x": 6,
           "y": 7,
           "dir": "up",
           "breed": "normal"
@@ -78,90 +63,96 @@
           "id": "d6",
           "x": 6,
           "y": 0,
-          "dir": "down",
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 5,
-          "y": 5,
-          "dir": "up",
+          "x": 8,
+          "y": 0,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 6,
-          "y": 4,
-          "dir": "left",
+          "x": 8,
+          "y": 11,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 5,
-          "y": 4,
-          "dir": "left",
+          "x": 9,
+          "y": 11,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 3,
-          "y": 4,
+          "x": 4,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 3,
-          "y": 5,
-          "dir": "down",
+          "x": 0,
+          "y": 12,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 7,
-          "y": 13,
+          "x": 0,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 3,
-          "y": 12,
-          "dir": "right",
+          "x": 4,
+          "y": 5,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 4,
-          "y": 12,
-          "dir": "down",
+          "x": 0,
+          "y": 5,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 7,
-          "y": 12,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
-          "x": 7,
-          "y": 1,
+          "x": 0,
+          "y": 3,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d17",
-          "x": 9,
-          "y": 1,
+          "id": "d16",
+          "x": 1,
+          "y": 3,
           "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 1,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 0,
+          "y": 2,
+          "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
+        "d18",
         "d17",
         "d16",
         "d15",
@@ -178,12 +169,11 @@
         "d4",
         "d3",
         "d2",
-        "d1",
-        "d0"
+        "d1"
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 0,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
@@ -194,7 +184,8 @@
         }
       },
       "name": "初出茅庐",
-      "chapter": "新手"
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L2",
@@ -202,149 +193,137 @@
       "height": 14,
       "difficulty": 20,
       "seed": 3441457107,
-      "obstacles": [
-        {
-          "x": 7,
-          "y": 7,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "crate"
-        }
-      ],
+      "obstacles": [],
       "sheep": [
         {
-          "id": "d0",
-          "x": 7,
-          "y": 8,
-          "dir": "up",
-          "breed": "pusher"
-        },
-        {
           "id": "d1",
-          "x": 1,
-          "y": 10,
+          "x": 0,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 2,
-          "y": 10,
+          "x": 6,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 3,
-          "y": 1,
+          "x": 4,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 2,
+          "x": 4,
+          "y": 9,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d5",
+          "x": 5,
           "y": 9,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d5",
-          "x": 2,
-          "y": 8,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
           "id": "d6",
-          "x": 2,
-          "y": 6,
+          "x": 6,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 3,
-          "y": 12,
+          "x": 5,
+          "y": 3,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
           "x": 1,
-          "y": 6,
-          "dir": "left",
+          "y": 1,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 0,
-          "y": 6,
-          "dir": "left",
+          "x": 9,
+          "y": 3,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 7,
-          "y": 12,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d11",
-          "x": 7,
+          "x": 2,
           "y": 13,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 9,
-          "y": 11,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d13",
-          "x": 0,
-          "y": 3,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 4,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
-          "x": 5,
-          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
+          "id": "d11",
+          "x": 1,
+          "y": 5,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d12",
+          "x": 2,
+          "y": 5,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
+          "x": 2,
+          "y": 4,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d14",
+          "x": 9,
+          "y": 8,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 8,
+          "y": 8,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d16",
-          "x": 5,
-          "y": 10,
+          "x": 0,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 6,
+          "x": 7,
+          "y": 8,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 7,
           "y": 10,
-          "dir": "up",
+          "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
+        "d18",
         "d17",
         "d16",
         "d15",
@@ -361,23 +340,23 @@
         "d4",
         "d3",
         "d2",
-        "d1",
-        "d0"
+        "d1"
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 0,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
-          "up": 6,
-          "right": 4,
+          "up": 5,
+          "right": 5,
           "down": 4,
           "left": 4
         }
       },
       "name": "羊圈小试",
-      "chapter": "新手"
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L3",
@@ -385,219 +364,18 @@
       "height": 14,
       "difficulty": 20,
       "seed": 3488532420,
-      "obstacles": [
-        {
-          "x": 2,
-          "y": 2,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "type": "crate"
-        }
-      ],
+      "obstacles": [],
       "sheep": [
         {
-          "id": "d0",
-          "x": 3,
-          "y": 2,
-          "dir": "left",
-          "breed": "pusher"
-        },
-        {
           "id": "d1",
-          "x": 5,
-          "y": 1,
+          "x": 1,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 5,
-          "y": 10,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d3",
-          "x": 0,
-          "y": 10,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d4",
-          "x": 0,
-          "y": 8,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d5",
-          "x": 9,
-          "y": 6,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
-          "x": 6,
-          "y": 8,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d7",
-          "x": 6,
-          "y": 11,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d8",
-          "x": 1,
-          "y": 6,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d9",
-          "x": 1,
-          "y": 9,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d10",
-          "x": 8,
-          "y": 11,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d11",
-          "x": 8,
-          "y": 9,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 8,
-          "y": 5,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d13",
-          "x": 9,
-          "y": 5,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 9,
-          "y": 3,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
-          "x": 9,
-          "y": 0,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
           "x": 3,
-          "y": 0,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d17",
-          "x": 7,
-          "y": 0,
-          "dir": "down",
-          "breed": "normal"
-        }
-      ],
-      "solution": [
-        "d0",
-        "d0",
-        "d17",
-        "d16",
-        "d15",
-        "d14",
-        "d13",
-        "d12",
-        "d11",
-        "d10",
-        "d9",
-        "d8",
-        "d7",
-        "d6",
-        "d5",
-        "d4",
-        "d3",
-        "d2",
-        "d1",
-        "d0"
-      ],
-      "metrics": {
-        "sheepCount": 18,
-        "obstacleCount": 2,
-        "initialMoves": 0,
-        "blockedAtStart": 18,
-        "dirCount": {
-          "up": 5,
-          "right": 4,
-          "down": 4,
-          "left": 5
-        }
-      },
-      "name": "结伴同行",
-      "chapter": "新手"
-    },
-    {
-      "id": "L4",
-      "width": 10,
-      "height": 14,
-      "difficulty": 20,
-      "seed": 2854748761,
-      "obstacles": [
-        {
-          "x": 6,
-          "y": 8,
-          "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 8,
-          "type": "crate"
-        }
-      ],
-      "sheep": [
-        {
-          "id": "d0",
-          "x": 7,
-          "y": 8,
-          "dir": "left",
-          "breed": "pusher"
-        },
-        {
-          "id": "d1",
-          "x": 4,
-          "y": 1,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d2",
-          "x": 1,
           "y": 13,
           "dir": "up",
           "breed": "normal"
@@ -605,112 +383,118 @@
         {
           "id": "d3",
           "x": 1,
-          "y": 7,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 4,
-          "y": 7,
-          "dir": "right",
+          "x": 3,
+          "y": 11,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 9,
-          "y": 7,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
-          "x": 9,
-          "y": 12,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d7",
           "x": 2,
           "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
+          "id": "d6",
+          "x": 6,
+          "y": 2,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d7",
+          "x": 6,
+          "y": 10,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d8",
-          "x": 8,
-          "y": 1,
+          "x": 1,
+          "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 8,
-          "y": 3,
+          "x": 2,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 2,
-          "y": 3,
+          "x": 1,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 1,
-          "y": 3,
-          "dir": "left",
+          "x": 0,
+          "y": 13,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
           "x": 0,
-          "y": 3,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 0,
+          "x": 7,
           "y": 1,
-          "dir": "up",
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d14",
           "x": 0,
-          "y": 0,
-          "dir": "up",
+          "y": 3,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 9,
-          "y": 2,
-          "dir": "left",
+          "x": 7,
+          "y": 3,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 3,
-          "y": 2,
-          "dir": "down",
+          "x": 8,
+          "y": 3,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 3,
-          "y": 11,
+          "x": 9,
+          "y": 3,
           "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 4,
+          "y": 13,
+          "dir": "up",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
+        "d18",
         "d17",
         "d16",
         "d15",
@@ -727,23 +511,194 @@
         "d4",
         "d3",
         "d2",
-        "d1",
-        "d0"
+        "d1"
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 0,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
           "up": 5,
-          "right": 4,
+          "right": 5,
           "down": 4,
-          "left": 5
+          "left": 4
         }
       },
-      "name": "转向有道",
-      "chapter": "新手"
+      "name": "结伴同行",
+      "chapter": "新手",
+      "turns": []
+    },
+    {
+      "id": "L4",
+      "width": 10,
+      "height": 14,
+      "difficulty": 20,
+      "seed": 2854748761,
+      "obstacles": [],
+      "sheep": [
+        {
+          "id": "d1",
+          "x": 9,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d2",
+          "x": 2,
+          "y": 2,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d3",
+          "x": 1,
+          "y": 1,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d4",
+          "x": 1,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d5",
+          "x": 3,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d6",
+          "x": 2,
+          "y": 0,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d7",
+          "x": 0,
+          "y": 0,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d8",
+          "x": 7,
+          "y": 12,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d9",
+          "x": 0,
+          "y": 7,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d10",
+          "x": 7,
+          "y": 4,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d11",
+          "x": 6,
+          "y": 7,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d12",
+          "x": 5,
+          "y": 4,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
+          "x": 6,
+          "y": 6,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d14",
+          "x": 6,
+          "y": 5,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 5,
+          "y": 10,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d16",
+          "x": 6,
+          "y": 0,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 9,
+          "y": 0,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 2,
+          "y": 10,
+          "dir": "down",
+          "breed": "normal"
+        }
+      ],
+      "solution": [
+        "d18",
+        "d17",
+        "d16",
+        "d15",
+        "d14",
+        "d13",
+        "d12",
+        "d11",
+        "d10",
+        "d9",
+        "d8",
+        "d7",
+        "d6",
+        "d5",
+        "d4",
+        "d3",
+        "d2",
+        "d1"
+      ],
+      "metrics": {
+        "sheepCount": 18,
+        "obstacleCount": 0,
+        "initialMoves": 0,
+        "blockedAtStart": 18,
+        "dirCount": {
+          "up": 5,
+          "right": 5,
+          "down": 4,
+          "left": 4
+        }
+      },
+      "name": "错落有致",
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L5",
@@ -756,11 +711,6 @@
           "x": 6,
           "y": 4,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 4,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -787,7 +737,7 @@
         },
         {
           "id": "d3",
-          "x": 9,
+          "x": 1,
           "y": 13,
           "dir": "up",
           "breed": "normal"
@@ -795,69 +745,69 @@
         {
           "id": "d4",
           "x": 2,
-          "y": 3,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 9,
-          "y": 9,
+          "x": 1,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 9,
-          "y": 8,
+          "x": 1,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d7",
           "x": 2,
-          "y": 6,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 9,
+          "x": 1,
           "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 3,
-          "y": 0,
+          "x": 9,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 1,
-          "y": 13,
+          "x": 3,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 1,
-          "y": 11,
+          "x": 3,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 3,
+          "x": 9,
           "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 0,
+          "x": 6,
           "y": 8,
           "dir": "left",
           "breed": "normal"
@@ -865,34 +815,33 @@
         {
           "id": "d14",
           "x": 4,
-          "y": 11,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 8,
-          "y": 0,
+          "x": 5,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 8,
-          "y": 12,
+          "x": 5,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 7,
-          "y": 12,
+          "x": 4,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
         "d0",
         "d17",
         "d16",
@@ -915,7 +864,7 @@
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
@@ -926,7 +875,8 @@
         }
       },
       "name": "木箱初现",
-      "chapter": "新手"
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L6",
@@ -939,11 +889,6 @@
           "x": 7,
           "y": 7,
           "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 8,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -971,111 +916,110 @@
         {
           "id": "d3",
           "x": 6,
-          "y": 2,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 4,
-          "y": 4,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 7,
-          "y": 4,
+          "x": 9,
+          "y": 12,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 6,
+          "x": 9,
           "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 3,
+          "x": 6,
           "y": 9,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 3,
-          "y": 12,
+          "x": 6,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 7,
-          "y": 3,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 5,
-          "y": 12,
+          "x": 8,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 9,
-          "y": 3,
+          "x": 3,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 9,
-          "y": 11,
+          "x": 8,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 5,
-          "y": 5,
+          "x": 3,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 8,
-          "y": 11,
+          "x": 4,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 1,
-          "y": 11,
+          "x": 0,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 1,
+          "x": 0,
           "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 8,
-          "y": 5,
+          "x": 7,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
         "d0",
         "d17",
         "d16",
@@ -1098,7 +1042,7 @@
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
@@ -1109,7 +1053,8 @@
         }
       },
       "name": "撞箱开路",
-      "chapter": "新手"
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L7",
@@ -1122,11 +1067,6 @@
           "x": 4,
           "y": 6,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -1147,118 +1087,117 @@
         {
           "id": "d2",
           "x": 0,
-          "y": 8,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d3",
+          "x": 2,
+          "y": 12,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d4",
+          "x": 2,
+          "y": 0,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d5",
+          "x": 8,
+          "y": 7,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d6",
+          "x": 7,
+          "y": 7,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d7",
           "x": 1,
           "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d4",
-          "x": 1,
-          "y": 1,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d5",
-          "x": 9,
-          "y": 4,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
-          "x": 8,
-          "y": 4,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d7",
-          "x": 2,
-          "y": 8,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
           "id": "d8",
-          "x": 2,
-          "y": 4,
+          "x": 1,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 9,
-          "y": 1,
+          "x": 5,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 7,
+          "x": 5,
           "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 7,
-          "y": 9,
+          "x": 5,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 0,
-          "y": 4,
+          "x": 6,
+          "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 8,
-          "y": 9,
+          "x": 4,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 0,
-          "y": 1,
+          "x": 6,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 8,
-          "y": 12,
+          "x": 4,
+          "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 8,
-          "y": 13,
+          "x": 4,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 0,
-          "y": 0,
+          "x": 6,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
         "d0",
         "d17",
         "d16",
@@ -1281,7 +1220,7 @@
       ],
       "metrics": {
         "sheepCount": 18,
-        "obstacleCount": 2,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 18,
         "dirCount": {
@@ -1292,7 +1231,8 @@
         }
       },
       "name": "金色提示",
-      "chapter": "新手"
+      "chapter": "新手",
+      "turns": []
     },
     {
       "id": "L8",
@@ -1305,16 +1245,6 @@
           "x": 4,
           "y": 6,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -1334,98 +1264,98 @@
         },
         {
           "id": "d2",
-          "x": 9,
+          "x": 7,
           "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 9,
-          "y": 7,
+          "x": 7,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 9,
-          "y": 2,
+          "x": 7,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 9,
+          "x": 7,
           "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 8,
+          "x": 1,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 8,
-          "y": 3,
+          "x": 1,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 10,
-          "y": 3,
+          "x": 3,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 10,
-          "y": 2,
+          "x": 3,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 10,
-          "y": 0,
+          "x": 3,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
           "x": 10,
-          "y": 8,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 1,
-          "y": 8,
+          "x": 9,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 1,
-          "y": 9,
+          "x": 9,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 1,
+          "x": 9,
           "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 3,
+          "x": 10,
           "y": 13,
           "dir": "right",
           "breed": "normal"
@@ -1433,91 +1363,89 @@
         {
           "id": "d16",
           "x": 11,
-          "y": 14,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 6,
+          "x": 11,
           "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 9,
-          "y": 13,
+          "x": 8,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 9,
-          "y": 15,
+          "x": 8,
+          "y": 14,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 2,
-          "y": 14,
+          "x": 3,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
           "x": 11,
-          "y": 15,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 2,
-          "y": 9,
+          "x": 11,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 8,
-          "y": 9,
+          "x": 5,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 8,
-          "y": 11,
+          "x": 5,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d25",
           "x": 0,
-          "y": 12,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 7,
-          "y": 11,
+          "x": 2,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 7,
-          "y": 12,
+          "x": 3,
+          "y": 9,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -1550,7 +1478,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -1561,7 +1489,8 @@
         }
       },
       "name": "绕箱而行",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L9",
@@ -1574,16 +1503,6 @@
           "x": 4,
           "y": 9,
           "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 11,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -1604,147 +1523,147 @@
         {
           "id": "d2",
           "x": 1,
-          "y": 1,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d3",
           "x": 1,
-          "y": 5,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 0,
-          "y": 5,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 0,
-          "y": 2,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 1,
-          "y": 2,
+          "x": 3,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 2,
-          "y": 2,
+          "x": 4,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
           "x": 6,
-          "y": 2,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 8,
-          "y": 2,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 5,
+          "x": 10,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 8,
-          "y": 7,
+          "x": 10,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 5,
-          "y": 7,
+          "x": 7,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 5,
-          "y": 6,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 9,
-          "y": 0,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
-          "x": 9,
-          "y": 1,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
-          "x": 9,
-          "y": 14,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d17",
-          "x": 3,
-          "y": 14,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d18",
-          "x": 3,
+          "x": 7,
           "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d19",
-          "x": 5,
-          "y": 3,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 2,
-          "y": 3,
+          "id": "d14",
+          "x": 8,
+          "y": 8,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d21",
-          "x": 3,
+          "id": "d15",
+          "x": 8,
+          "y": 9,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d16",
+          "x": 8,
+          "y": 11,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 7,
           "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d22",
+          "id": "d18",
+          "x": 7,
+          "y": 9,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 7,
+          "y": 1,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d20",
+          "x": 5,
+          "y": 1,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
           "x": 2,
-          "y": 5,
+          "y": 15,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d22",
+          "x": 5,
+          "y": 4,
           "dir": "down",
           "breed": "normal"
         },
@@ -1764,29 +1683,27 @@
         },
         {
           "id": "d25",
-          "x": 6,
+          "x": 7,
           "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 3,
+          "x": 11,
           "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 2,
+          "x": 10,
           "y": 7,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -1819,7 +1736,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -1830,7 +1747,8 @@
         }
       },
       "name": "黄帽冲锋",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L10",
@@ -1843,16 +1761,6 @@
           "x": 4,
           "y": 9,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 9,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -1873,189 +1781,187 @@
         {
           "id": "d2",
           "x": 10,
-          "y": 1,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d3",
           "x": 10,
-          "y": 8,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 11,
-          "y": 8,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 0,
+          "x": 5,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 0,
-          "y": 5,
+          "x": 5,
+          "y": 3,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d7",
           "x": 0,
-          "y": 4,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 3,
-          "y": 4,
+          "x": 8,
+          "y": 6,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 3,
-          "y": 3,
+          "x": 8,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 3,
-          "y": 1,
+          "x": 0,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 1,
+          "x": 6,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 1,
-          "y": 8,
+          "x": 6,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 3,
-          "y": 0,
+          "x": 8,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 8,
-          "y": 14,
+          "x": 2,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 0,
-          "y": 8,
+          "x": 1,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 0,
-          "y": 11,
+          "x": 1,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 8,
-          "y": 13,
+          "x": 0,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
           "x": 8,
-          "y": 10,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 7,
-          "y": 10,
+          "x": 0,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 7,
-          "y": 6,
+          "x": 1,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d21",
           "x": 0,
-          "y": 12,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 2,
-          "y": 6,
+          "x": 9,
+          "y": 15,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 2,
-          "y": 12,
+          "x": 0,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 6,
-          "y": 12,
+          "x": 2,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 11,
-          "y": 2,
+          "x": 0,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 8,
-          "y": 12,
+          "x": 3,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 9,
-          "y": 2,
+          "x": 0,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -2088,7 +1994,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -2099,7 +2005,8 @@
         }
       },
       "name": "破箱解套",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L11",
@@ -2112,16 +2019,6 @@
           "x": 9,
           "y": 1,
           "type": "crate"
-        },
-        {
-          "x": 8,
-          "y": 1,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -2142,189 +2039,187 @@
         {
           "id": "d2",
           "x": 11,
-          "y": 2,
+          "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 5,
-          "y": 5,
+          "x": 8,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 5,
-          "y": 2,
+          "x": 8,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 5,
-          "y": 1,
+          "x": 8,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 5,
-          "y": 0,
+          "x": 8,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 6,
-          "y": 0,
+          "x": 10,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 6,
-          "y": 3,
+          "x": 10,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 10,
-          "y": 3,
+          "x": 11,
+          "y": 15,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 2,
-          "y": 14,
+          "x": 7,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 2,
-          "y": 13,
+          "x": 7,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 2,
-          "y": 10,
+          "x": 7,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 10,
-          "y": 10,
+          "x": 9,
+          "y": 11,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 10,
-          "y": 12,
+          "x": 9,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 5,
-          "y": 12,
+          "x": 8,
+          "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 5,
-          "y": 13,
+          "x": 8,
+          "y": 14,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 1,
+          "x": 5,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 1,
-          "y": 11,
+          "x": 5,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 8,
-          "y": 13,
+          "x": 11,
+          "y": 14,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 9,
-          "y": 13,
+          "x": 0,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 0,
-          "y": 11,
+          "x": 3,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 10,
-          "y": 13,
+          "x": 1,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 10,
+          "x": 1,
           "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 11,
-          "y": 8,
+          "x": 1,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 6,
-          "y": 8,
+          "x": 0,
+          "y": 15,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 3,
-          "y": 14,
+          "x": 4,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 6,
-          "y": 9,
+          "x": 4,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -2357,7 +2252,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -2368,7 +2263,8 @@
         }
       },
       "name": "四向羊群",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L12",
@@ -2381,16 +2277,6 @@
           "x": 9,
           "y": 12,
           "type": "crate"
-        },
-        {
-          "x": 9,
-          "y": 11,
-          "type": "crate"
-        },
-        {
-          "x": 9,
-          "y": 10,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -2418,27 +2304,27 @@
         {
           "id": "d3",
           "x": 6,
-          "y": 14,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 10,
-          "y": 14,
+          "x": 11,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 10,
-          "y": 13,
+          "x": 11,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 11,
+          "x": 2,
           "y": 0,
           "dir": "down",
           "breed": "normal"
@@ -2446,154 +2332,152 @@
         {
           "id": "d7",
           "x": 11,
-          "y": 15,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 10,
-          "y": 8,
+          "x": 2,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 0,
-          "y": 15,
+          "x": 1,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 0,
-          "y": 6,
+          "x": 1,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 2,
-          "y": 6,
+          "x": 3,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
           "x": 8,
-          "y": 6,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
           "x": 8,
-          "y": 8,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 1,
-          "y": 8,
+          "x": 7,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 1,
-          "y": 5,
+          "x": 7,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 4,
-          "y": 5,
+          "x": 8,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 10,
-          "y": 5,
+          "x": 11,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 10,
-          "y": 1,
+          "x": 11,
+          "y": 3,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d19",
           "x": 0,
-          "y": 3,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 5,
-          "y": 1,
+          "x": 4,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 7,
-          "y": 3,
+          "x": 9,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 5,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 5,
-          "y": 11,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 3,
-          "y": 11,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 7,
+          "x": 4,
           "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d26",
-          "x": 7,
+          "id": "d23",
+          "x": 9,
+          "y": 1,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 1,
+          "y": 1,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 4,
           "y": 7,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d26",
+          "x": 4,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 3,
-          "y": 2,
+          "x": 1,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -2626,7 +2510,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -2637,7 +2521,8 @@
         }
       },
       "name": "箱前等待",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L13",
@@ -2650,16 +2535,6 @@
           "x": 5,
           "y": 4,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -2672,197 +2547,195 @@
         },
         {
           "id": "d1",
-          "x": 9,
+          "x": 11,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 9,
-          "y": 1,
+          "x": 11,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 11,
+          "x": 4,
           "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 2,
+          "x": 1,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 11,
-          "y": 4,
+          "x": 4,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 11,
-          "y": 8,
+          "x": 4,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 11,
+          "x": 4,
           "y": 9,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 11,
-          "y": 11,
+          "x": 4,
+          "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 11,
-          "y": 14,
+          "x": 4,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 2,
-          "y": 14,
+          "x": 1,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
           "x": 0,
-          "y": 10,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 3,
-          "y": 10,
+          "x": 10,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 1,
-          "y": 14,
+          "x": 10,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 1,
-          "y": 13,
+          "x": 10,
+          "y": 9,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 1,
-          "y": 12,
+          "x": 10,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 10,
-          "y": 1,
+          "x": 0,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 1,
-          "y": 0,
+          "x": 0,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d18",
           "x": 3,
-          "y": 0,
+          "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 10,
-          "y": 2,
+          "x": 2,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 10,
-          "y": 12,
+          "x": 3,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 11,
-          "y": 12,
+          "x": 10,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 10,
-          "y": 6,
+          "x": 2,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 9,
-          "y": 6,
+          "x": 0,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 6,
-          "y": 6,
+          "x": 11,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 3,
-          "y": 7,
+          "x": 11,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 7,
-          "y": 7,
+          "x": 0,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 5,
-          "y": 6,
+          "x": 10,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -2895,7 +2768,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -2906,7 +2779,8 @@
         }
       },
       "name": "连环撞箱",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L14",
@@ -2919,16 +2793,6 @@
           "x": 6,
           "y": 9,
           "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 8,
-          "y": 9,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -2941,161 +2805,161 @@
         },
         {
           "id": "d1",
-          "x": 10,
+          "x": 8,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 10,
-          "y": 5,
+          "x": 8,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 11,
-          "y": 5,
+          "x": 9,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 11,
-          "y": 10,
+          "y": 3,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 9,
-          "y": 10,
+          "x": 10,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 9,
-          "y": 11,
+          "x": 10,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 9,
-          "y": 14,
+          "x": 10,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 10,
-          "y": 14,
+          "x": 11,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 11,
-          "y": 2,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 1,
-          "y": 2,
+          "x": 0,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 1,
+          "x": 0,
           "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 2,
+          "x": 4,
           "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 3,
-          "y": 15,
+          "x": 2,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 2,
-          "y": 2,
+          "x": 4,
+          "y": 4,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 2,
-          "y": 6,
+          "x": 4,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 3,
-          "y": 13,
+          "x": 2,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
           "x": 2,
-          "y": 12,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 3,
-          "y": 4,
+          "x": 4,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 4,
-          "y": 12,
+          "x": 9,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 4,
-          "y": 10,
+          "x": 9,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 4,
-          "y": 4,
+          "x": 9,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 8,
-          "y": 4,
+          "x": 3,
+          "y": 9,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 8,
+          "x": 3,
           "y": 3,
           "dir": "left",
           "breed": "normal"
@@ -3116,22 +2980,20 @@
         },
         {
           "id": "d26",
-          "x": 0,
-          "y": 4,
+          "x": 10,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d27",
           "x": 0,
-          "y": 1,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
         "d0",
         "d27",
         "d26",
@@ -3164,7 +3026,7 @@
       ],
       "metrics": {
         "sheepCount": 28,
-        "obstacleCount": 3,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 28,
         "dirCount": {
@@ -3175,7 +3037,8 @@
         }
       },
       "name": "解套有方",
-      "chapter": "进阶"
+      "chapter": "进阶",
+      "turns": []
     },
     {
       "id": "L15",
@@ -3185,284 +3048,266 @@
       "seed": 3310558599,
       "obstacles": [
         {
-          "x": 4,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 2,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 10,
+          "x": 8,
+          "y": 12,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 5,
-          "y": 10,
-          "dir": "left",
+          "x": 7,
+          "y": 12,
+          "dir": "right",
           "breed": "pusher"
         },
         {
           "id": "d1",
-          "x": 7,
+          "x": 5,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 7,
-          "y": 7,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d3",
-          "x": 11,
-          "y": 9,
+          "x": 5,
+          "y": 10,
           "dir": "left",
           "breed": "normal"
         },
         {
+          "id": "d3",
+          "x": 0,
+          "y": 11,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
           "id": "d4",
-          "x": 3,
-          "y": 9,
-          "dir": "up",
+          "x": 4,
+          "y": 10,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 3,
-          "y": 3,
-          "dir": "right",
+          "y": 10,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 8,
-          "y": 7,
-          "dir": "up",
+          "x": 1,
+          "y": 11,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 8,
-          "y": 2,
-          "dir": "left",
+          "x": 1,
+          "y": 17,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 7,
-          "y": 2,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d9",
-          "x": 6,
-          "y": 2,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d10",
-          "x": 6,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d11",
-          "x": 0,
-          "y": 2,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 0,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d13",
-          "x": 6,
-          "y": 4,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 0,
-          "y": 16,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
-          "x": 3,
-          "y": 16,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
-          "x": 5,
-          "y": 4,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d17",
-          "x": 5,
-          "y": 16,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d18",
-          "x": 5,
+          "x": 8,
           "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d19",
-          "x": 0,
-          "y": 14,
+          "id": "d9",
+          "x": 2,
+          "y": 10,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d10",
+          "x": 2,
+          "y": 9,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d11",
+          "x": 2,
+          "y": 1,
           "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d12",
+          "x": 4,
+          "y": 1,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
+          "x": 4,
+          "y": 0,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d14",
+          "x": 1,
+          "y": 0,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 0,
+          "y": 4,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d16",
+          "x": 1,
+          "y": 4,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 9,
+          "y": 4,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 6,
+          "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 9,
+          "y": 15,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 3,
-          "y": 14,
-          "dir": "right",
+          "x": 6,
+          "y": 15,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 10,
-          "y": 14,
+          "x": 6,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
           "x": 10,
-          "y": 11,
-          "dir": "up",
+          "y": 0,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
           "x": 10,
-          "y": 10,
-          "dir": "up",
+          "y": 8,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 10,
-          "y": 3,
+          "x": 6,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 11,
-          "y": 3,
+          "x": 7,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 4,
-          "y": 4,
-          "dir": "up",
+          "x": 10,
+          "y": 7,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 4,
-          "y": 0,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d28",
-          "x": 9,
-          "y": 1,
+          "x": 11,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
+          "id": "d28",
+          "x": 11,
+          "y": 16,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d29",
-          "x": 2,
-          "y": 0,
-          "dir": "up",
+          "x": 9,
+          "y": 8,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 1,
-          "y": 8,
-          "dir": "up",
+          "x": 3,
+          "y": 16,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 9,
-          "y": 2,
+          "x": 3,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 1,
-          "y": 6,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d33",
-          "x": 9,
-          "y": 6,
+          "x": 10,
+          "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
+          "id": "d33",
+          "x": 3,
+          "y": 8,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
           "id": "d34",
-          "x": 9,
-          "y": 12,
-          "dir": "left",
+          "x": 3,
+          "y": 7,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 1,
+          "x": 3,
           "y": 5,
-          "dir": "up",
+          "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -3503,18 +3348,19 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
           "up": 9,
-          "right": 9,
+          "right": 10,
           "down": 9,
-          "left": 9
+          "left": 8
         }
       },
       "name": "羊队集结",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L16",
@@ -3524,284 +3370,266 @@
       "seed": 3402235570,
       "obstacles": [
         {
-          "x": 5,
-          "y": 8,
-          "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 11,
+          "x": 1,
+          "y": 16,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 5,
-          "y": 7,
+          "x": 1,
+          "y": 15,
           "dir": "down",
           "breed": "pusher"
         },
         {
           "id": "d1",
-          "x": 1,
-          "y": 0,
-          "dir": "down",
+          "x": 11,
+          "y": 6,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 1,
-          "y": 1,
-          "dir": "down",
+          "x": 7,
+          "y": 6,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 1,
+          "x": 7,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d4",
+          "x": 4,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d5",
+          "x": 0,
+          "y": 2,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d6",
+          "x": 0,
           "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d4",
-          "x": 1,
-          "y": 17,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d5",
-          "x": 10,
-          "y": 12,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
-          "x": 9,
-          "y": 12,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
           "id": "d7",
-          "x": 7,
+          "x": 0,
           "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 6,
-          "y": 17,
-          "dir": "up",
+          "x": 0,
+          "y": 11,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 6,
-          "y": 13,
+          "x": 3,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 6,
-          "y": 12,
+          "x": 11,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 11,
-          "y": 13,
-          "dir": "up",
+          "x": 5,
+          "y": 11,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 11,
-          "y": 12,
-          "dir": "up",
+          "x": 7,
+          "y": 14,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 5,
+          "x": 2,
+          "y": 14,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d14",
+          "x": 6,
+          "y": 11,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 2,
+          "y": 8,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d16",
+          "x": 8,
+          "y": 8,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 8,
+          "y": 6,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 8,
+          "y": 5,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 6,
           "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d14",
-          "x": 11,
-          "y": 11,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
-          "x": 11,
-          "y": 9,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
-          "x": 11,
-          "y": 6,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d17",
-          "x": 5,
-          "y": 14,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d18",
-          "x": 6,
-          "y": 14,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d19",
-          "x": 8,
-          "y": 14,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
           "id": "d20",
-          "x": 0,
-          "y": 6,
-          "dir": "down",
+          "x": 6,
+          "y": 16,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 8,
-          "y": 5,
-          "dir": "left",
+          "x": 9,
+          "y": 16,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 0,
-          "y": 15,
-          "dir": "right",
+          "x": 4,
+          "y": 3,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
           "x": 4,
-          "y": 5,
-          "dir": "left",
+          "y": 15,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 2,
-          "y": 15,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 3,
-          "y": 5,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d26",
-          "x": 2,
-          "y": 2,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d27",
-          "x": 10,
-          "y": 2,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d28",
-          "x": 3,
-          "y": 15,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d29",
           "x": 5,
           "y": 15,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d30",
+          "id": "d25",
           "x": 5,
           "y": 16,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d31",
-          "x": 8,
-          "y": 4,
+          "id": "d26",
+          "x": 5,
+          "y": 17,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
+          "x": 9,
+          "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
-          "id": "d32",
-          "x": 5,
+          "id": "d28",
+          "x": 10,
           "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d29",
+          "x": 10,
+          "y": 15,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d30",
+          "x": 10,
+          "y": 4,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d31",
+          "x": 2,
+          "y": 7,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d32",
+          "x": 3,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 10,
-          "y": 0,
-          "dir": "right",
+          "x": 3,
+          "y": 13,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 3,
-          "y": 4,
-          "dir": "up",
+          "x": 8,
+          "y": 0,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 3,
+          "x": 2,
           "y": 1,
           "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -3842,7 +3670,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -3853,7 +3681,8 @@
         }
       },
       "name": "逐只出栏",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L17",
@@ -3866,21 +3695,6 @@
           "x": 7,
           "y": 15,
           "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 14,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 13,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 12,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -3893,254 +3707,251 @@
         },
         {
           "id": "d1",
-          "x": 10,
-          "y": 7,
+          "x": 11,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 8,
-          "y": 7,
+          "x": 9,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 2,
-          "y": 7,
+          "x": 1,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 2,
-          "y": 8,
+          "x": 1,
+          "y": 17,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 11,
-          "y": 8,
+          "x": 2,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 11,
-          "y": 12,
+          "x": 0,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 0,
-          "y": 2,
+          "x": 1,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 2,
-          "y": 2,
+          "x": 3,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 9,
+          "x": 10,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 9,
-          "y": 11,
+          "x": 10,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 8,
-          "y": 11,
+          "x": 3,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 6,
-          "y": 11,
+          "x": 8,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 2,
+          "x": 8,
           "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 4,
-          "y": 1,
+          "x": 5,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 4,
-          "y": 10,
+          "x": 5,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 7,
-          "y": 10,
+          "x": 11,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
           "x": 6,
-          "y": 13,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 7,
-          "y": 2,
+          "x": 11,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 11,
-          "y": 2,
+          "x": 2,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 11,
-          "y": 0,
+          "x": 2,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
           "x": 6,
-          "y": 14,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 6,
-          "y": 17,
+          "x": 2,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 11,
-          "y": 4,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 5,
-          "y": 4,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 1,
-          "y": 17,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d26",
-          "x": 1,
-          "y": 9,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d27",
           "x": 6,
-          "y": 9,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d28",
-          "x": 5,
-          "y": 6,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d29",
-          "x": 6,
-          "y": 6,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d30",
-          "x": 6,
-          "y": 3,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d31",
-          "x": 3,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d32",
-          "x": 3,
           "y": 10,
           "dir": "left",
           "breed": "normal"
         },
         {
-          "id": "d33",
-          "x": 1,
-          "y": 8,
+          "id": "d24",
+          "x": 8,
+          "y": 2,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 4,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d34",
-          "x": 1,
+          "id": "d26",
+          "x": 4,
+          "y": 6,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
+          "x": 9,
+          "y": 6,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d28",
+          "x": 8,
+          "y": 17,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d29",
+          "x": 9,
+          "y": 5,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d30",
+          "x": 11,
+          "y": 13,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d31",
+          "x": 4,
+          "y": 13,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d32",
+          "x": 4,
+          "y": 15,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d33",
+          "x": 9,
           "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
+          "id": "d34",
+          "x": 9,
+          "y": 3,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
           "id": "d35",
-          "x": 1,
-          "y": 0,
+          "x": 2,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -4181,7 +3992,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -4192,7 +4003,8 @@
         }
       },
       "name": "破局之道",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L18",
@@ -4205,21 +4017,6 @@
           "x": 6,
           "y": 2,
           "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -4247,239 +4044,236 @@
         {
           "id": "d3",
           "x": 5,
-          "y": 13,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 10,
-          "y": 13,
+          "y": 11,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 10,
-          "y": 15,
+          "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
           "x": 10,
-          "y": 17,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
           "x": 7,
-          "y": 1,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 11,
-          "y": 9,
+          "x": 10,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 9,
-          "y": 9,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 8,
-          "y": 9,
+          "x": 3,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 2,
-          "y": 0,
+          "x": 11,
+          "y": 8,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 8,
-          "y": 7,
+          "x": 11,
+          "y": 16,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 3,
-          "y": 7,
+          "x": 1,
+          "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
           "x": 3,
-          "y": 6,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 2,
-          "y": 11,
+          "x": 1,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 10,
-          "y": 11,
+          "x": 8,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 10,
-          "y": 1,
+          "x": 8,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 1,
-          "y": 6,
+          "x": 8,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 10,
-          "y": 0,
+          "x": 8,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d20",
           "x": 1,
-          "y": 0,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d21",
           "x": 0,
-          "y": 0,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d22",
           "x": 11,
-          "y": 0,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d23",
           "x": 0,
-          "y": 8,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 9,
-          "y": 8,
+          "x": 4,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d25",
           "x": 11,
-          "y": 10,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 6,
-          "y": 10,
+          "x": 2,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 9,
-          "y": 5,
+          "x": 4,
+          "y": 9,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 6,
-          "y": 12,
+          "x": 2,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 6,
-          "y": 16,
+          "x": 4,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 4,
-          "y": 16,
+          "x": 2,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 9,
-          "y": 3,
+          "x": 0,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 11,
-          "y": 3,
+          "x": 3,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 0,
-          "y": 16,
+          "x": 6,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 1,
-          "y": 14,
+          "x": 6,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 2,
-          "y": 14,
+          "x": 7,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -4520,7 +4314,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -4531,7 +4325,8 @@
         }
       },
       "name": "混合挑战",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L19",
@@ -4544,21 +4339,6 @@
           "x": 10,
           "y": 7,
           "type": "crate"
-        },
-        {
-          "x": 10,
-          "y": 6,
-          "type": "crate"
-        },
-        {
-          "x": 10,
-          "y": 5,
-          "type": "crate"
-        },
-        {
-          "x": 10,
-          "y": 4,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -4572,253 +4352,250 @@
         {
           "id": "d1",
           "x": 0,
-          "y": 15,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 8,
-          "y": 15,
+          "x": 1,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 8,
-          "y": 13,
+          "x": 1,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 6,
+          "x": 11,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 6,
-          "y": 10,
+          "x": 11,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 8,
-          "y": 8,
+          "x": 10,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 7,
-          "y": 10,
+          "x": 0,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 7,
-          "y": 8,
+          "x": 9,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 8,
-          "y": 10,
+          "x": 1,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
           "x": 6,
-          "y": 8,
+          "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 3,
-          "y": 8,
+          "x": 2,
+          "y": 4,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 3,
-          "y": 16,
+          "x": 2,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d13",
           "x": 11,
-          "y": 17,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 8,
-          "y": 16,
+          "x": 3,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 10,
-          "y": 10,
+          "x": 4,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 10,
+          "x": 4,
           "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 9,
-          "y": 17,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d18",
-          "x": 9,
-          "y": 3,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d19",
-          "x": 11,
-          "y": 16,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 11,
+          "x": 5,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d21",
-          "x": 11,
+          "id": "d18",
+          "x": 5,
           "y": 6,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 3,
+          "y": 6,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d20",
+          "x": 3,
+          "y": 5,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
+          "x": 3,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 2,
-          "y": 3,
+          "x": 8,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 2,
-          "y": 4,
+          "x": 8,
+          "y": 11,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 1,
-          "y": 4,
+          "x": 7,
+          "y": 11,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 1,
-          "y": 5,
+          "x": 7,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 0,
-          "y": 12,
+          "x": 1,
+          "y": 16,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 5,
-          "y": 12,
+          "x": 4,
+          "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 5,
-          "y": 11,
+          "x": 4,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 0,
+          "x": 7,
           "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 6,
-          "y": 11,
+          "x": 5,
+          "y": 16,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 0,
-          "y": 4,
+          "x": 7,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 6,
-          "y": 13,
+          "x": 1,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 6,
-          "y": 14,
+          "x": 5,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 0,
-          "y": 0,
+          "x": 7,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
           "x": 6,
-          "y": 15,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -4859,7 +4636,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -4870,7 +4647,8 @@
         }
       },
       "name": "终极融合",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L20",
@@ -4883,21 +4661,6 @@
           "x": 4,
           "y": 12,
           "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 11,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 9,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -4918,14 +4681,14 @@
         {
           "id": "d2",
           "x": 7,
-          "y": 16,
+          "y": 14,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
           "x": 5,
-          "y": 16,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
@@ -4938,226 +4701,223 @@
         },
         {
           "id": "d5",
-          "x": 1,
+          "x": 3,
           "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 1,
+          "x": 3,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 1,
+          "x": 3,
           "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 1,
-          "y": 6,
+          "x": 3,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 4,
-          "y": 6,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 10,
-          "y": 0,
+          "x": 11,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 5,
-          "y": 6,
+          "x": 10,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 5,
-          "y": 5,
+          "x": 10,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 9,
-          "y": 0,
+          "x": 7,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 11,
-          "y": 5,
+          "x": 1,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
           "x": 11,
-          "y": 2,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 6,
+          "x": 9,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 6,
-          "y": 4,
+          "x": 9,
+          "y": 14,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 8,
-          "y": 4,
+          "x": 10,
+          "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 0,
-          "y": 17,
+          "x": 1,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 0,
-          "y": 14,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d21",
-          "x": 8,
-          "y": 14,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d22",
-          "x": 2,
-          "y": 17,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 2,
-          "y": 10,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 8,
-          "y": 17,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
           "x": 10,
           "y": 17,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d26",
+          "id": "d21",
           "x": 11,
           "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d27",
-          "x": 0,
-          "y": 10,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d28",
-          "x": 3,
+          "id": "d22",
+          "x": 8,
           "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
+          "id": "d23",
+          "x": 8,
+          "y": 16,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 0,
+          "y": 4,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 1,
+          "y": 4,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d26",
+          "x": 6,
+          "y": 4,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
+          "x": 6,
+          "y": 16,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d28",
+          "x": 2,
+          "y": 16,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
           "id": "d29",
-          "x": 9,
-          "y": 1,
+          "x": 1,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 9,
-          "y": 7,
+          "x": 2,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 6,
-          "y": 7,
+          "x": 0,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 6,
-          "y": 8,
+          "x": 1,
+          "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 3,
-          "y": 8,
+          "x": 8,
+          "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 9,
-          "y": 8,
+          "x": 0,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 9,
-          "y": 15,
+          "x": 8,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -5198,7 +4958,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -5209,7 +4969,8 @@
         }
       },
       "name": "初出茅庐·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L21",
@@ -5222,21 +4983,6 @@
           "x": 1,
           "y": 11,
           "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 8,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -5250,237 +4996,237 @@
         {
           "id": "d1",
           "x": 0,
-          "y": 17,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 10,
-          "y": 5,
+          "x": 11,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 1,
-          "y": 17,
+          "x": 5,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 4,
-          "y": 5,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 4,
-          "y": 15,
+          "y": 10,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 7,
-          "y": 17,
+          "x": 3,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 7,
-          "y": 13,
+          "x": 3,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 6,
-          "y": 13,
+          "x": 2,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 0,
-          "y": 4,
+          "x": 11,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 5,
-          "y": 13,
+          "x": 1,
+          "y": 0,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 2,
-          "y": 4,
+          "x": 9,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 2,
-          "y": 14,
+          "x": 9,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d13",
           "x": 10,
-          "y": 14,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d14",
           "x": 10,
-          "y": 16,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 3,
+          "x": 11,
           "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 11,
-          "y": 16,
+          "x": 0,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 3,
+          "x": 11,
           "y": 15,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 3,
-          "y": 17,
+          "x": 11,
+          "y": 16,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
           "x": 11,
-          "y": 0,
+          "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 8,
-          "y": 0,
+          "x": 7,
+          "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 9,
+          "x": 7,
           "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 9,
+          "x": 7,
           "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 9,
-          "y": 13,
+          "x": 7,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 9,
-          "y": 3,
+          "x": 7,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 2,
-          "y": 11,
+          "x": 0,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 3,
-          "y": 11,
+          "x": 5,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 8,
-          "y": 3,
+          "x": 6,
+          "y": 9,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 8,
-          "y": 11,
+          "x": 6,
+          "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 8,
+          "x": 6,
           "y": 16,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 6,
-          "y": 11,
+          "x": 8,
+          "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 6,
-          "y": 8,
+          "x": 8,
+          "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 6,
-          "y": 4,
+          "x": 8,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 7,
-          "y": 4,
+          "x": 9,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 2,
+          "x": 4,
           "y": 16,
           "dir": "down",
           "breed": "normal"
@@ -5488,15 +5234,12 @@
         {
           "id": "d35",
           "x": 10,
-          "y": 4,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -5537,7 +5280,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -5548,7 +5291,8 @@
         }
       },
       "name": "羊圈小试·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L22",
@@ -5561,21 +5305,6 @@
           "x": 7,
           "y": 13,
           "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 12,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 11,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 10,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -5595,247 +5324,244 @@
         },
         {
           "id": "d2",
-          "x": 5,
+          "x": 1,
           "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 5,
+          "x": 2,
           "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 2,
-          "y": 2,
+          "x": 1,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 4,
-          "y": 8,
+          "x": 11,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 4,
-          "y": 2,
+          "x": 11,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 11,
-          "y": 1,
+          "x": 1,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 8,
-          "y": 2,
+          "x": 0,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 10,
-          "y": 1,
+          "x": 0,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 1,
-          "y": 1,
+          "x": 11,
+          "y": 11,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 1,
-          "y": 7,
+          "x": 11,
+          "y": 16,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 9,
-          "y": 2,
+          "x": 8,
+          "y": 16,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 9,
-          "y": 5,
+          "x": 11,
+          "y": 6,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 0,
-          "y": 15,
+          "x": 8,
+          "y": 17,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 8,
-          "y": 5,
+          "x": 6,
+          "y": 6,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 3,
-          "y": 5,
+          "x": 4,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 3,
-          "y": 15,
+          "x": 4,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d18",
           "x": 9,
-          "y": 15,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
           "x": 9,
-          "y": 16,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 0,
-          "y": 7,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d21",
-          "x": 0,
-          "y": 3,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d22",
-          "x": 7,
-          "y": 3,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 7,
-          "y": 2,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 9,
           "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
+          "id": "d20",
+          "x": 5,
+          "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
+          "x": 5,
+          "y": 15,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d22",
+          "x": 8,
+          "y": 15,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d23",
+          "x": 8,
+          "y": 13,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 3,
+          "y": 1,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
           "id": "d25",
-          "x": 7,
-          "y": 0,
+          "x": 3,
+          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 11,
-          "y": 2,
+          "x": 10,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 11,
-          "y": 9,
+          "x": 10,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 6,
-          "y": 9,
+          "x": 8,
+          "y": 12,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d29",
           "x": 8,
-          "y": 0,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 6,
-          "y": 7,
+          "x": 11,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 6,
-          "y": 6,
+          "x": 11,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d32",
           "x": 11,
-          "y": 0,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 6,
-          "y": 4,
+          "x": 11,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 5,
-          "y": 4,
+          "x": 9,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 10,
-          "y": 4,
+          "x": 6,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -5876,7 +5602,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -5887,7 +5613,8 @@
         }
       },
       "name": "结伴同行·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L23",
@@ -5897,284 +5624,266 @@
       "seed": 2485581858,
       "obstacles": [
         {
-          "x": 4,
-          "y": 7,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "crate"
-        },
-        {
           "x": 2,
-          "y": 7,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 7,
+          "y": 10,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 5,
-          "y": 7,
+          "x": 3,
+          "y": 10,
           "dir": "left",
           "breed": "pusher"
         },
         {
           "id": "d1",
           "x": 0,
-          "y": 4,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d2",
           "x": 2,
-          "y": 4,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 9,
-          "y": 4,
+          "x": 5,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 11,
-          "y": 4,
+          "x": 10,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 11,
-          "y": 2,
+          "x": 10,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 11,
+          "x": 4,
           "y": 0,
-          "dir": "left",
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 0,
-          "y": 13,
+          "x": 4,
+          "y": 8,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 8,
-          "y": 0,
-          "dir": "down",
+          "x": 10,
+          "y": 1,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 7,
-          "y": 13,
-          "dir": "up",
+          "y": 1,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 8,
-          "y": 14,
-          "dir": "left",
+          "x": 7,
+          "y": 8,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 6,
-          "y": 14,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 10,
-          "y": 0,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d13",
-          "x": 10,
-          "y": 2,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 6,
-          "y": 7,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d15",
           "x": 7,
-          "y": 2,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d16",
-          "x": 7,
-          "y": 7,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d17",
-          "x": 9,
-          "y": 7,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d18",
-          "x": 1,
-          "y": 2,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d19",
-          "x": 9,
           "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d20",
-          "x": 9,
-          "y": 16,
+          "id": "d12",
+          "x": 11,
+          "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
+          "x": 11,
+          "y": 15,
           "dir": "left",
           "breed": "normal"
         },
         {
+          "id": "d14",
+          "x": 1,
+          "y": 15,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 7,
+          "y": 13,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d16",
+          "x": 1,
+          "y": 13,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d17",
+          "x": 8,
+          "y": 1,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d18",
+          "x": 8,
+          "y": 3,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 1,
+          "y": 11,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d20",
+          "x": 1,
+          "y": 10,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
           "id": "d21",
-          "x": 4,
-          "y": 16,
+          "x": 8,
+          "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 2,
-          "y": 16,
-          "dir": "down",
+          "x": 1,
+          "y": 7,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d23",
           "x": 1,
-          "y": 1,
-          "dir": "up",
+          "y": 6,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 2,
-          "y": 17,
-          "dir": "down",
+          "x": 4,
+          "y": 6,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 0,
-          "y": 12,
+          "x": 7,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 1,
-          "y": 0,
+          "x": 11,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 2,
-          "y": 12,
-          "dir": "right",
+          "x": 9,
+          "y": 5,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 3,
-          "y": 12,
+          "x": 9,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 0,
-          "y": 0,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d30",
-          "x": 3,
-          "y": 17,
+          "x": 9,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
+          "id": "d30",
+          "x": 9,
+          "y": 17,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d31",
-          "x": 4,
-          "y": 6,
-          "dir": "up",
+          "x": 8,
+          "y": 17,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 4,
-          "y": 3,
-          "dir": "up",
+          "x": 10,
+          "y": 12,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 10,
+          "x": 6,
           "y": 17,
-          "dir": "down",
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 10,
-          "y": 15,
+          "x": 6,
+          "y": 16,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 6,
-          "y": 15,
+          "x": 2,
+          "y": 16,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -6215,7 +5924,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -6226,7 +5935,8 @@
         }
       },
       "name": "转向有道·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L24",
@@ -6239,21 +5949,6 @@
           "x": 6,
           "y": 6,
           "type": "crate"
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -6273,168 +5968,168 @@
         },
         {
           "id": "d2",
-          "x": 8,
+          "x": 9,
           "y": 14,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 8,
+          "x": 9,
           "y": 16,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 10,
+          "x": 11,
           "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 10,
-          "y": 4,
+          "x": 11,
+          "y": 3,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d6",
           "x": 1,
-          "y": 4,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
           "x": 1,
-          "y": 9,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
           "x": 0,
-          "y": 10,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 0,
-          "y": 9,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 2,
-          "y": 10,
+          "x": 1,
+          "y": 9,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 9,
-          "y": 10,
+          "x": 6,
+          "y": 9,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 11,
-          "y": 12,
+          "x": 2,
+          "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 11,
-          "y": 7,
+          "x": 2,
+          "y": 12,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 9,
-          "y": 12,
+          "x": 6,
+          "y": 10,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 11,
-          "y": 6,
+          "x": 2,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 9,
-          "y": 14,
+          "x": 2,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d17",
           "x": 11,
-          "y": 1,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
           "x": 11,
-          "y": 0,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d19",
           "x": 9,
-          "y": 0,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d20",
           "x": 0,
-          "y": 0,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 10,
-          "y": 14,
+          "x": 0,
+          "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 8,
-          "y": 12,
+          "x": 10,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 11,
-          "y": 14,
+          "x": 6,
+          "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d24",
           "x": 8,
-          "y": 10,
+          "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 11,
+          "x": 6,
           "y": 15,
           "dir": "down",
           "breed": "normal"
@@ -6442,78 +6137,75 @@
         {
           "id": "d26",
           "x": 8,
-          "y": 8,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 8,
-          "y": 7,
+          "x": 4,
+          "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 8,
-          "y": 2,
+          "x": 6,
+          "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 9,
-          "y": 8,
+          "x": 4,
+          "y": 12,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 11,
+          "x": 2,
           "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 8,
-          "y": 17,
+          "x": 7,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 11,
-          "y": 8,
+          "x": 7,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 5,
-          "y": 2,
+          "x": 0,
+          "y": 17,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 7,
-          "y": 9,
+          "x": 10,
+          "y": 13,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 7,
-          "y": 10,
+          "x": 10,
+          "y": 15,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -6554,7 +6246,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -6565,7 +6257,8 @@
         }
       },
       "name": "木箱初现·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L25",
@@ -6575,284 +6268,266 @@
       "seed": 3339452180,
       "obstacles": [
         {
-          "x": 3,
-          "y": 11,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 10,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 8,
+          "x": 8,
+          "y": 16,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 3,
-          "y": 12,
-          "dir": "up",
+          "x": 7,
+          "y": 16,
+          "dir": "right",
           "breed": "pusher"
         },
         {
           "id": "d1",
-          "x": 8,
+          "x": 0,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 8,
-          "y": 3,
-          "dir": "down",
+          "x": 0,
+          "y": 7,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 8,
-          "y": 13,
-          "dir": "right",
+          "x": 11,
+          "y": 17,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 11,
-          "y": 13,
-          "dir": "down",
+          "x": 0,
+          "y": 2,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 11,
-          "y": 17,
+          "x": 2,
+          "y": 2,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 10,
-          "y": 17,
-          "dir": "left",
+          "x": 4,
+          "y": 2,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 1,
-          "y": 17,
+          "x": 9,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 0,
-          "y": 14,
-          "dir": "right",
+          "x": 9,
+          "y": 17,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 7,
-          "y": 14,
-          "dir": "down",
+          "x": 0,
+          "y": 13,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
           "x": 7,
-          "y": 16,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d11",
-          "x": 6,
-          "y": 16,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 6,
           "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d13",
-          "x": 6,
+          "id": "d11",
+          "x": 7,
           "y": 1,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d14",
-          "x": 0,
-          "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d15",
-          "x": 4,
+          "id": "d12",
+          "x": 11,
+          "y": 14,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
+          "x": 10,
           "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d16",
-          "x": 4,
-          "y": 2,
+          "id": "d14",
+          "x": 6,
+          "y": 14,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d15",
+          "x": 10,
+          "y": 10,
           "dir": "left",
           "breed": "normal"
         },
         {
+          "id": "d16",
+          "x": 6,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
           "id": "d17",
-          "x": 3,
-          "y": 5,
+          "x": 8,
+          "y": 12,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 3,
-          "y": 2,
-          "dir": "up",
+          "x": 2,
+          "y": 10,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 3,
-          "y": 1,
-          "dir": "left",
+          "x": 8,
+          "y": 11,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 0,
-          "y": 1,
-          "dir": "left",
+          "x": 2,
+          "y": 11,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 1,
-          "y": 7,
+          "x": 2,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 7,
-          "y": 7,
-          "dir": "up",
+          "x": 5,
+          "y": 15,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 7,
-          "y": 4,
-          "dir": "right",
+          "x": 5,
+          "y": 16,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 9,
+          "x": 8,
           "y": 4,
-          "dir": "down",
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d25",
           "x": 5,
           "y": 17,
-          "dir": "up",
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 5,
-          "y": 16,
-          "dir": "up",
+          "x": 3,
+          "y": 17,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 5,
-          "y": 15,
-          "dir": "up",
+          "x": 0,
+          "y": 17,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 9,
-          "y": 6,
+          "x": 11,
+          "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d29",
           "x": 5,
-          "y": 10,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d30",
-          "x": 7,
-          "y": 10,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d31",
-          "x": 11,
-          "y": 10,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d32",
-          "x": 4,
-          "y": 6,
-          "dir": "down",
+          "id": "d30",
+          "x": 5,
+          "y": 3,
+          "dir": "left",
           "breed": "normal"
         },
         {
-          "id": "d33",
-          "x": 4,
-          "y": 12,
+          "id": "d31",
+          "x": 10,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
+          "id": "d32",
+          "x": 1,
+          "y": 3,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d33",
+          "x": 11,
+          "y": 4,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
           "id": "d34",
-          "x": 9,
-          "y": 12,
-          "dir": "down",
+          "x": 11,
+          "y": 1,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 6,
-          "y": 0,
-          "dir": "left",
+          "x": 1,
+          "y": 2,
+          "dir": "up",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -6893,18 +6568,19 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
-          "up": 10,
-          "right": 9,
+          "up": 9,
+          "right": 10,
           "down": 9,
           "left": 8
         }
       },
       "name": "撞箱开路·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L26",
@@ -6914,284 +6590,266 @@
       "seed": 4135904597,
       "obstacles": [
         {
-          "x": 8,
-          "y": 1,
-          "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "type": "crate"
-        },
-        {
           "x": 5,
-          "y": 1,
+          "y": 16,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 9,
-          "y": 1,
-          "dir": "left",
+          "x": 5,
+          "y": 15,
+          "dir": "down",
           "breed": "pusher"
         },
         {
           "id": "d1",
           "x": 11,
-          "y": 12,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d2",
-          "x": 0,
-          "y": 14,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d3",
-          "x": 9,
-          "y": 12,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d4",
-          "x": 3,
-          "y": 14,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d5",
-          "x": 2,
-          "y": 12,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
-          "x": 5,
-          "y": 14,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d7",
-          "x": 5,
-          "y": 16,
+          "id": "d2",
+          "x": 11,
+          "y": 2,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d3",
+          "x": 11,
+          "y": 14,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d4",
+          "x": 11,
+          "y": 13,
           "dir": "left",
           "breed": "normal"
         },
         {
-          "id": "d8",
-          "x": 2,
-          "y": 10,
+          "id": "d5",
+          "x": 0,
+          "y": 1,
           "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d6",
+          "x": 9,
+          "y": 13,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d7",
+          "x": 7,
+          "y": 1,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d8",
+          "x": 9,
+          "y": 4,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 2,
-          "y": 16,
-          "dir": "left",
+          "y": 4,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
           "x": 7,
-          "y": 10,
+          "y": 4,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
           "x": 7,
-          "y": 16,
-          "dir": "right",
+          "y": 10,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 10,
-          "y": 16,
+          "x": 3,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 1,
-          "y": 16,
-          "dir": "up",
+          "x": 3,
+          "y": 9,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 4,
-          "y": 0,
-          "dir": "down",
+          "x": 2,
+          "y": 3,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 1,
-          "y": 15,
+          "x": 10,
+          "y": 3,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 10,
-          "y": 7,
-          "dir": "left",
+          "x": 2,
+          "y": 9,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 1,
-          "y": 7,
+          "x": 10,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
+          "x": 10,
+          "y": 0,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d19",
+          "x": 6,
+          "y": 0,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d20",
+          "x": 2,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
+          "x": 4,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d22",
+          "x": 11,
+          "y": 17,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d23",
+          "x": 8,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 9,
+          "y": 12,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 1,
+          "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d26",
+          "x": 10,
+          "y": 12,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
           "x": 1,
           "y": 5,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d19",
-          "x": 4,
-          "y": 17,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 3,
-          "y": 5,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d21",
-          "x": 3,
-          "y": 17,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d22",
-          "x": 3,
-          "y": 3,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 11,
-          "y": 3,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 6,
-          "y": 5,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 11,
-          "y": 2,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d26",
-          "x": 6,
-          "y": 17,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d27",
-          "x": 0,
-          "y": 2,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
           "id": "d28",
-          "x": 0,
-          "y": 0,
-          "dir": "left",
+          "x": 6,
+          "y": 5,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 7,
-          "y": 17,
-          "dir": "down",
+          "x": 10,
+          "y": 14,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 8,
-          "y": 2,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d31",
-          "x": 8,
-          "y": 15,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d32",
-          "x": 2,
-          "y": 9,
+          "x": 5,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
+          "id": "d31",
+          "x": 5,
+          "y": 11,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d32",
+          "x": 5,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d33",
-          "x": 9,
-          "y": 15,
+          "x": 6,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 2,
-          "y": 6,
-          "dir": "right",
+          "x": 0,
+          "y": 2,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 9,
-          "y": 17,
-          "dir": "down",
+          "x": 0,
+          "y": 8,
+          "dir": "right",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -7232,18 +6890,19 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
           "up": 9,
           "right": 9,
-          "down": 9,
-          "left": 9
+          "down": 10,
+          "left": 8
         }
       },
       "name": "金色提示·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L27",
@@ -7256,21 +6915,6 @@
           "x": 6,
           "y": 9,
           "type": "crate"
-        },
-        {
-          "x": 7,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 8,
-          "y": 9,
-          "type": "crate"
-        },
-        {
-          "x": 9,
-          "y": 9,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -7284,253 +6928,250 @@
         {
           "id": "d1",
           "x": 0,
-          "y": 14,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 1,
-          "y": 14,
+          "x": 2,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 4,
-          "y": 14,
+          "x": 5,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
           "x": 11,
-          "y": 14,
+          "y": 6,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 11,
-          "y": 12,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d6",
           "x": 11,
-          "y": 11,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d7",
           "x": 11,
-          "y": 8,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 8,
-          "y": 8,
+          "x": 9,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d9",
           "x": 0,
-          "y": 16,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 6,
-          "y": 8,
+          "x": 8,
+          "y": 1,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 2,
-          "y": 16,
+          "x": 7,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 3,
-          "y": 8,
+          "x": 4,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 2,
-          "y": 14,
+          "x": 7,
+          "y": 11,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 3,
-          "y": 11,
+          "x": 4,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 3,
-          "y": 12,
+          "x": 4,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 2,
-          "y": 13,
+          "x": 7,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 2,
+          "x": 7,
           "y": 4,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 3,
-          "y": 15,
+          "x": 4,
+          "y": 7,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 4,
-          "y": 15,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 4,
-          "y": 17,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d21",
-          "x": 10,
-          "y": 2,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d22",
-          "x": 0,
-          "y": 4,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 10,
-          "y": 5,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 0,
-          "y": 0,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 8,
-          "y": 5,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d26",
           "x": 10,
           "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d27",
+          "id": "d20",
+          "x": 3,
+          "y": 4,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
+          "x": 3,
+          "y": 7,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d22",
+          "x": 1,
+          "y": 14,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d23",
           "x": 10,
           "y": 8,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 3,
+          "y": 16,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 1,
+          "y": 8,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d26",
+          "x": 5,
+          "y": 16,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
+          "x": 5,
+          "y": 17,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 7,
-          "y": 5,
+          "x": 0,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 6,
+          "x": 10,
           "y": 5,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 10,
-          "y": 9,
+          "x": 9,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 2,
-          "y": 0,
+          "x": 9,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 3,
-          "y": 0,
+          "x": 11,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 4,
-          "y": 0,
+          "x": 0,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 5,
-          "y": 5,
+          "x": 6,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 5,
-          "y": 0,
+          "x": 6,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -7571,7 +7212,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -7582,7 +7223,8 @@
         }
       },
       "name": "绕箱而行·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L28",
@@ -7593,22 +7235,7 @@
       "obstacles": [
         {
           "x": 6,
-          "y": 4,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "crate"
-        },
-        {
-          "x": 6,
-          "y": 7,
+          "y": 16,
           "type": "crate"
         }
       ],
@@ -7616,260 +7243,257 @@
         {
           "id": "d0",
           "x": 6,
-          "y": 3,
+          "y": 15,
           "dir": "down",
           "breed": "pusher"
         },
         {
           "id": "d1",
-          "x": 5,
+          "x": 1,
           "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 3,
+          "x": 1,
+          "y": 3,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d3",
+          "x": 4,
           "y": 17,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d3",
-          "x": 5,
-          "y": 1,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
           "id": "d4",
-          "x": 3,
-          "y": 16,
+          "x": 1,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 5,
-          "y": 14,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d6",
           "x": 4,
-          "y": 16,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d7",
-          "x": 4,
-          "y": 2,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d8",
-          "x": 9,
+          "id": "d6",
+          "x": 11,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d7",
+          "x": 10,
           "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
+          "id": "d8",
+          "x": 10,
+          "y": 6,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
           "id": "d9",
-          "x": 9,
-          "y": 14,
+          "x": 11,
+          "y": 6,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 11,
-          "y": 14,
+          "x": 5,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 11,
+          "x": 3,
           "y": 17,
-          "dir": "right",
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 4,
-          "y": 14,
+          "x": 5,
+          "y": 11,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d13",
-          "x": 2,
-          "y": 14,
-          "dir": "up",
+          "x": 3,
+          "y": 9,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d14",
-          "x": 2,
-          "y": 12,
-          "dir": "up",
+          "x": 5,
+          "y": 9,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 2,
-          "y": 8,
-          "dir": "right",
+          "x": 4,
+          "y": 11,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 5,
-          "y": 8,
-          "dir": "right",
+          "x": 0,
+          "y": 11,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 10,
-          "y": 8,
-          "dir": "up",
+          "x": 0,
+          "y": 5,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 10,
-          "y": 7,
-          "dir": "up",
+          "x": 8,
+          "y": 9,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
-          "x": 10,
-          "y": 3,
-          "dir": "up",
+          "x": 8,
+          "y": 12,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d20",
-          "x": 11,
-          "y": 9,
+          "x": 7,
+          "y": 12,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 9,
-          "y": 9,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d22",
-          "x": 10,
-          "y": 0,
+          "x": 1,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
+          "id": "d22",
+          "x": 4,
+          "y": 12,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
           "id": "d23",
-          "x": 11,
-          "y": 0,
+          "x": 6,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 8,
-          "y": 9,
-          "dir": "left",
+          "x": 7,
+          "y": 10,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 1,
-          "y": 9,
+          "x": 0,
+          "y": 12,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 1,
-          "y": 17,
-          "dir": "left",
+          "x": 7,
+          "y": 9,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d27",
           "x": 0,
-          "y": 17,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d28",
-          "x": 0,
-          "y": 11,
+          "y": 13,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d29",
-          "x": 8,
-          "y": 11,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d30",
-          "x": 8,
-          "y": 14,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d31",
-          "x": 7,
-          "y": 16,
+          "id": "d28",
+          "x": 2,
+          "y": 13,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d32",
+          "id": "d29",
+          "x": 2,
+          "y": 11,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d30",
           "x": 7,
-          "y": 15,
+          "y": 2,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d31",
+          "x": 9,
+          "y": 2,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d32",
+          "x": 2,
+          "y": 2,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 7,
-          "y": 13,
-          "dir": "left",
+          "x": 2,
+          "y": 1,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 6,
-          "y": 13,
+          "x": 9,
+          "y": 6,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 8,
-          "y": 15,
+          "x": 9,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -7910,7 +7534,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -7921,7 +7545,8 @@
         }
       },
       "name": "黄帽冲锋·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L29",
@@ -7931,284 +7556,266 @@
       "seed": 1227513296,
       "obstacles": [
         {
-          "x": 4,
-          "y": 11,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 12,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 13,
-          "type": "crate"
-        },
-        {
-          "x": 4,
-          "y": 14,
+          "x": 2,
+          "y": 15,
           "type": "crate"
         }
       ],
       "sheep": [
         {
           "id": "d0",
-          "x": 4,
-          "y": 10,
-          "dir": "down",
+          "x": 3,
+          "y": 15,
+          "dir": "left",
           "breed": "pusher"
         },
         {
           "id": "d1",
-          "x": 0,
-          "y": 16,
-          "dir": "right",
+          "x": 4,
+          "y": 0,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 9,
-          "y": 16,
-          "dir": "down",
+          "x": 4,
+          "y": 12,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 9,
-          "y": 17,
-          "dir": "down",
+          "x": 0,
+          "y": 13,
+          "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 11,
-          "y": 7,
-          "dir": "left",
+          "x": 1,
+          "y": 12,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d5",
           "x": 1,
-          "y": 3,
-          "dir": "right",
+          "y": 13,
+          "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 3,
-          "y": 3,
-          "dir": "right",
+          "x": 1,
+          "y": 16,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d7",
+          "x": 0,
+          "y": 16,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d8",
+          "x": 5,
+          "y": 17,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d9",
+          "x": 0,
+          "y": 17,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d10",
+          "x": 5,
+          "y": 14,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d11",
+          "x": 11,
+          "y": 4,
+          "dir": "left",
+          "breed": "normal"
+        },
+        {
+          "id": "d12",
+          "x": 10,
+          "y": 4,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d13",
           "x": 10,
           "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
-          "id": "d8",
-          "x": 7,
-          "y": 7,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d9",
-          "x": 8,
-          "y": 3,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d10",
-          "x": 8,
-          "y": 4,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d11",
-          "x": 8,
-          "y": 9,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d12",
-          "x": 7,
-          "y": 2,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d13",
-          "x": 0,
-          "y": 9,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
           "id": "d14",
-          "x": 0,
-          "y": 4,
+          "x": 6,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
           "x": 6,
-          "y": 2,
-          "dir": "down",
+          "y": 7,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d16",
-          "x": 6,
-          "y": 15,
+          "x": 5,
+          "y": 7,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d17",
-          "x": 5,
-          "y": 15,
+          "x": 3,
+          "y": 7,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
-          "x": 0,
-          "y": 0,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d19",
-          "x": 5,
-          "y": 8,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d20",
-          "x": 2,
-          "y": 8,
+          "x": 3,
+          "y": 4,
           "dir": "up",
           "breed": "normal"
         },
         {
-          "id": "d21",
-          "x": 2,
+          "id": "d19",
+          "x": 3,
           "y": 0,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d20",
+          "x": 0,
+          "y": 5,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d21",
+          "x": 1,
+          "y": 5,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 9,
+          "x": 7,
           "y": 2,
-          "dir": "right",
-          "breed": "normal"
-        },
-        {
-          "id": "d23",
-          "x": 10,
-          "y": 2,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d24",
-          "x": 10,
-          "y": 1,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d25",
-          "x": 5,
-          "y": 1,
-          "dir": "up",
-          "breed": "normal"
-        },
-        {
-          "id": "d26",
-          "x": 1,
-          "y": 4,
           "dir": "down",
           "breed": "normal"
         },
         {
-          "id": "d27",
+          "id": "d23",
           "x": 1,
-          "y": 5,
+          "y": 1,
           "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d24",
+          "x": 5,
+          "y": 1,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d25",
+          "x": 7,
+          "y": 10,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d26",
+          "x": 8,
+          "y": 10,
+          "dir": "up",
+          "breed": "normal"
+        },
+        {
+          "id": "d27",
+          "x": 8,
+          "y": 3,
+          "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 3,
-          "y": 5,
-          "dir": "right",
+          "x": 6,
+          "y": 3,
+          "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 3,
-          "y": 6,
+          "x": 9,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 3,
-          "y": 8,
-          "dir": "down",
-          "breed": "normal"
-        },
-        {
-          "id": "d31",
-          "x": 3,
-          "y": 15,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d32",
-          "x": 1,
-          "y": 15,
-          "dir": "left",
-          "breed": "normal"
-        },
-        {
-          "id": "d33",
-          "x": 5,
+          "x": 6,
           "y": 0,
           "dir": "right",
           "breed": "normal"
         },
         {
-          "id": "d34",
+          "id": "d31",
+          "x": 7,
+          "y": 0,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d32",
+          "x": 9,
+          "y": 17,
+          "dir": "right",
+          "breed": "normal"
+        },
+        {
+          "id": "d33",
           "x": 11,
-          "y": 5,
+          "y": 17,
+          "dir": "down",
+          "breed": "normal"
+        },
+        {
+          "id": "d34",
+          "x": 10,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 10,
-          "y": 8,
-          "dir": "down",
+          "x": 11,
+          "y": 11,
+          "dir": "left",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -8249,18 +7856,19 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
           "up": 9,
           "right": 9,
-          "down": 10,
-          "left": 8
+          "down": 9,
+          "left": 9
         }
       },
       "name": "破箱解套·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     },
     {
       "id": "L30",
@@ -8273,21 +7881,6 @@
           "x": 4,
           "y": 5,
           "type": "crate"
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "crate"
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "crate"
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "crate"
         }
       ],
       "sheep": [
@@ -8300,85 +7893,85 @@
         },
         {
           "id": "d1",
-          "x": 11,
-          "y": 17,
+          "x": 0,
+          "y": 16,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d2",
-          "x": 11,
-          "y": 15,
+          "x": 0,
+          "y": 14,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d3",
-          "x": 11,
-          "y": 5,
+          "x": 0,
+          "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d4",
-          "x": 0,
+          "x": 2,
           "y": 4,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d5",
-          "x": 7,
+          "x": 6,
           "y": 4,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d6",
-          "x": 7,
-          "y": 6,
+          "x": 6,
+          "y": 7,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d7",
-          "x": 7,
-          "y": 7,
+          "x": 6,
+          "y": 10,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d8",
-          "x": 10,
-          "y": 7,
+          "x": 11,
+          "y": 10,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d9",
-          "x": 10,
-          "y": 6,
+          "x": 11,
+          "y": 8,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d10",
-          "x": 10,
-          "y": 1,
+          "x": 11,
+          "y": 6,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d11",
-          "x": 0,
-          "y": 1,
+          "x": 7,
+          "y": 6,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d12",
-          "x": 0,
-          "y": 0,
+          "x": 7,
+          "y": 1,
           "dir": "right",
           "breed": "normal"
         },
@@ -8391,14 +7984,14 @@
         },
         {
           "id": "d14",
-          "x": 6,
-          "y": 2,
+          "x": 8,
+          "y": 1,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d15",
-          "x": 6,
+          "x": 8,
           "y": 0,
           "dir": "right",
           "breed": "normal"
@@ -8406,148 +7999,145 @@
         {
           "id": "d16",
           "x": 8,
-          "y": 0,
+          "y": 2,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d17",
           "x": 9,
-          "y": 17,
+          "y": 0,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d18",
           "x": 8,
-          "y": 1,
+          "y": 3,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d19",
           "x": 8,
-          "y": 6,
+          "y": 5,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d20",
           "x": 8,
-          "y": 11,
+          "y": 15,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d21",
-          "x": 9,
-          "y": 11,
+          "x": 10,
+          "y": 15,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d22",
-          "x": 1,
-          "y": 6,
+          "x": 3,
+          "y": 0,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d23",
-          "x": 9,
-          "y": 10,
+          "x": 10,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d24",
-          "x": 1,
-          "y": 10,
+          "x": 3,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d25",
-          "x": 0,
-          "y": 10,
+          "x": 2,
+          "y": 9,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d26",
-          "x": 9,
-          "y": 5,
+          "x": 1,
+          "y": 9,
           "dir": "up",
           "breed": "normal"
         },
         {
           "id": "d27",
-          "x": 6,
-          "y": 3,
+          "x": 9,
+          "y": 1,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d28",
-          "x": 6,
-          "y": 16,
+          "x": 9,
+          "y": 8,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d29",
-          "x": 2,
-          "y": 16,
+          "x": 7,
+          "y": 8,
           "dir": "down",
           "breed": "normal"
         },
         {
           "id": "d30",
-          "x": 9,
-          "y": 4,
+          "x": 7,
+          "y": 17,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d31",
-          "x": 2,
-          "y": 17,
+          "x": 1,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d32",
-          "x": 10,
-          "y": 4,
+          "x": 11,
+          "y": 17,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d33",
-          "x": 11,
-          "y": 4,
+          "x": 0,
+          "y": 11,
           "dir": "right",
           "breed": "normal"
         },
         {
           "id": "d34",
-          "x": 1,
-          "y": 17,
+          "x": 0,
+          "y": 2,
           "dir": "left",
           "breed": "normal"
         },
         {
           "id": "d35",
-          "x": 0,
-          "y": 17,
+          "x": 1,
+          "y": 11,
           "dir": "down",
           "breed": "normal"
         }
       ],
       "solution": [
-        "d0",
-        "d0",
-        "d0",
         "d0",
         "d35",
         "d34",
@@ -8588,7 +8178,7 @@
       ],
       "metrics": {
         "sheepCount": 36,
-        "obstacleCount": 4,
+        "obstacleCount": 1,
         "initialMoves": 0,
         "blockedAtStart": 36,
         "dirCount": {
@@ -8599,7 +8189,8 @@
         }
       },
       "name": "四向羊群·2",
-      "chapter": "高手"
+      "chapter": "高手",
+      "turns": []
     }
   ]
 }

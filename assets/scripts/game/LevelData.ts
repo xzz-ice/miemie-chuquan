@@ -2,12 +2,16 @@ import { JsonAsset, resources } from 'cc';
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
+/** 黄帽羊从第 5 关开始出现；转向玩法预留到第 100 关及以后 */
+export const PUSHER_UNLOCK_LEVEL = 5;
+export const TURN_UNLOCK_LEVEL = 100;
+
 export interface SheepDef {
   id: string;
   x: number;
   y: number;
   dir: Direction;
-  /** 品种：pusher 可推开木箱且不消耗羊角 */
+  /** 品种：pusher 可撞碎木箱且不消耗羊角，每只最多撞 1 个 */
   breed?: 'normal' | 'pusher';
   /** 编队 ID：同组羊必须同步移动 */
   group?: string;
