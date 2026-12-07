@@ -1,4 +1,4 @@
-import { Graphics, Node, Sprite, UITransform, SpriteFrame, Texture2D } from 'cc';
+import { Graphics, Node, Sprite, UITransform, SpriteFrame, ImageAsset } from 'cc';
 import { col, PALETTE } from './Theme';
 import { image, uiNode } from './UIKit';
 import { AppContext } from '../app/AppContext';
@@ -15,15 +15,21 @@ function normalizeUrl(url: string): string {
   return s;
 }
 
-function toSpriteFrame(img: any): SpriteFrame | null {
+function toSpriteFrame(img: any, src: string): SpriteFrame | null {
   try {
-    const tex = new Texture2D();
-    tex.image = img;
-    const sf = new SpriteFrame();
-    sf.texture = tex;
+    // Cocos 3.x 的 Texture2D.image 需要 ImageAsset，不能直接用 wx.createImage() 的原生图片对象。
+    // 之前正是这一步静默失败：图片已下载成功，但纹理没有真正生成，于是继续显示默认头像。
+    const imageAsset = new ImageAsset();
+    imageAsset.reset(img);
+    const sf = SpriteFrame.createWithImage(imageAsset);
+    console.log(
+      '[头像调试] 图片转纹理成功 src=', src,
+      'size=', img?.width || '?', 'x', img?.height || '?',
+      'texture=', sf?.texture?.width || '?', 'x', sf?.texture?.height || '?',
+    );
     return sf;
   } catch (err) {
-    console.warn('[头像调试] 生成纹理失败', err);
+    console.warn('[头像调试] 生成纹理失败 src=', src, err);
     return null;
   }
 }
@@ -69,15 +75,21 @@ export function avatar(ctx: AppContext, parent: Node, url: string | null | undef
   }
 
   const apply = (sf: SpriteFrame | null) => {
-    cache.set(finalUrl, sf);
-    if (sf && root.isValid) paintPic(root, sf, size - 4);
+    // 失败不缓存，下次进榜可以再试；只在真正生成纹理后缓存。
+    if (sf) {
+      cache.set(finalUrl, sf);
+      if (root.isValid) paintPic(root, sf, size - 4);
+    }
   };
 
   const loadByImage = (src: string, onFail: (err: any) => void) => {
     const wxsys = (globalThis as any).wx;
     if (!wxsys || typeof wxsys.createImage !== 'function') { onFail('wx.createImage 不可用'); return; }
     const img = wxsys.createImage();
-    img.onload = () => apply(toSpriteFrame(img));
+    img.onload = () => {
+      console.log('[头像调试] onload src=', src, 'size=', img?.width || '?', 'x', img?.height || '?');
+      apply(toSpriteFrame(img, src));
+    };
     img.onerror = (err: any) => onFail(err?.errMsg || err || 'image onerror');
     img.src = src;
   };
@@ -91,6 +103,7 @@ export function avatar(ctx: AppContext, parent: Node, url: string | null | undef
       url: finalUrl,
       success: (res: any) => {
         if (res?.statusCode === 200 && res?.tempFilePath) {
+          console.log('[头像调试] downloadFile 成功 tempFilePath=', res.tempFilePath);
           loadByImage(res.tempFilePath, (err) => {
             console.warn('[头像调试] 本地临时图渲染失败，回退直连', finalUrl, err);
             loadByImage(finalUrl, (e2) => {
