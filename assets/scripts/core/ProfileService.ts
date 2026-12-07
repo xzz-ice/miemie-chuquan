@@ -58,9 +58,17 @@ class ProfileService {
     }
     this.destroyButton();
     const vs = view.getVisibleSize();
-    const scale = vs.width / 750;
-    const left = (vs.width / 2 + x - w / 2) * scale;
-    const top = (vs.height / 2 - y - h / 2) * scale;
+    // wx 原生按钮坐标单位是 windowWidth/windowHeight（px），
+    // Cocos getVisibleSize 是设计分辨率；必须按 windowWidth/设计宽 换算，否则按钮偏移点不到。
+    let winW = vs.width;
+    let winH = vs.height;
+    try {
+      const info = wxsys.getSystemInfoSync?.();
+      if (info && info.windowWidth > 0) { winW = info.windowWidth; winH = info.windowHeight; }
+    } catch { /* 用设计分辨率兜底 */ }
+    const scale = winW / vs.width;
+    const left = (winW / 2 + x * scale - w * scale / 2);
+    const top = (winH / 2 - y * scale - h * scale / 2);
     try {
       this.button = wxsys.createUserInfoButton({
         type: 'text',

@@ -226,6 +226,7 @@ export async function saveDailyScore(date: string, score: number, stars: number,
 }
 
 export interface RemoteRankRow {
+  openid?: string;
   owner_name: string | null;
   avatar_url?: string | null;
   gender?: number;
@@ -242,9 +243,10 @@ export async function loadRemoteLeaderboard(): Promise<RemoteRankRow[]> {
     // 去重：同一昵称只保留最高分那条，避免多次上报造成的重复显示
     const best = new Map<string, RemoteRankRow>();
     for (const d of (res?.data ?? []) as any[]) {
-      const key = d.ownerName || '微信用户';
+      const key = d._openid || d.ownerName || '微信用户';
       const row: RemoteRankRow = {
-        owner_name: key, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
+        openid: d._openid ?? undefined,
+        owner_name: d.ownerName || '微信用户', avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
         score: d.score ?? 0, stars: d.stars ?? 0, cleared: d.cleared ?? 0,
       };
       const prev = best.get(key);
@@ -262,9 +264,10 @@ export async function loadDailyLeaderboard(date: string): Promise<RemoteRankRow[
       .where({ challengeDate: date }).orderBy('score', 'desc').limit(50).get();
     const best = new Map<string, RemoteRankRow>();
     for (const d of (res?.data ?? []) as any[]) {
-      const key = d.ownerName || '微信用户';
+      const key = d._openid || d.ownerName || '微信用户';
       const row: RemoteRankRow = {
-        owner_name: key, avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
+        openid: d._openid ?? undefined,
+        owner_name: d.ownerName || '微信用户', avatar_url: d.avatarUrl ?? null, gender: d.gender ?? 0,
         score: d.score ?? 0, stars: d.stars ?? 0, cleared: 0,
       };
       const prev = best.get(key);

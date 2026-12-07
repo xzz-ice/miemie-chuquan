@@ -50,11 +50,16 @@ export class LeaderboardPage extends Page {
       text(panel, '加载中…', { size: 26, color: PALETTE.brownLight, y: 120 });
       return;
     }
+    const myName = profileService.nickName;
     const source: RankRow[] = this.remoteRows.length > 0
-      ? this.remoteRows.map((r) => ({ name: r.owner_name || '微信用户', avatarUrl: r.avatar_url, gender: r.gender, score: r.score, stars: r.stars, cleared: r.cleared }))
+      ? this.remoteRows.map((r) => ({
+        name: r.owner_name || '微信用户', avatarUrl: r.avatar_url, gender: r.gender,
+        score: r.score, stars: r.stars, cleared: r.cleared,
+        me: r.owner_name === myName, // 云端已含自己则标记，避免重复追加
+      }))
       : [];
     const me: RankRow = {
-      name: profileService.nickName,
+      name: myName,
       avatarUrl: profileService.avatarUrl,
       gender: profileService.gender,
       score: myScore,
@@ -62,7 +67,9 @@ export class LeaderboardPage extends Page {
       cleared: ctx.progress.clearedCount(),
       me: true,
     };
-    const rows: RankRow[] = [...source, me].sort((a, b) => b.score - a.score);
+    // 云端已有自己（已上报）就不再追加本地 me，否则会出现两条相同数据
+    const hasMeInCloud = source.some((r) => r.me);
+    const rows: RankRow[] = (hasMeInCloud ? source : [...source, me]).sort((a, b) => b.score - a.score);
     const myRank = rows.findIndex((r) => r.me) + 1;
 
     rows.slice(0, 10).forEach((row, i) => this.addRow(ctx, panel, i + 1, row, 330 - i * 66));
