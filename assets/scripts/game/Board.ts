@@ -6,7 +6,7 @@ export interface SheepState {
   y: number;
   dir: Direction;
   exited: boolean;
-  breed: 'normal' | 'pusher' | 'formation';
+  breed: 'normal' | 'pusher' | 'formation' | 'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo';
   /** 编队羊占 2 格，其余占 1 格 */
   span: number;
   group?: string;
@@ -163,8 +163,12 @@ export class Board {
     }
 
     const visited = new Set<string>();
+    // 急停羊每次点击最多前进 2 格后停下；其余羊一路冲到边界
+    const maxSteps = s.breed === 'stopper' ? 2 : Infinity;
+    let jumped = false; // 弹跳羊每次点击最多越过 1 只挡路羊
 
     for (;;) {
+      if (steps >= maxSteps) break; // 急停羊：走满 2 格停下（未出栏）
       const sig = `${cx},${cy},${dir}`;
       if (visited.has(sig)) { collided = true; break; }
       visited.add(sig);
@@ -175,15 +179,33 @@ export class Board {
       const cell = this.grid[ny][nx];
       if (cell === 'stone') { collided = true; break; }
       if (cell === 'crate') {
-        // 每只黄帽羊最多撞碎 1 个木箱；撞过之后再遇木箱一律挡住
-        if (s.breed !== 'pusher' || s.brokenCrates >= 1) { collided = true; break; }
-        // 黄帽羊撞碎木箱：木箱消失，羊停在撞击点（不推箱）
+        // 黄帽羊撞碎后停下；清扫羊撞碎后继续冲；每只最多破 1 箱，破箱后变普通羊
+        const canBreak = (s.breed === 'pusher' || s.breed === 'cleaner') && s.brokenCrates < 1;
+        if (!canBreak) { collided = true; break; }
         crateTo = { from: KEY(nx, ny), toX: nx, toY: ny };
-        break;
+        if (s.breed === 'cleaner') { cx = nx; cy = ny; steps++; continue; }
+        break; // 黄帽羊停在撞击点
       }
       const blocker = this.aliveSheep().find((t) => !ignoreIds.has(t.id)
         && this.occupiedCells(t).some((c) => c.x === nx && c.y === ny));
-      if (blocker) { collided = true; break; }
+      if (blocker) {
+        // 弹跳羊：越过前方第 1 只挡路羊（落点须畅通），限 1 次
+        if (s.breed === 'jumper' && !jumped) {
+          const bx = nx + v.dx;
+          const by = ny + v.dy;
+          const blockedThere = this.grid[by]?.[bx] === 'stone' || this.grid[by]?.[bx] === 'crate'
+            || this.aliveSheep().some((t) => !ignoreIds.has(t.id)
+              && this.occupiedCells(t).some((c) => c.x === bx && c.y === by));
+          if (this.inBounds(bx, by) && !blockedThere) {
+            jumped = true;
+            cx = bx; cy = by; steps += 2;
+            const jumpTurn = this.turns.get(KEY(cx, cy));
+            if (jumpTurn) dir = applyTurn(dir, jumpTurn);
+            continue;
+          }
+        }
+        collided = true; break;
+      }
       cx = nx;
       cy = ny;
       steps++;
@@ -304,14 +326,36 @@ export class Board {
 
     let cx = s.x + v.dx;
     let cy = s.y + v.dy;
+    let jumped = false;
+    let broke = s.brokenCrates;
     for (;;) {
       if (!this.inBounds(cx, cy)) return true;
       const cell = this.grid[cy][cx];
       if (cell === 'stone') return false;
-      // 黄帽羊最多撞碎 1 个木箱；已撞过则木箱是硬阻挡
-      if (cell === 'crate') return s.breed === 'pusher' && s.brokenCrates < 1;
-      if (alive.some((t) => t.id !== s.id
-        && this.occupiedCells(t).some((c) => c.x === cx && c.y === cy))) return false;
+      if (cell === 'crate') {
+        // 黄帽羊/清扫羊最多破 1 箱；清扫羊破箱后继续，黄帽羊破箱即停
+        if ((s.breed === 'pusher' || s.breed === 'cleaner') && broke < 1) {
+          if (s.breed === 'pusher') return true; // 破箱后停下，但要能走到箱中
+          broke++;
+          cx += v.dx; cy += v.dy;
+          continue;
+        }
+        return false;
+      }
+      const blocked = alive.some((t) => t.id !== s.id
+        && this.occupiedCells(t).some((c) => c.x === cx && c.y === cy));
+      if (blocked) {
+        // 弹跳羊可越过 1 只挡路羊（落点畅通）
+        if (s.breed === 'jumper' && !jumped) {
+          const bx = cx + v.dx, by = cy + v.dy;
+          const landBlocked = !this.inBounds(bx, by)
+            || this.grid[by][bx] !== 'empty'
+            || alive.some((t) => t.id !== s.id
+              && this.occupiedCells(t).some((c) => c.x === bx && c.y === by));
+          if (!landBlocked) { jumped = true; cx = bx; cy = by; continue; }
+        }
+        return false;
+      }
       cx += v.dx;
       cy += v.dy;
     }

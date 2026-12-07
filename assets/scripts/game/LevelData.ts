@@ -2,9 +2,15 @@ import { JsonAsset, resources } from 'cc';
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
-/** 黄帽羊从第 5 关开始出现；编队羊从第 30 关开始；转向玩法预留到第 100 关及以后 */
+/** 品种解锁关卡：转向玩法预留到第 100 关及以后 */
 export const PUSHER_UNLOCK_LEVEL = 5;
 export const FORMATION_UNLOCK_LEVEL = 30;
+export const STOPPER_UNLOCK_LEVEL = 40;
+export const REVERSER_UNLOCK_LEVEL = 45;
+export const JUMPER_UNLOCK_LEVEL = 50;
+export const CLEANER_UNLOCK_LEVEL = 55;
+export const ARMOR_UNLOCK_LEVEL = 60;
+export const ECHO_UNLOCK_LEVEL = 70;
 export const TURN_UNLOCK_LEVEL = 100;
 
 export interface SheepDef {
@@ -12,8 +18,8 @@ export interface SheepDef {
   x: number;
   y: number;
   dir: Direction;
-  /** 品种：pusher 可撞碎木箱且不消耗羊角，撞碎后变 normal；formation 为 3 只一排的编队羊 */
-  breed?: 'normal' | 'pusher' | 'formation';
+  /** 品种：详见 LevelData 顶部解锁常量与图鉴说明 */
+  breed?: 'normal' | 'pusher' | 'formation' | 'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo';
   /** 编队羊占 2 格整体；普通羊占 1 格 */
   span?: number;
   /** 编队 ID：同组羊必须同步移动 */
@@ -47,7 +53,8 @@ export interface LevelDef {
   sheep: SheepDef[];
   /** 路径转向格：羊踏入后按标识改变朝向 */
   turns?: TurnTile[];
-  solution: string[];
+  /** 离线校验用的解序，运行时不读取，构建产物中已移除以压缩体积 */
+  solution?: string[];
   metrics: Record<string, number>;
 }
 

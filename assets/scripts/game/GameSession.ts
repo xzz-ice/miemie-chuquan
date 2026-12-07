@@ -68,6 +68,7 @@ export class GameSession {
     this.snapshots.push(this.board.snapshot());
     if (this.snapshots.length > 32) this.snapshots.shift();
 
+    const breed = s.breed;
     const result = this.board.move(id);
     this.events.onSheepMoved(id, result.collided, result.exited,
       result.collided ? result.x : undefined,
@@ -76,13 +77,22 @@ export class GameSession {
 
     if (result.collided) {
       this.collisions++;
-      this.horns = Math.max(0, this.horns - 1);
-      this.events.onCollision(this.collisions);
-      if (this.horns <= 0) {
-        this.phase = 'failed';
-        this.events.onFail();
-        return;
+      // 铁甲羊碰撞不消耗羊角（仍计入碰撞统计）
+      if (breed !== 'armor') {
+        this.horns = Math.max(0, this.horns - 1);
+        this.events.onCollision(this.collisions);
+        if (this.horns <= 0) {
+          this.phase = 'failed';
+          this.events.onFail();
+          return;
+        }
       }
+    }
+
+    // 回声羊出栏时回复 1 点羊角（上限 3），不占用视频次数
+    if (result.exited && breed === 'echo' && this.horns < 3) {
+      this.horns = Math.min(3, this.horns + 1);
+      this.events.onHornChanged(this.horns);
     }
 
     if (this.board.isCleared()) {

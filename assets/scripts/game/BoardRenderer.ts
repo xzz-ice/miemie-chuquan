@@ -20,6 +20,7 @@ export class BoardRenderer {
   private sheepFrame: SpriteFrame | null;
   private pusherFrame: SpriteFrame | null;
   private formationFrame: SpriteFrame | null;
+  private breedFrames: Partial<Record<'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo', SpriteFrame>>;
   private obstacleFrame: SpriteFrame | null;
   private crateFrame: SpriteFrame | null;
   private crateBreakFrame: SpriteFrame | null;
@@ -36,6 +37,12 @@ export class BoardRenderer {
       sheep: SpriteFrame | null;
       pusher: SpriteFrame | null;
       formation: SpriteFrame | null;
+      stopper: SpriteFrame | null;
+      reverser: SpriteFrame | null;
+      jumper: SpriteFrame | null;
+      cleaner: SpriteFrame | null;
+      armor: SpriteFrame | null;
+      echo: SpriteFrame | null;
       stone: SpriteFrame | null;
       crate: SpriteFrame | null;
       crateBreak: SpriteFrame | null;
@@ -49,6 +56,14 @@ export class BoardRenderer {
     this.sheepFrame = frames.sheep;
     this.pusherFrame = frames.pusher;
     this.formationFrame = frames.formation;
+    this.breedFrames = {
+      stopper: frames.stopper ?? undefined,
+      reverser: frames.reverser ?? undefined,
+      jumper: frames.jumper ?? undefined,
+      cleaner: frames.cleaner ?? undefined,
+      armor: frames.armor ?? undefined,
+      echo: frames.echo ?? undefined,
+    };
     this.obstacleFrame = frames.stone;
     this.crateFrame = frames.crate;
     this.crateBreakFrame = frames.crateBreak;
@@ -176,7 +191,14 @@ export class BoardRenderer {
   private frameFor(s: SheepState): SpriteFrame | null {
     if (s.breed === 'formation' && this.formationFrame) return this.formationFrame;
     if (s.breed === 'pusher' && this.pusherFrame) return this.pusherFrame;
+    const special = this.breedFrames[s.breed as keyof typeof this.breedFrames];
+    if (special) return special;
     return this.sheepFrame;
+  }
+
+  /** 倒退羊 dir 存实际方向，视觉上朝反方向显示（旋转 +180） */
+  private angleFor(s: SheepState): number {
+    return DIR_ANGLE[s.dir] + (s.breed === 'reverser' ? 180 : 0);
   }
 
   private makeSheepNode(s: SheepState): Node {
@@ -220,7 +242,7 @@ export class BoardRenderer {
       img.getComponent(UITransform)!.setContentSize(w, h);
     }
 
-    n.setRotationFromEuler(0, 0, DIR_ANGLE[s.dir]);
+    n.setRotationFromEuler(0, 0, this.angleFor(s));
     n.setPosition(this.centerX(s), this.centerY(s), 0);
 
     n.on(Node.EventType.TOUCH_START, () => n.setScale(0.92, 0.92, 1));
@@ -353,7 +375,7 @@ export class BoardRenderer {
         n = this.makeSheepNode(s);
         this.sheepNodes.set(s.id, n);
       }
-      n.setRotationFromEuler(0, 0, DIR_ANGLE[s.dir]);
+      n.setRotationFromEuler(0, 0, this.angleFor(s));
       n.setPosition(this.centerX(s), this.centerY(s), 0);
       this.restyleSheep(s.id);
     }
