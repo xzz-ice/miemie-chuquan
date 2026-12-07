@@ -12,6 +12,7 @@ import { ExpertPage } from '../ui/pages/ExpertPage';
 import { GamePage } from '../ui/pages/GamePage';
 import { LeaderboardPage } from '../ui/pages/LeaderboardPage';
 import { DailyLeaderboardPage } from '../ui/pages/DailyLeaderboardPage';
+import { profileService } from '../core/ProfileService';
 
 const HISTORY_LIMIT = 12;
 
@@ -44,6 +45,8 @@ export class Router {
     const page = this.create(name, params);
     if (!page) return;
 
+    // 原生授权按钮不属于 Cocos 节点树，切页时统一清理，避免残留遮挡
+    profileService.destroyButton();
     page.mount(this.ctx.host);
 
     const old = this.current;

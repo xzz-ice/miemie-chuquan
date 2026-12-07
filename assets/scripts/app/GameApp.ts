@@ -77,13 +77,16 @@ export class GameApp extends Component {
     ctx.router = router;
     this.ctx = ctx;
 
-    // 已授权用户按官方推荐用 wx.getUserInfo 刷新昵称/头像，资料变更后同步榜单
+    // 已授权用户按官方推荐用 wx.getUserInfo 刷新昵称/头像；拿不到资料时自动重拉授权按钮
+    // 重试按钮覆盖首页「开始游戏」位置，避免原生按钮随机遮挡页面
+    const homeTop = height / 2 - this.getTopSafeArea(width, height);
+    const homeK = Math.min(1.28, height / 1334);
     profileService.refreshIfAuthorized(() => {
       saveRemoteScore(
         progress.totalStars() * 10 + progress.clearedCount() * 3,
         progress.totalStars(), progress.clearedCount(),
       ).catch(() => { /* 断网时下次再同步 */ });
-    });
+    }, { x: 0, y: homeTop - 548 * homeK, w: 460, h: 96 });
 
     const startPage = this.startPage();
     router.go(startPage);

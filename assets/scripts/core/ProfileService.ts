@@ -3,6 +3,7 @@ import { sys, view } from 'cc';
 declare const wx: any;
 
 const KEY_PROFILE = 'mmcq_profile_v1';
+const MAX_AUTO_RETRY = 2;
 
 export interface WechatProfile {
   nickName: string;
@@ -15,6 +16,8 @@ export interface WechatProfile {
 class ProfileService {
   private cached: WechatProfile | null = null;
   private button: any = null;
+  /** 最近一次授权按钮位置，供自动重新拉起时复用 */
+  private lastRect: { x: number; y: number; w: number; h: number } | null = null;
 
   constructor() {
     try {
@@ -49,8 +52,17 @@ class ProfileService {
   /**
    * 在指定区域覆盖透明的微信原生按钮。用户点击授权后回调并销毁按钮。
    * x/y 为 Cocos 页面逻辑坐标（相对屏幕中心，y 向上），w/h 为逻辑宽高。
+   * 未拿到用户信息时自动重新拉起授权，最多重试 MAX_AUTO_RETRY 次。
    */
   request(x: number, y: number, w: number, h: number, onDone: (p: WechatProfile | null) => void): void {
+    this.lastRect = { x, y, w, h };
+    this.showButton(x, y, w, h, onDone, 0);
+  }
+
+  private showButton(
+    x: number, y: number, w: number, h: number,
+    onDone: (p: WechatProfile | null) => void, attempt: number,
+  ): void {
     const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
     if (!wxsys || typeof wxsys.createUserInfoButton !== 'function') {
       onDone(null);
@@ -69,6 +81,18 @@ class ProfileService {
     const scale = winW / vs.width;
     const left = (winW / 2 + x * scale - w * scale / 2);
     const top = (winH / 2 - y * scale - h * scale / 2);
+
+    const retry = () => {
+      this.destroyButton();
+      if (attempt < MAX_AUTO_RETRY) {
+        console.warn(`[授权调试] 未获取到用户信息，自动重新拉起授权 ${attempt + 1}/${MAX_AUTO_RETRY}`);
+        setTimeout(() => this.showButton(x, y, w, h, onDone, attempt + 1), 300);
+      } else {
+        console.warn('[授权调试] 连续未获取到用户信息，停止自动重试');
+        onDone(null);
+      }
+    };
+
     try {
       this.button = wxsys.createUserInfoButton({
         type: 'text',
@@ -88,16 +112,23 @@ class ProfileService {
           ? { nickName: info.nickName || '微信用户', avatarUrl: info.avatarUrl || '', gender: info.gender ?? 0 }
           : null;
         console.log('[授权调试] 按钮回调 avatarUrl=', profile?.avatarUrl || '(空)');
-        if (profile) {
-          this.cached = profile;
-          try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
-        }
+        if (!profile) { retry(); return; }
+        this.cached = profile;
+        try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(profile)); } catch { /* ignore */ }
         this.destroyButton();
         onDone(profile);
       });
-    } catch {
-      onDone(null);
+    } catch (err) {
+      console.warn('[授权调试] 创建授权按钮失败', err);
+      retry();
     }
+  }
+
+  /** 资料刷新拿不到用户信息时，复用上次按钮位置自动重新拉起授权 */
+  private relaunchAuth(onDone: (p: WechatProfile | null) => void): void {
+    const rect = this.lastRect ?? { x: 0, y: 0, w: 360, h: 120 };
+    console.log('[授权调试] 自动重新拉起授权按钮', JSON.stringify(rect));
+    this.request(rect.x, rect.y, rect.w, rect.h, onDone);
   }
 
   /**
@@ -106,9 +137,17 @@ class ProfileService {
    * 注意：部分真机 getSetting 返回 auth_item 数组而非 authSetting，且不含 userInfo 项，
    * 因此不能因判定失败就跳过 getUserInfo，否则头像永远不刷新。
    */
-  refreshIfAuthorized(onUpdated?: (p: WechatProfile) => void): void {
+  refreshIfAuthorized(
+    onUpdated?: (p: WechatProfile) => void,
+    retryRect?: { x: number; y: number; w: number; h: number },
+  ): void {
     const wxsys = typeof wx !== 'undefined' ? wx : (globalThis as any).wx;
     if (!wxsys || typeof wxsys.getUserInfo !== 'function') return;
+    if (retryRect) this.lastRect = retryRect;
+
+    const relaunch = () => this.relaunchAuth((p) => {
+      if (p && onUpdated) onUpdated(p);
+    });
 
     const fetch = () => {
       wxsys.getUserInfo({
@@ -117,7 +156,7 @@ class ProfileService {
           if (!info && typeof res?.rawData === 'string') {
             try { info = JSON.parse(res.rawData); } catch { /* ignore */ }
           }
-          if (!info) { console.warn('[授权调试] getUserInfo 无 userInfo'); return; }
+          if (!info) { console.warn('[授权调试] getUserInfo 无 userInfo，自动重新授权'); relaunch(); return; }
           const next: WechatProfile = {
             nickName: info.nickName || '微信用户',
             avatarUrl: info.avatarUrl || '',
@@ -126,7 +165,8 @@ class ProfileService {
           console.log('[授权调试] getUserInfo 刷新 avatarUrl=', next.avatarUrl || '(空)');
           // 未授权时接口可能返回匿名资料，忽略以免覆盖真实缓存
           if (next.nickName === '微信用户' && !next.avatarUrl) {
-            console.warn('[授权调试] 返回匿名资料，忽略');
+            console.warn('[授权调试] 返回匿名资料，自动重新授权');
+            relaunch();
             return;
           }
           const changed = !this.cached
@@ -137,7 +177,10 @@ class ProfileService {
           try { sys.localStorage.setItem(KEY_PROFILE, JSON.stringify(next)); } catch { /* ignore */ }
           if (changed && onUpdated) onUpdated(next);
         },
-        fail: (err: any) => console.warn('[授权调试] getUserInfo 失败', err?.errMsg || err),
+        fail: (err: any) => {
+          console.warn('[授权调试] getUserInfo 失败，自动重新授权', err?.errMsg || err);
+          relaunch();
+        },
       });
     };
 
