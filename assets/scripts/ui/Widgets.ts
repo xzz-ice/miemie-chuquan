@@ -2,7 +2,7 @@ import { Graphics, Node } from 'cc';
 import { TEST_MODE } from '../core/Progress';
 import { AppContext } from '../app/AppContext';
 import { col, PALETTE } from './Theme';
-import { drawStar, hairline, image, onTap, paintRound, roundRect, starRow, text, uiNode } from './UIKit';
+import { backButton, drawStar, hairline, image, onTap, paintRound, roundRect, starRow, text, uiNode } from './UIKit';
 
 export interface TopBarOptions {
   title: string;
@@ -17,10 +17,7 @@ export function topBar(ctx: AppContext, parent: Node, opt: TopBarOptions): Node 
   root.setPosition(0, ctx.topY - ctx.topSafeArea - 60, 0);
 
   if (opt.showBack !== false) {
-    const back = uiNode('back', root, 140, 64);
-    back.setPosition(-ctx.width / 2 + 84, 8, 0);
-    text(back, '‹  返回', { size: 27, color: PALETTE.brownSoft, align: 'center' });
-    onTap(back, () => {
+    backButton(root, -ctx.width / 2 + 84, 8, 27, () => {
       ctx.audio.click();
       if (opt.onBack) opt.onBack();
       else ctx.router.back();

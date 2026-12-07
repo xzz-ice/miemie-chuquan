@@ -248,6 +248,40 @@ export function toggle(parent: Node, opt: ToggleOptions): ToggleHandle {
   };
 }
 
+/**
+ * 通用返回按钮：左侧箭头 icon（30×30）+ 返回文字。
+ * 箭头尺寸统一，比「返回」文字（size 32）高度小 2px。
+ */
+export function backButton(
+  parent: Node,
+  x: number,
+  y: number,
+  fontSize: number,
+  onTapBack: () => void,
+  name = 'back',
+): Node {
+  const iconSize = 30;
+  const w = 120 + fontSize * 2;
+  const h = fontSize + 44;
+  const back = uiNode(name, parent, w, h);
+  back.setPosition(x, y, 0);
+
+  const arrow = uiNode('back-arrow', back, iconSize, iconSize);
+  arrow.setPosition(-w / 2 + iconSize / 2 + 4, 0, 0);
+  const g = arrow.addComponent(Graphics);
+  g.strokeColor = col(PALETTE.brownSoft);
+  g.lineWidth = 6;
+  const a = iconSize / 2 - 6;
+  g.moveTo(4, a);
+  g.lineTo(-4, 0);
+  g.lineTo(4, -a);
+  g.stroke();
+
+  text(back, '返回', { size: fontSize, color: PALETTE.brownSoft, align: 'left', x: -iconSize / 2 + 6 });
+  onTap(back, onTapBack);
+  return back;
+}
+
 export function hairline(parent: Node, y: number, width: number, x = 0, color = PALETTE.line): void {
   const n = uiNode('hairline', parent, width, 2);
   n.setPosition(x, y, 0);

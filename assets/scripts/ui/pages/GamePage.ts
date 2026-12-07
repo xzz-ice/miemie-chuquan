@@ -2,7 +2,7 @@ import { Color, Graphics, Node, Sprite, UITransform } from 'cc';
 import { AppContext } from '../../app/AppContext';
 import { Page } from '../Page';
 import { col, PALETTE } from '../Theme';
-import { button, text, uiNode } from '../UIKit';
+import { backButton, button, text, uiNode } from '../UIKit';
 import { card, hornWallet } from '../Widgets';
 import { LevelData, LevelDef } from '../../game/LevelData';
 import { GameSession } from '../../game/GameSession';
@@ -39,19 +39,7 @@ export class GamePage extends Page {
     const topBar = uiNode('topBar', this.node, ctx.width, 120);
     topBar.setPosition(0, top - 60, 0);
 
-    const back = uiNode('back', topBar, 170, 76);
-    back.setPosition(-ctx.width / 2 + 92, 8, 0);
-    const arrow = uiNode('back-arrow', back, 32, 44);
-    arrow.setPosition(-56, 0, 0);
-    const ag = arrow.addComponent(Graphics);
-    ag.strokeColor = col(PALETTE.brownSoft);
-    ag.lineWidth = 7;
-    ag.moveTo(8, 16);
-    ag.lineTo(-8, 0);
-    ag.lineTo(8, -16);
-    ag.stroke();
-    text(back, '返回', { size: 32, color: PALETTE.brownSoft, align: 'left', x: -30 });
-    back.on(Node.EventType.TOUCH_END, () => {
+    backButton(topBar, -ctx.width / 2 + 92, 8, 32, () => {
       ctx.audio.click();
       ctx.router.back();
     });
@@ -124,10 +112,9 @@ export class GamePage extends Page {
     renderer.root.setPosition(0, top - 210 - (boardH * cell) / 2, 0);
     renderer.draw();
     renderer.buildSheep();
-    renderer.highlightMovable();
 
     // 底部提示
-    text(this.node, '点击金色圈中的小羊，让它跑出羊圈', { size: 24, color: PALETTE.brownSoft, y: ctx.bottomY + 96 });
+    text(this.node, '点击小羊，让它跑出羊圈', { size: 24, color: PALETTE.brownSoft, y: ctx.bottomY + 96 });
   }
 
   private async loadLevel(): Promise<LevelDef> {
@@ -185,9 +172,8 @@ export class GamePage extends Page {
     else this.ctx.audio.play('sfx_adjacent_bump', 0.6);
 
     this.renderer.animateSheep(id, collided, exited, crashX, crashY).then(() => {
-      // 木箱可能被推动，重绘网格层并刷新可动高亮
+      // 木箱可能被推动，重绘网格层
       this.renderer?.draw();
-      this.renderer?.highlightMovable();
       this.busy = false;
     });
   }

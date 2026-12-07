@@ -332,7 +332,6 @@ export class BoardRenderer {
       n.setRotationFromEuler(0, 0, DIR_ANGLE[s.dir]);
       n.setPosition(this.cellX(s), this.cellY(s), 0);
     }
-    this.highlightMovable();
   }
 
   /** 木箱被撞碎：在羊前方一格显示碎裂图，短暂后消失 */
@@ -354,24 +353,4 @@ export class BoardRenderer {
     tween(op).to(0.34, { opacity: 0 }).call(() => { if (n.isValid) n.destroy(); }).start();
   }
 
-  /** 给当前可出栏的羊加金色提示圈，避免玩家盲点扣血 */
-  highlightMovable(): void {
-    for (const s of this.board.aliveSheep()) {
-      const n = this.sheepNodes.get(s.id);
-      if (!n || !n.isValid) continue;
-      const movable = this.board.canExit(s);
-      let ring = n.getChildByName('movable-ring');
-      if (movable && !ring) {
-        ring = uiNode('movable-ring', n, 0, 0);
-        const g = ring.addComponent(Graphics);
-        const size = Math.max(8, this.cell - SHEEP_CELL_GAP) + 8;
-        g.strokeColor = col('#F2C14E');
-        g.lineWidth = 3;
-        g.circle(0, 0, size / 2);
-        g.stroke();
-      } else if (!movable && ring) {
-        ring.destroy();
-      }
-    }
-  }
 }
