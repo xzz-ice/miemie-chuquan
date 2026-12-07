@@ -2,9 +2,9 @@ import { JsonAsset, resources } from 'cc';
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
-/** 黄帽羊从第 5 关开始出现；编队羊从第 21 关开始；转向玩法预留到第 100 关及以后 */
+/** 黄帽羊从第 5 关开始出现；编队羊从第 30 关开始；转向玩法预留到第 100 关及以后 */
 export const PUSHER_UNLOCK_LEVEL = 5;
-export const FORMATION_UNLOCK_LEVEL = 21;
+export const FORMATION_UNLOCK_LEVEL = 30;
 export const TURN_UNLOCK_LEVEL = 100;
 
 export interface SheepDef {

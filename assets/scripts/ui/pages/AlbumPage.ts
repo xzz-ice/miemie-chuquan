@@ -17,7 +17,7 @@ interface AlbumItem {
 const ITEMS: AlbumItem[] = [
   { name: '白绒羊', frame: 'sheep_base', need: 1, tag: '小羊', desc: '最基础的绵羊。点击后沿羊头方向直线前进，碰到障碍会停下并消耗一只羊角。' },
   { name: '大力羊', frame: 'sheep_pusher', need: 5, tag: '小羊', desc: '头戴小黄帽的力气羊。撞碎挡路的木箱后就会变成普通小羊；每只最多撞碎 1 个木箱，破箱不消耗羊角。' },
-  { name: '编队羊', frame: 'sheep_formation', need: 21, tag: '小羊', desc: '三只小羊并排成一队，占 2 格整体同步移动。前方任意一格被挡就整队停下，必须让出通道才能一起出栏。' },
+  { name: '编队羊', frame: 'sheep_formation', need: 30, tag: '小羊', desc: '三只小羊并排成一队，占 2 格整体同步移动。前方任意一格被挡就整队停下，必须让出通道才能一起出栏。' },
   { name: '木箱', frame: 'obstacle_crate', need: 5, tag: '道具', desc: '挡路的木箱。普通羊撞上会停下并消耗羊角；大力羊撞碎后木箱消失，大力羊同时变成普通小羊。' },
   { name: '转向格', frame: 'tile_turn', need: 100, tag: '道具', desc: '地面上的暖黄箭头。小羊踏入后按标识左转、右转或向后转，继续沿新方向前进。第 100 关后才会出现。' },
 ];

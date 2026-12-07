@@ -107,11 +107,6 @@ export class LeaderboardPage extends Page {
   /** 每次进入页面都挂授权按钮（onHide 会销毁原生按钮，必须重建） */
   private ensureAuthButton(): void {
     if (profileService.profile || this.remoteRows === null) return;
-    // 隐私弹窗只在设置页手动触发；未同意前不调用授权按钮，避免自动弹窗
-    if (!profileService.privacyAgreed) {
-      this.ctx.router.toast('请先在设置页同意隐私保护指引');
-      return;
-    }
     const wxsys = (globalThis as any).wx;
     if (!wxsys || typeof wxsys.createUserInfoButton !== 'function') return;
     const ctx = this.ctx;

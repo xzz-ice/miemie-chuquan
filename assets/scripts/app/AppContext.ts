@@ -26,8 +26,6 @@ export interface AppContext {
   progress: Progress;
   ad: AdManager;
   router: RouterLike;
-  /** 设置页手动打开隐私保护指引弹窗（不自动弹出） */
-  openPrivacyAuthorization?: () => void;
   /** 页面容器 */
   host: Node;
   /** 弹层容器（toast / 确认框） */

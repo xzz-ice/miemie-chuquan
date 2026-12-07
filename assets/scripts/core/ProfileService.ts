@@ -19,6 +19,8 @@ class ProfileService {
   private button: any = null;
   /** 最近一次授权按钮位置，供自动重新拉起时复用 */
   private lastRect: { x: number; y: number; w: number; h: number } | null = null;
+  /** 用户拒绝隐私指引时停止自动重试，避免反复弹窗 */
+  private autoRetryAllowed = true;
 
   constructor() {
     try {
@@ -50,13 +52,18 @@ class ProfileService {
     return this.cached?.gender ?? 0;
   }
 
-  /** 用户是否在设置页同意过隐私指引；未同意时不调用任何隐私接口，避免自动弹窗 */
+  /** 用户是否同意过隐私指引；未同意时启动阶段不主动调用 getUserInfo，避免自动弹窗 */
   get privacyAgreed(): boolean {
     try { return sys.localStorage.getItem(KEY_PRIVACY) === '1'; } catch { return false; }
   }
 
   markPrivacyAgreed(agreed: boolean): void {
     try { sys.localStorage.setItem(KEY_PRIVACY, agreed ? '1' : '0'); } catch { /* ignore */ }
+  }
+
+  /** 用户在隐私弹窗点「暂不同意」后调用，停止头像授权自动重试 */
+  abortAutoRetry(): void {
+    this.autoRetryAllowed = false;
   }
 
   /**
@@ -66,6 +73,7 @@ class ProfileService {
    */
   request(x: number, y: number, w: number, h: number, onDone: (p: WechatProfile | null) => void): void {
     this.lastRect = { x, y, w, h };
+    this.autoRetryAllowed = true;
     this.showButton(x, y, w, h, onDone, 0);
   }
 
@@ -94,11 +102,11 @@ class ProfileService {
 
     const retry = () => {
       this.destroyButton();
-      if (attempt < MAX_AUTO_RETRY) {
+      if (this.autoRetryAllowed && attempt < MAX_AUTO_RETRY) {
         console.warn(`[授权调试] 未获取到用户信息，自动重新拉起授权 ${attempt + 1}/${MAX_AUTO_RETRY}`);
         setTimeout(() => this.showButton(x, y, w, h, onDone, attempt + 1), 300);
       } else {
-        console.warn('[授权调试] 连续未获取到用户信息，停止自动重试');
+        console.warn('[授权调试] 停止自动重试（用户拒绝隐私指引或已达上限）');
         onDone(null);
       }
     };

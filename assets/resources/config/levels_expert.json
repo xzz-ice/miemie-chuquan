@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T09:50:44.269Z",
+  "generatedAt": "2026-12-07T10:03:50.032Z",
   "rules": {
     "board": "grid",
     "directions": [
@@ -16,7 +16,7 @@
     "crateMinDistance": 2,
     "cratePlacement": "along-pusher-forward-path",
     "pusherBecomesNormalAfterBreak": true,
-    "formationUnlockLevel": 21,
+    "formationUnlockLevel": 30,
     "formationSpan": 2,
     "turnUnlockLevel": 100
   },
