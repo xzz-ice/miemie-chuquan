@@ -71,7 +71,7 @@ export class GamePage extends Page {
     // 棋盘
     const level = def;
     const session = new GameSession(level, {
-      onSheepMoved: (id, collided, exited, crashX, crashY, crateBroken) => this.onSheepMoved(id, collided, exited, crashX, crashY, crateBroken),
+      onSheepMoved: (id, collided, exited, crashX, crashY, crateBroken, effects) => this.onSheepMoved(id, collided, exited, crashX, crashY, crateBroken, effects),
       onCollision: () => this.onCollision(),
       onWin: () => this.onWin(),
       onFail: () => this.onFail(),
@@ -104,6 +104,9 @@ export class GamePage extends Page {
         cleaner: ctx.hub.frame('sheep_cleaner'),
         armor: ctx.hub.frame('sheep_armor'),
         echo: ctx.hub.frame('sheep_echo'),
+        sleeper: ctx.hub.frame('sheep_sleeper'),
+        straw: ctx.hub.frame('sheep_straw'),
+        timid: ctx.hub.frame('sheep_timid'),
         stone: ctx.hub.frame('obstacle_stone'),
         crate: ctx.hub.frame('obstacle_crate'),
         crateBreak: ctx.hub.frame('obstacle_crate_break'),
@@ -167,9 +170,10 @@ export class GamePage extends Page {
     this.session.tap(id);
   }
 
-  private onSheepMoved(id: string, collided: boolean, exited: boolean, crashX?: number, crashY?: number, crateBroken?: boolean): void {
+  private onSheepMoved(id: string, collided: boolean, exited: boolean, crashX?: number, crashY?: number, crateBroken?: boolean, effects?: import('../game/Board').PassiveEffect[]): void {
     if (!this.renderer || !id) return;
     this.busy = true;
+    const hasPassive = !!effects && effects.length > 0;
     if (crateBroken) {
       this.ctx.audio.play('sfx_crate_break', 0.9);
       this.renderer.showCrateBreak(id);
@@ -183,6 +187,8 @@ export class GamePage extends Page {
       if (crateBroken) this.renderer?.restyleSheep(id);
       // 木箱可能被推动，重绘网格层
       this.renderer?.draw();
+      // 被动效果（冬眠羊唤醒 / 稻草羊被推 / 胆小羊闪避）后整体刷新羊的位置与贴图
+      if (hasPassive) this.renderer?.refresh();
       this.busy = false;
     });
   }

@@ -20,7 +20,7 @@ export class BoardRenderer {
   private sheepFrame: SpriteFrame | null;
   private pusherFrame: SpriteFrame | null;
   private formationFrame: SpriteFrame | null;
-  private breedFrames: Partial<Record<'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo', SpriteFrame>>;
+  private breedFrames: Partial<Record<'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo' | 'sleeper' | 'straw' | 'timid', SpriteFrame>>;
   private obstacleFrame: SpriteFrame | null;
   private crateFrame: SpriteFrame | null;
   private crateBreakFrame: SpriteFrame | null;
@@ -43,6 +43,9 @@ export class BoardRenderer {
       cleaner: SpriteFrame | null;
       armor: SpriteFrame | null;
       echo: SpriteFrame | null;
+      sleeper: SpriteFrame | null;
+      straw: SpriteFrame | null;
+      timid: SpriteFrame | null;
       stone: SpriteFrame | null;
       crate: SpriteFrame | null;
       crateBreak: SpriteFrame | null;
@@ -63,6 +66,9 @@ export class BoardRenderer {
       cleaner: frames.cleaner ?? undefined,
       armor: frames.armor ?? undefined,
       echo: frames.echo ?? undefined,
+      sleeper: frames.sleeper ?? undefined,
+      straw: frames.straw ?? undefined,
+      timid: frames.timid ?? undefined,
     };
     this.obstacleFrame = frames.stone;
     this.crateFrame = frames.crate;
@@ -191,6 +197,8 @@ export class BoardRenderer {
   private frameFor(s: SheepState): SpriteFrame | null {
     if (s.breed === 'formation' && this.formationFrame) return this.formationFrame;
     if (s.breed === 'pusher' && this.pusherFrame) return this.pusherFrame;
+    // 冬眠羊唤醒后按普通羊显示
+    if (s.breed === 'sleeper' && !s.asleep) return this.sheepFrame;
     const special = this.breedFrames[s.breed as keyof typeof this.breedFrames];
     if (special) return special;
     return this.sheepFrame;

@@ -2,6 +2,9 @@ import { JsonAsset, resources } from 'cc';
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
+/** 全部小羊品种 */
+export type Breed = 'normal' | 'pusher' | 'formation' | 'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo' | 'sleeper' | 'straw' | 'timid';
+
 /** 品种解锁关卡：转向玩法预留到第 100 关及以后 */
 export const PUSHER_UNLOCK_LEVEL = 5;
 export const FORMATION_UNLOCK_LEVEL = 30;
@@ -11,6 +14,10 @@ export const JUMPER_UNLOCK_LEVEL = 50;
 export const CLEANER_UNLOCK_LEVEL = 55;
 export const ARMOR_UNLOCK_LEVEL = 60;
 export const ECHO_UNLOCK_LEVEL = 70;
+/** 冬眠羊 / 稻草羊 / 胆小羊：被动三件套，80 / 90 / 100 关解锁 */
+export const SLEEPER_UNLOCK_LEVEL = 80;
+export const STRAW_UNLOCK_LEVEL = 90;
+export const TIMID_UNLOCK_LEVEL = 100;
 export const TURN_UNLOCK_LEVEL = 100;
 
 export interface SheepDef {
@@ -19,7 +26,9 @@ export interface SheepDef {
   y: number;
   dir: Direction;
   /** 品种：详见 LevelData 顶部解锁常量与图鉴说明 */
-  breed?: 'normal' | 'pusher' | 'formation' | 'stopper' | 'reverser' | 'jumper' | 'cleaner' | 'armor' | 'echo';
+  breed?: Breed;
+  /** 冬眠羊初始沉睡，需要邻羊经过唤醒；运行时由 Board 初始化，关卡 JSON 不写 */
+  asleep?: boolean;
   /** 编队羊占 2 格整体；普通羊占 1 格 */
   span?: number;
   /** 编队 ID：同组羊必须同步移动 */

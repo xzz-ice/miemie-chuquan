@@ -1,10 +1,10 @@
-import { Board } from './Board';
+import { Board, PassiveEffect } from './Board';
 import { LevelDef } from './LevelData';
 
 export type GamePhase = 'playing' | 'won' | 'failed' | 'deadlocked';
 
 export interface GameEvents {
-  onSheepMoved(id: string, collided: boolean, exited: boolean, crashX?: number, crashY?: number, crateBroken?: boolean): void;
+  onSheepMoved(id: string, collided: boolean, exited: boolean, crashX?: number, crashY?: number, crateBroken?: boolean, effects?: PassiveEffect[]): void;
   onCollision(total: number): void;
   onWin(): void;
   onFail(): void;
@@ -70,10 +70,17 @@ export class GameSession {
 
     const breed = s.breed;
     const result = this.board.move(id);
+
+    // 冬眠羊沉睡 / 稻草羊拒绝移动：不扣角、不计碰撞，只做轻提示（仍是有效点击）
+    if (result.refused) {
+      this.events.onSheepMoved(id, false, false, undefined, undefined, false, []);
+      return;
+    }
+
     this.events.onSheepMoved(id, result.collided, result.exited,
       result.collided ? result.x : undefined,
       result.collided ? result.y : undefined,
-      result.crateBroken);
+      result.crateBroken, result.effects);
 
     if (result.collided) {
       this.collisions++;

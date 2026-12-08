@@ -8,7 +8,7 @@ import { TOTAL_LEVELS } from '../../core/Progress';
 
 const CHAPTERS = [
   '初入羊村', '羊肠小道', '石路初探', '障碍进阶', '三羊同行',
-  '编队解套', '转向迷宫', '弯道进阶', '大力出栏', '推箱大师',
+  '编队解套', '转向迷宫', '弯道进阶', '大力出栏', '推箱大师', '沉睡觉醒',
 ];
 const PER_CHAPTER = 10;
 
@@ -139,7 +139,7 @@ export class LevelSelectPage extends Page {
     text(preview, nextChapter ? `下一章预告 · ${nextChapter}` : '主线通关 · 高手挑战已开放', {
       size: 32, bold: true, color: PALETTE.brown, y: 74,
     });
-    text(preview, nextChapter ? '继续解锁，羊群正在等你' : '31–40 关等你来挑战', {
+    text(preview, nextChapter ? '继续解锁，羊群正在等你' : '101–110 关等你来挑战', {
       size: 22, color: PALETTE.brownSoft, y: 34,
     });
     [-120, 0, 120].forEach((x, i) => {

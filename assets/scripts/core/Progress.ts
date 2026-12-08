@@ -46,11 +46,11 @@ const DEFAULT_PROGRESS: ProgressData = {
   sharePopupDate: '',
 };
 
-export const TOTAL_LEVELS = 100;
+export const TOTAL_LEVELS = 110;
 
 /** 测试期开关：锁定关卡连点 3 下可直接进入；正式上线请改为 false */
 export const TEST_MODE = true;
-export const TOTAL_BREEDS = 12;
+export const TOTAL_BREEDS = 15;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -108,7 +108,7 @@ export class Progress {
       cleared: true,
       attempts: prev.attempts + 1,
     };
-    // 只有主线关卡（1-100）才推进"继续游戏"的 lastLevel；高手关卡（31+）不影响主线进度
+    // 只有主线关卡（1-110）才推进"继续游戏"的 lastLevel；高手关卡（E1+）不影响主线进度
     const index = Number(levelId.replace(/\D/g, '')) || 1;
     if (index <= TOTAL_LEVELS) {
       this.data.lastLevel = Math.min(index + 1, TOTAL_LEVELS);
@@ -116,7 +116,7 @@ export class Progress {
     this.save();
   }
 
-  /** 主线关卡是否属于（id 1-100） */
+  /** 主线关卡是否属于（id 1-110） */
   private isMainLevel(levelId: string): boolean {
     const index = Number(levelId.replace(/\D/g, '')) || 0;
     return index >= 1 && index <= TOTAL_LEVELS;

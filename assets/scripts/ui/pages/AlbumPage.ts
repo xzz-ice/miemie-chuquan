@@ -24,6 +24,9 @@ const ITEMS: AlbumItem[] = [
   { name: '清扫羊', frame: 'sheep_cleaner', need: 55, tag: '小羊', desc: '戴着清洁口罩。撞碎挡路的木箱后会继续往前冲（大力羊撞碎后是停下），每只最多清扫 1 个木箱。' },
   { name: '铁甲羊', frame: 'sheep_armor', need: 60, tag: '小羊', desc: '披着骑士盔甲。撞上障碍时不会消耗羊角，可以放心让它去试探路线，是后期保命的关键。' },
   { name: '回声羊', frame: 'sheep_echo', need: 70, tag: '小羊', desc: '挂着金色铃铛。成功出栏时会回复 1 点羊角（最多 3 点），留到最后出栏能多攒一次容错。' },
+  { name: '冬眠羊', frame: 'sheep_sleeper', need: 80, tag: '小羊', desc: '戴着蓝睡帽、闭着眼睛。沉睡时点它不会动，要等其他小羊从它身边经过才能唤醒；醒来后就跟普通羊一样直线出栏。' },
+  { name: '稻草羊', frame: 'sheep_straw', need: 90, tag: '小羊', desc: '裹着一身稻草。它自己永远不会走，只能靠别的羊从后面撞着它，一格一格推到边界外才算解。' },
+  { name: '胆小羊', frame: 'sheep_timid', need: 100, tag: '小羊', desc: '胆子很小，眼睛瞪得圆圆的。别的小羊走到它旁边时，它会吓得朝反方向躲开 1 格；没地方躲就原地发抖。' },
   { name: '木箱', frame: 'obstacle_crate', need: 5, tag: '道具', desc: '挡路的木箱。普通羊撞上会停下并消耗羊角；大力羊撞碎后木箱消失，大力羊同时变成普通小羊。' },
   { name: '转向格', frame: 'tile_turn', need: 100, tag: '道具', desc: '地面上的暖黄箭头。小羊踏入后按标识左转、右转或向后转，继续沿新方向前进。第 100 关后才会出现。' },
 ];
@@ -46,14 +49,14 @@ export class AlbumPage extends Page {
     const panel = card(this.node, { w: 670, h: 930, y: top - 660 });
 
     const cardW = 178;
-    const cardH = 190;
+    const cardH = 152;
     const gapX = 26;
-    const gapY = 14;
+    const gapY = 12;
     ITEMS.forEach((item, i) => {
       const row = Math.floor(i / 3);
       const colIndex = i % 3;
       const x = (colIndex - 1) * (cardW + gapX);
-      const y = 345 - row * (cardH + gapY);
+      const y = 352 - row * (cardH + gapY);
       const cell = uiNode(`album-${i}`, panel, cardW, cardH);
       cell.setPosition(x, y, 0);
       const g = cell.addComponent(Graphics);
@@ -67,22 +70,22 @@ export class AlbumPage extends Page {
       g.stroke();
 
       if (item.frame && isUnlocked) {
-        const sp = image(cell, ctx.hub.frame(item.frame), 84, 84, 0, 14);
+        const sp = image(cell, ctx.hub.frame(item.frame), 66, 66, 0, 14);
         const sprite = sp.getComponent(Sprite);
         if (sprite) sprite.color = new Color(255, 255, 255, 255);
       } else if (!isUnlocked && item.frame) {
-        const sp = image(cell, ctx.hub.frame(item.frame), 84, 84, 0, 14);
+        const sp = image(cell, ctx.hub.frame(item.frame), 66, 66, 0, 14);
         const sprite = sp.getComponent(Sprite);
         if (sprite) sprite.color = new Color(195, 195, 195, 150);
       } else if (item.name === '转向格') {
         this.drawTurnPreview(cell, isUnlocked);
       } else {
-        text(cell, '编队', { size: 34, bold: true, color: isUnlocked ? PALETTE.green : '#C9C2B0', y: 22 });
+        text(cell, '编队', { size: 30, bold: true, color: isUnlocked ? PALETTE.green : '#C9C2B0', y: 18 });
       }
 
-      text(cell, item.name, { size: 24, color: isUnlocked ? PALETTE.brown : '#B7B0A0', y: -58 });
+      text(cell, item.name, { size: 23, color: isUnlocked ? PALETTE.brown : '#B7B0A0', y: -46 });
       text(cell, isUnlocked ? item.tag : `${item.need}关解锁`, {
-        size: 18, color: PALETTE.brownLight, y: -80,
+        size: 17, color: PALETTE.brownLight, y: -65,
       });
 
       onTap(cell, () => this.showPreview(item, isUnlocked));
