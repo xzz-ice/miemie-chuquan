@@ -188,6 +188,44 @@ function validateSolution(sheepDefs, crateDefs, width, height, solution) {
   return allOut && state.crates.size === 0;
 }
 
+// 近距(曼哈顿<=2)羊对中同向比例；越低表示"挨得近的羊方向越分散"，越不容易太简单
+function nearSameDirRatio(sheepArr) {
+  let total = 0, same = 0;
+  for (let i = 0; i < sheepArr.length; i++) {
+    const a = sheepArr[i], ac = cellsOf(a);
+    for (let j = i + 1; j < sheepArr.length; j++) {
+      const b = sheepArr[j], bc = cellsOf(b);
+      let md = Infinity;
+      for (const ca of ac) for (const cb of bc) md = Math.min(md, Math.abs(ca.x - cb.x) + Math.abs(ca.y - cb.y));
+      if (md <= 2) { total++; if (a.dir === b.dir) same++; }
+    }
+  }
+  return total ? same / total : 0;
+}
+
+// 初始即可直达边界出栏的羊比例（不撞箱、不撞羊）——过高说明太简单
+function freeMoveRatio(sheepArr, crateDefs, width, height) {
+  const blocked = new Set(crateDefs.map((c) => KEY(c.x, c.y)));
+  sheepArr.forEach((s) => cellsOf(s).forEach((c) => blocked.add(KEY(c.x, c.y))));
+  let free = 0;
+  for (const s of sheepArr) {
+    const own = cellsOf(s);
+    const ownKeys = new Set(own.map((c) => KEY(c.x, c.y)));
+    const v = DIR_VEC[s.dir];
+    let ok = true;
+    for (const c of own) {
+      let cx = c.x + v.dx, cy = c.y + v.dy;
+      while (inB(cx, cy, width, height)) {
+        if (blocked.has(KEY(cx, cy)) && !ownKeys.has(KEY(cx, cy))) { ok = false; break; }
+        cx += v.dx; cy += v.dy;
+      }
+      if (!ok) break;
+    }
+    if (ok) free++;
+  }
+  return sheepArr.length ? free / sheepArr.length : 0;
+}
+
 // 品种分配：普通羊占比递减；已解锁品种逐关增加，不必每关含全部品种
 function breedPlan(n, count, rand) {
   const plan = [];
@@ -392,7 +430,17 @@ export function generateLevel(seed, cfg) {
           const sp = pathCells(width, height, s.x, s.y, s.dir, blockedBase);
           if (sp && sp.some((c) => c.x === x && c.y === y)) blocks++;
         }
-        const score = blocks * 100 + p.length + rand() * 8;
+        // 近距同向惩罚：候选点周围(曼哈顿<=2)同方向的已放羊越多，越不优先，
+        // 让挨得近的小羊尽量朝向不同（但仍满足全局朝向均匀）。
+        let sameDirNear = 0;
+        for (const s of sheep) {
+          if (s.dir !== wantDir) continue;
+          const sc = cellsOf(s);
+          for (const c of sc) {
+            if (Math.abs(c.x - x) + Math.abs(c.y - y) <= 2) sameDirNear++;
+          }
+        }
+        const score = blocks * 100 + p.length - sameDirNear * 60 + rand() * 8;
         if (score > bestScore) { bestScore = score; best = { x, y }; }
       }
     }
@@ -456,23 +504,44 @@ export function generateLevel(seed, cfg) {
     return null;
   }
 
+  // 质量闸门（第一原则可解已过；这里卡"不能太简单"与"近距不同向"）
+  const nearRatio = nearSameDirRatio(sheep);
+  const freeRatio = freeMoveRatio(sheep, crates, width, height);
+  // 近距同向比例上限随关卡递减：前期 <=0.34，后期 <=0.28（越后越要求方向分散）
+  const nearLimit = 0.36 - Math.min(0.08, (levelNo - 1) * 0.0008);
+  // 初始畅通比例上限：前期可宽松(0.42)，后期收紧(0.26)，避免后期一上来就能随手出栏
+  const freeLimit = 0.44 - Math.min(0.18, (levelNo - 1) * 0.0016);
+  if (nearRatio > nearLimit || freeRatio > freeLimit) {
+    if (globalThis.__DBG) console.log('QUALITY_FAIL levelNo=', levelNo, 'near=', nearRatio.toFixed(3), '/', nearLimit.toFixed(3), 'free=', freeRatio.toFixed(3), '/', freeLimit.toFixed(3));
+    return null;
+  }
+
   const metrics = {
     sheepCount: sheep.length, obstacleCount: crates.length,
     initialMoves: 0, blockedAtStart: sheep.length, dirCount,
     formationCount: sheep.filter((s) => s.breed === 'formation').length,
     crateDistance: crateDist,
     specialCount: sheep.filter((s) => s.breed !== 'normal' && s.breed !== 'pusher').length,
+    nearSameDirRatio: Number(nearRatio.toFixed(4)),
+    freeMoveRatio: Number(freeRatio.toFixed(4)),
   };
   return { width, height, difficulty, seed, obstacles: crates, sheep, solution, metrics };
 }
 
 export function levelConfig(n) {
+  // 羊数随关卡持续递增（每档 +4~6），棋盘同步放大以容纳；设计分辨率 750x1334，16x22 时 cell≈42px
   if (n <= 7) return { width: 8, height: 12, sheepCount: 18 };
-  if (n <= 14) return { width: 10, height: 14, sheepCount: 28 };
-  if (n <= 30) return { width: 12, height: 16, sheepCount: 36 };
-  if (n <= 45) return { width: 12, height: 18, sheepCount: 40 };
-  if (n <= 60) return { width: 14, height: 18, sheepCount: 44 };
-  return { width: 14, height: 20, sheepCount: 48 };
+  if (n <= 14) return { width: 10, height: 14, sheepCount: 26 };
+  if (n <= 22) return { width: 12, height: 16, sheepCount: 34 };
+  if (n <= 30) return { width: 12, height: 16, sheepCount: 38 };
+  if (n <= 38) return { width: 12, height: 18, sheepCount: 42 };
+  if (n <= 46) return { width: 13, height: 18, sheepCount: 46 };
+  if (n <= 55) return { width: 14, height: 19, sheepCount: 50 };
+  if (n <= 65) return { width: 14, height: 20, sheepCount: 54 };
+  if (n <= 75) return { width: 15, height: 20, sheepCount: 58 };
+  if (n <= 85) return { width: 15, height: 21, sheepCount: 62 };
+  if (n <= 95) return { width: 16, height: 21, sheepCount: 66 };
+  return { width: 16, height: 22, sheepCount: 70 };
 }
 
 export function dateToSeed(dateStr) {
